@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Album Rankings</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+</head>
+<body>
+<header>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="projects.html">Projects</a>
+        <a href="musicranking.html" class="active">Music Ranking</a>
+    </nav>
+</header>
+
+<section class="music-ranking">
+    <div id="table-container" class="table-container"></div>
+</section>
+
+<!-- Floating Key -->
+<aside class="key">
+    <h3>Rating Key</h3>
+    <ul>
+        <li><strong>1-3:</strong> Bad, Very Unlikely to listen to this album.</li>
+        <li><strong>3.5-4.5:</strong> Below average, might have a few good songs but as an album it's poor.</li>
+        <li><strong>5:</strong> Average. Likely a decent album, Unlikely to take great notice of.</li>
+        <li><strong>6-7:</strong> A good album. Likely listen to it frequently.</li>
+        <li><strong>7.5-8.5:</strong> Fantastic album. Listen to it a great deal.</li>
+        <li><strong>9-9.5:</strong> Spectacular album, but does not quite hit the criteria of a 10/10 album.</li>
+        <li><strong>10:</strong> Perfect album. Would not skip a single song, at least 20% of the songs are phenomenal.</li>
+    </ul>
+</aside>
+
+<script>
+    // Parse the CSV file
+    Papa.parse('data/albumdata1.csv', {
+        download: true,
+        header: true,
+        complete: function(results) {
+            let data = results.data; // Parsed data
+            let fields = results.meta.fields; // Column headers
+            let sortOrder = {}; // Track sorting order
+
+            // Initialize sorting order for each column
+            fields.forEach(field => {
+                sortOrder[field] = 'asc';
+            });
+
+            // Render the table
+            function renderTable(data) {
+                let html = '<table class="styled-table"><thead><tr>';
+                // Create table headers
+                fields.forEach(field => {
+                    html += `<th class="sortable" data-field="${field}">${field}</th>`;
+                });
+                html += '</tr></thead><tbody>';
+
+                // Create table rows
+                data.forEach(row => {
+                    html += '<tr>';
+                    fields.forEach(field => {
+                        html += `<td>${row[field]}</td>`;
+                    });
+                    html += '</tr>';
+                });
+                html += '</tbody></table>';
+
+                // Insert table HTML and add event listeners for sorting
+                document.getElementById('table-container').innerHTML = html;
+                document.querySelectorAll('.sortable').forEach(header => {
+                    header.addEventListener('click', () => sortTable(header.getAttribute('data-field')));
+                });
+            }
+
+            // Sort table data
+            function sortTable(field) {
+                const order = sortOrder[field] === 'asc' ? 1 : -1;
+                data.sort((a, b) => {
+                    let aValue = isNaN(a[field]) ? a[field] : parseFloat(a[field]);
+                    let bValue = isNaN(b[field]) ? b[field] : parseFloat(b[field]);
+
+                    return (aValue < bValue ? -1 : aValue > bValue ? 1 : 0) * order;
+                });
+
+                // Toggle sort order
+                sortOrder[field] = sortOrder[field] === 'asc' ? 'desc' : 'asc';
+                renderTable(data);
+
+                // Update header sorting indicators
+                document.querySelectorAll('.sortable').forEach(header => {
+                    header.classList.remove('sorted-asc', 'sorted-desc');
+                    if (header.getAttribute('data-field') === field) {
+                        header.classList.add(sortOrder[field] === 'asc' ? 'sorted-asc' : 'sorted-desc');
+                    }
+                });
+            }
+
+            // Initial table render
+            renderTable(data);
+        }
+    });
+
+</script>
+</body>
+</html>
