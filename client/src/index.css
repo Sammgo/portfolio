@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-black text-gray-100 font-mono;
+  }
+
+  h1 {
+    @apply text-4xl font-bold text-gray-300 mb-4;
+  }
+
+  p {
+    @apply text-gray-400 leading-relaxed;
+  }
+
+  .btn {
+    @apply border border-gray-500 px-6 py-2 rounded-md hover:bg-gray-800 transition-all;
+  }
+}

@@ -1,0 +1,55 @@
+.home-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.home-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+}
+
+.text-content {
+    flex: 1;
+}
+
+.title {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.highlight {
+    color: #888;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: #888;
+    margin-bottom: 30px;
+}
+
+.description {
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+    max-width: 600px;
+    color: #ccc;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.image-container {
+    flex: 1;
+    max-width: 400px;
+}
+
+.profile-image {
+    width: 100%;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+}
