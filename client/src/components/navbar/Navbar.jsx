@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import './Navbar.css';
 
 export default function Navbar() {
@@ -5,11 +6,11 @@ export default function Navbar() {
         <nav className="navbar">
             <div className="container">
                 <div className="navbar-content">
-                    <div className="logo">SAM</div>
+                    <div className="logo">Samuel Mathews</div>
                     <div className="nav-links">
-                        <a href="/client/src/public">Home</a>
-                        <a href="/about">About</a>
-                        <a href="/projects">Projects</a>
+                        <Link to="/">Home</Link>
+                        <Link to="/about">About</Link>
+                        <Link to="/projects">Projects</Link>
                     </div>
                 </div>
             </div>
