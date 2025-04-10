@@ -13,8 +13,8 @@ export default function Home() {
                         Cybersecurity Specialist & Information Security Enthusiast
                     </h2>
                     <p className="description">
-                        Computer Science student at Royal Holloway specializing in Information Security.
-                        Passionate about secure system architecture and cryptographic implementations.
+                        Computer Science student at Royal Holloway specialising in Information Security.
+                        Passionate about secure system architecture, cryptographic implementations as well as penetration testing & defense.
                     </p>
                     <div className="button-group">
                         <a href="mailto:samuelmathews2187@gmail.com" className="contact-button">
