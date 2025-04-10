@@ -4,7 +4,7 @@ export default function Home() {
     return (
         <section className="home-section">
             <div className="content-wrapper">
-                {/* Text Content - Left-aligned */}
+
                 <div className="text-content">
                     <h1 className="main-heading">
                         Hi, I'm <span className="name-highlight">Samuel Mathews</span>
@@ -20,16 +20,16 @@ export default function Home() {
                         <a href="mailto:samuelmathews2187@gmail.com" className="contact-button">
                             Get in Touch
                         </a>
-                        <a href="https://linkedin.com/in/samuel-mathews" className="contact-button linkedin-button">
+                        <a href="https://www.linkedin.com/in/samuel-mathews-411483279/" className="contact-button linkedin-button">
                             LinkedIn
                         </a>
-                        <a href="/cv.pdf" download className="contact-button cv-button">
+                        <a href="/CV.pdf" download className="contact-button cv-button">
                             Download CV
                         </a>
                     </div>
                 </div>
 
-                {/* Image Container - Full Display */}
+
                 <div className="image-container">
                     <div className="image-wrapper">
                         <img
