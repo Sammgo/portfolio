@@ -172,3 +172,62 @@
         padding: 1.5rem;
     }
 }
+
+/* Add these to your existing CSS */
+.column-layout {
+    grid-column: span 2;
+}
+
+.list-layout {
+    grid-column: span 1;
+}
+
+.three-column-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.two-column-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.two-column-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.compact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.8rem;
+}
+
+.tech-pill {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.skill-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+/* Ensure consistent card heights */
+.skill-card {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+}
+
+.skill-content {
+    flex: 1;
+}
