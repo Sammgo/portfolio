@@ -1,0 +1,149 @@
+.timeline-section {
+    padding: 100px 5% 4rem;
+    background: #0a0a0a;
+    min-height: 100vh;
+    color: #f3f4f6;
+}
+
+.timeline-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.timeline-title {
+    font-size: 2.8rem;
+    letter-spacing: -0.05em;
+    margin-bottom: 1rem;
+}
+
+.timeline-subtitle {
+    color: #6b7280;
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.timeline-container {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+.timeline-line {
+    position: absolute;
+    left: 50%;
+    width: 2px;
+    height: 100%;
+    background: #6b7280;
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    padding: 20px 40px;
+    position: relative;
+    width: 50%;
+}
+
+.timeline-item.left {
+    left: 0;
+}
+
+.timeline-item.right {
+    left: 50%;
+}
+
+.timeline-content {
+    background: #111;
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.timeline-content:hover {
+    transform: translateY(-5px);
+}
+
+.timeline-icon {
+    position: absolute;
+    top: -25px;
+    left: -25px;
+    background: #0a0a0a;
+    border: 2px solid #6b7280;
+    border-radius: 50%;
+    padding: 1rem;
+    font-size: 1.5rem;
+}
+
+.timeline-item h2 {
+    color: #f3f4f6;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-item h3 {
+    color: #6b7280;
+    margin-bottom: 1rem;
+}
+
+.timeline-list {
+    list-style: none;
+    padding-left: 1rem;
+}
+
+.timeline-list li {
+    position: relative;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-list li::before {
+    content: '▹';
+    position: absolute;
+    left: -1.2rem;
+    color: #6b7280;
+}
+
+.timeline-project {
+    background: rgba(255,255,255,0.05);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+    display: flex;
+    gap: 1rem;
+}
+
+.tech-tags {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.tech-tags span {
+    background: rgba(255,255,255,0.1);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+.future-message {
+    color: #6b7280;
+    font-style: italic;
+    margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+    .timeline-item {
+        width: 100%;
+        left: 0 !important;
+        padding: 20px 0;
+    }
+
+    .timeline-line {
+        left: 20px;
+    }
+
+    .timeline-icon {
+        left: -15px;
+    }
+}

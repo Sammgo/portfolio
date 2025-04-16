@@ -5,7 +5,9 @@ import {
     FaDatabase,
     FaTerminal,
     FaLinux,
-    FaWindows
+    FaWindows,
+    FaGitAlt,
+    FaCalculator
 } from 'react-icons/fa';
 import './Skills.css';
 
@@ -127,11 +129,12 @@ export default function Skills() {
                         <h2>Systems Environment</h2>
                         <div className="two-column-grid">
                             <div>
-                                <h3>Operating Systems</h3>
+                                <h3>System Engineering</h3>
                                 <ul className="skill-list">
+                                    <li><FaGitAlt /> Git/GitHub</li>
                                     <li><FaLinux /> Linux Kernels</li>
                                     <li><FaWindows /> Windows Server</li>
-                                    <li>Embedded RTOS</li>
+
                                 </ul>
                             </div>
                             <div>
@@ -143,6 +146,27 @@ export default function Skills() {
                                     <li>CLI Development</li>
                                 </ul>
                             </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article className="skill-card list-layout">
+                    <FaCalculator className="skill-icon" />
+                    <div className="skill-content">
+                        <h2>Theory & Fundamentals</h2>
+                        <div className="two-column-list">
+                            <ul className="skill-list">
+                                <li>Discrete Mathematics</li>
+                                <li>Algorithm Analysis</li>
+                                <li>Formal Logic</li>
+                                <li>Complexity Theory</li>
+                            </ul>
+                            <ul className="skill-list">
+                                <li>Automata Theory</li>
+                                <li>Computational Models</li>
+                                <li>Cryptographic Theory</li>
+                                <li>Number Theory</li>
+                            </ul>
                         </div>
                     </div>
                 </article>

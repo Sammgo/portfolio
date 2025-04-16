@@ -19,6 +19,9 @@ export default function Navbar() {
                     <Link to="/projects" className={`nav-link ${isActive('/projects') ? 'active-link' : ''}`}>
                         Projects
                     </Link>
+                    <Link to="/Timeline" className={`nav-link ${isActive('/Timeline') ? 'active-link' : ''}`}>
+                        Timeline
+                    </Link>
                 </div>
             </div>
         </nav>
