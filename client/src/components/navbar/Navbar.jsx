@@ -13,8 +13,8 @@ export default function Navbar() {
                     <Link to="/" className={`nav-link ${isActive('/') ? 'active-link' : ''}`}>
                         Home
                     </Link>
-                    <Link to="/about" className={`nav-link ${isActive('/about') ? 'active-link' : ''}`}>
-                        About
+                    <Link to="/skills" className={`nav-link ${isActive('/skills') ? 'active-link' : ''}`}>
+                        Skills
                     </Link>
                     <Link to="/projects" className={`nav-link ${isActive('/projects') ? 'active-link' : ''}`}>
                         Projects
