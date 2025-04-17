@@ -28,27 +28,27 @@ export default function Skills() {
                         <div className="three-column-grid">
                             <div className="skill-track">
                                 <span>Python</span>
-                                <div className="progress-bar" style={{width: '92%'}}></div>
+                                <div className="progress-bar" style={{width: '25%'}}></div>
                             </div>
                             <div className="skill-track">
                                 <span>Java</span>
-                                <div className="progress-bar" style={{width: '88%'}}></div>
+                                <div className="progress-bar" style={{width: '18%'}}></div>
                             </div>
                             <div className="skill-track">
                                 <span>C/C++</span>
-                                <div className="progress-bar" style={{width: '85%'}}></div>
+                                <div className="progress-bar" style={{width: '22%'}}></div>
                             </div>
                             <div className="skill-track">
                                 <span>Golang</span>
-                                <div className="progress-bar" style={{width: '82%'}}></div>
+                                <div className="progress-bar" style={{width: '25%'}}></div>
                             </div>
                             <div className="skill-track">
                                 <span>JavaScript</span>
-                                <div className="progress-bar" style={{width: '80%'}}></div>
+                                <div className="progress-bar" style={{width: '39%'}}></div>
                             </div>
                             <div className="skill-track">
                                 <span>TypeScript</span>
-                                <div className="progress-bar" style={{width: '80%'}}></div>
+                                <div className="progress-bar" style={{width: '39%'}}></div>
                             </div>
                         </div>
                     </div>

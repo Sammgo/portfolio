@@ -7,7 +7,7 @@ export default function Home() {
 
                 <div className="text-content">
                     <h1 className="main-heading">
-                        Hi, I'm <span className="name-highlight">Samuel Mathews</span>
+                        Hi, I'm <span className="name-highlight">Sam Mathews</span>
                     </h1>
                     <h2 className="sub-heading">
                         Cybersecurity Specialist & Information Security Enthusiast

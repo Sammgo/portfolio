@@ -8,7 +8,7 @@ export default function Navbar() {
     return (
         <nav className="navbar">
             <div className="navbar-content">
-                <div className="logo">Samuel Mathews</div>
+                <div className="logo">Sam Mathews</div>
                 <div className="nav-links">
                     <Link to="/" className={`nav-link ${isActive('/') ? 'active-link' : ''}`}>
                         Home
@@ -21,6 +21,9 @@ export default function Navbar() {
                     </Link>
                     <Link to="/Timeline" className={`nav-link ${isActive('/Timeline') ? 'active-link' : ''}`}>
                         Timeline
+                    </Link>
+                    <Link to="/album-ranking" className={`nav-link ${isActive('/album-ranking') ? 'active-link' : ''}`}>
+                        Album Ranking
                     </Link>
                 </div>
             </div>
