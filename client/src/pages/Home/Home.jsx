@@ -7,7 +7,7 @@ export default function Home() {
 
                 <div className="text-content">
                     <h1 className="main-heading">
-                        Hi, I'm <span className="name-highlight">Sam Mathews</span>
+                        Hi, I'm <span className="name-highlight">Sam Mathewsㅤ ㅤ ㅤ  </span>
                     </h1>
                     <h2 className="sub-heading">
                         Cybersecurity Specialist & Information Security Enthusiast
@@ -16,6 +16,13 @@ export default function Home() {
                         Computer Science student at Royal Holloway specialising in Information Security.
                         Passionate about secure system architecture, cryptographic implementations as well as penetration testing & defense.
                     </p>
+
+
+                <p className="description">
+                    I hope you enjoy touring my portfolio, I have tried to use a different design style on each page. Thank you for reading.
+                </p>
+
+
                     <div className="button-group">
                         <a href="mailto:samuelmathews2187@gmail.com" className="contact-button">
                             Get in Touch

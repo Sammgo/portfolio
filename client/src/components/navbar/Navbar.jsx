@@ -22,6 +22,9 @@ export default function Navbar() {
                     <Link to="/Timeline" className={`nav-link ${isActive('/Timeline') ? 'active-link' : ''}`}>
                         Timeline
                     </Link>
+                    <Link to="/trivia" className={`nav-link ${isActive('/trivia') ? 'active-link' : ''}`}>
+                        Trivia
+                    </Link>
                     <Link to="/album-ranking" className={`nav-link ${isActive('/album-ranking') ? 'active-link' : ''}`}>
                         Album Ranking
                     </Link>
