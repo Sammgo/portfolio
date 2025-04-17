@@ -17,6 +17,8 @@ export default function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/skills" element={<Skills />} />
                 <Route path="/projects" element={<Projects />} />
+
+                <Route path="/projects/:projectId" element={<Projects />} />
                 <Route path="/education" element={<Education />} />
                 <Route path="/timeline" element={<Timeline />} />
                 <Route path="/trivia" element={<Trivia />} />
