@@ -58,3 +58,155 @@
   }
 }
 
+.app-container {
+  display: flex;
+}
+
+.main-content {
+  margin-left: 250px;
+  width: calc(100% - 250px);
+  min-height: 100vh;
+}
+
+@media (max-width: 992px) {
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+    transition: margin-left 0.3s ease;
+  }
+
+  .side-navbar.open + .main-content {
+    margin-left: 220px;
+    width: calc(100% - 220px);
+  }
+}
+
+.app-container {
+  display: flex;
+}
+
+.main-content {
+  margin-left: 280px;
+  width: calc(100% - 280px);
+  min-height: 100vh;
+  transition: margin-left 0.5s cubic-bezier(0.16, 1, 0.3, 1), width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Additional styling for page transitions */
+.page-transition {
+  opacity: 0;
+  animation: fadeInContent 0.6s forwards;
+  animation-delay: 0.2s;
+}
+
+@keyframes fadeInContent {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Adjust padding for sections to accommodate side navbar */
+section {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+@media (max-width: 992px) {
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .side-navbar.open + .main-content {
+    margin-left: 240px;
+    width: calc(100% - 240px);
+  }
+
+  section {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .side-navbar.open + .main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  section {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Add this to your global.css file */
+.app-container {
+  display: flex;
+}
+
+.main-content {
+  margin-left: 260px;
+  width: calc(100% - 260px);
+  min-height: 100vh;
+  transition: margin-left 0.4s ease, width 0.4s ease;
+}
+
+/* Additional styling for page transitions */
+.page-transition {
+  opacity: 0;
+  animation: fadeInContent 0.5s forwards;
+  animation-delay: 0.1s;
+}
+
+@keyframes fadeInContent {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Adjust padding for sections to accommodate side navbar */
+section {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+/* Create a subtle gradient overlay from left to right at the edge of the main content */
+.main-content::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 260px;
+  height: 100vh;
+  width: 50px;
+  background: linear-gradient(to right, rgba(10, 10, 10, 0.1), rgba(10, 10, 10, 0));
+  pointer-events: none;
+  z-index: 5;
+}
+
+@media (max-width: 992px) {
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .side-navbar.open + .main-content {
+    margin-left: 240px;
+    width: calc(100% - 240px);
+  }
+
+  .main-content::before {
+    left: 240px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .side-navbar.open + .main-content::before {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .side-navbar.open + .main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+}

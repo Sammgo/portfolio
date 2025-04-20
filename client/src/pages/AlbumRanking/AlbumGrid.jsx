@@ -48,7 +48,7 @@ const AlbumGrid = () => {
 
     return (
         <>
-            <h1 className="page-title">Album Rankings</h1>
+            <h1 className="page-title"></h1>
             <div className="table-container">
                 <div className="filters">
                     <div className="filter-group">
