@@ -1,7 +1,7 @@
 :root {
     --timeline-bg: #0a0a0a;
     --timeline-line: #2d2d2d;
-    --timeline-accent: #ffffff; /* Changed from blue to white */
+    --timeline-accent: #ffffff;
     --timeline-card-bg: #1a1a1a;
     --timeline-text: #e5e5e5;
     --timeline-text-secondary: #8a8a8a;
@@ -11,10 +11,10 @@
     padding: 4rem 0;
     background: var(--timeline-bg);
     position: relative;
-    min-height: 100vh; /* Make it take up at least full viewport height */
+    min-height: 100vh;
     display: flex;
-    align-items: center; /* Center vertically */
-    justify-content: center; /* Center horizontally */
+    align-items: center;
+    justify-content: center;
 }
 
 .timeline-container {
@@ -22,7 +22,7 @@
     margin: 0 auto;
     padding: 2rem 0;
     position: relative;
-    width: 90%; /* Takes up more horizontal space */
+    width: 90%;
 }
 
 .timeline-line {
@@ -30,7 +30,7 @@
     top: 50%;
     left: 50px;
     right: 50px;
-    height: 3px; /* Slightly thicker line */
+    height: 3px;
     background: var(--timeline-line);
     transform: translateY(-50%);
     z-index: 1;
@@ -51,8 +51,8 @@
 }
 
 .timeline-marker {
-    width: 20px; /* Larger marker */
-    height: 20px; /* Larger marker */
+    width: 20px;
+    height: 20px;
     background: var(--timeline-bg);
     border: 2px solid var(--timeline-accent);
     border-radius: 50%;
@@ -63,32 +63,32 @@
 
 .timeline-content {
     position: absolute;
-    width: 260px; /* Wider cards for more content */
+    width: 260px;
     left: 50%;
     transform: translateX(-50%);
-    padding: 1.75rem; /* More padding */
+    padding: 1.75rem;
     background: var(--timeline-card-bg);
-    border-radius: 8px; /* Slightly more rounded */
-    border: 1px solid rgba(255,255,255,0.15); /* Slightly more visible border */
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.15);
 }
 
 .timeline-item:nth-child(odd) .timeline-content {
-    bottom: 60px; /* Increased distance */
+    bottom: 60px;
 }
 
 .timeline-item:nth-child(even) .timeline-content {
-    top: 60px; /* Increased distance */
+    top: 60px;
 }
 
 .timeline-year {
     color: var(--timeline-accent);
-    font-weight: 600; /* Bolder text */
+    font-weight: 600;
     margin: 1rem 0;
-    font-size: 1.2rem; /* Larger year text */
+    font-size: 1.2rem;
 }
 
 .timeline-title {
-    font-size: 1.3rem; /* Larger title */
+    font-size: 1.3rem;
     margin-bottom: 0.75rem;
     color: var(--timeline-text);
 }
@@ -97,12 +97,12 @@
     list-style: none;
     padding: 0;
     margin: 0;
-    font-size: 1.05rem; /* Larger detail text */
+    font-size: 1.05rem;
     color: var(--timeline-text-secondary);
 }
 
 .timeline-details li {
-    margin: 0.65rem 0; /* Increased spacing between list items */
+    margin: 0.65rem 0;
 }
 
 @media (max-width: 768px) {
@@ -123,13 +123,13 @@
     .timeline-item {
         width: 100%;
         text-align: left;
-        margin: 2.5rem 0; /* More vertical spacing */
+        margin: 2.5rem 0;
         padding-left: 40px;
     }
 
     .timeline-marker {
         position: absolute;
-        left: -10px; /* Adjusted for larger marker */
+        left: -10px;
         top: 24px;
     }
 

@@ -1,4 +1,4 @@
-/* Dark Mode Version - Navbar.css */
+
 .side-navbar {
     position: fixed;
     left: 0;
@@ -72,7 +72,7 @@
     border-radius: 50%;
 }
 
-/* Mobile responsiveness */
+
 .mobile-toggle {
     display: none;
     background: none;

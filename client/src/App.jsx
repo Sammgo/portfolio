@@ -193,7 +193,7 @@ export default function App() {
                     </div>
                 )}
 
-                {/* Add the side dots component here */}
+
                 <SideDots
                     activeSection={activeSection}
                     onSectionChange={handleSectionChange}

@@ -16,17 +16,17 @@ export default function Timeline() {
         },
         {
             year: "2023-2024",
-            title: "Computer Science",
+            title: "CS Year 1 @ RHUL",
             details: [
                 "First year studies",
                 "Python development",
-                "Student leadership",
-                "Database fundamentals"
+                "Object Orientated Programming",
+                "Automata theory"
             ]
         },
         {
             year: "2024-2025",
-            title: "Security Focus",
+            title: "CS Year 2 @ RHUL with focus on Infosec",
             details: [
                 "Network security",
                 "Advanced mathematics",
@@ -36,34 +36,15 @@ export default function Timeline() {
         },
         {
             year: "2025-2026",
-            title: "Advanced Research",
+            title: "CS Year 3 @ RHUL, Dissertation on infosec",
             details: [
-                "Machine learning",
-                "Cybersecurity research",
-                "Capstone projects",
-                "Team leadership"
+                "cryptography",
+                "intelligent agents",
+                "Embedded systems Security",
+                "further mathematics"
             ]
         },
-        {
-            year: "2026-2027",
-            title: "Professional Development",
-            details: [
-                "Industry internship",
-                "Specialized certifications",
-                "Research publication",
-                "Conference presentations"
-            ]
-        },
-        {
-            year: "2027-2028",
-            title: "Career Launch",
-            details: [
-                "Security engineering",
-                "Full-stack development",
-                "Cloud infrastructure",
-                "AI/ML integration"
-            ]
-        }
+
     ];
 
     return (

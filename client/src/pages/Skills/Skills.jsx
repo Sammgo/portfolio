@@ -7,14 +7,19 @@ import {
     FaLinux,
     FaWindows,
     FaGitAlt,
-    FaCalculator,
+
     FaChevronRight,
     FaCog,
     FaNetworkWired,
     FaBrain,
-    FaLock,
+
     FaDocker,
-    FaCloud
+    FaCloud,
+
+    FaMicrochip,
+
+
+
 } from 'react-icons/fa';
 import './Skills.css';
 
@@ -75,6 +80,35 @@ export default function Skills() {
                     </div>
                 </div>
 
+                <div className="dashboard-panel hardware-panel">
+                    <div className="panel-header">
+                        <FaMicrochip />
+                        <h2>Hardware Architecture</h2>
+                    </div>
+                    <div className="hardware-grid">
+
+                        <div className="hardware-item">
+
+                            <span>Microcontroller Programming</span>
+                        </div>
+                        <div className="hardware-item">
+
+                            <span>Digital Signal Processing</span>
+                        </div>
+                        <div className="hardware-item">
+
+                            <span>Embedded IoT Systems</span>
+                        </div>
+
+                        <div className="hardware-item">
+
+                            <span>Arduino units</span>
+                        </div>
+                    </div>
+                </div>
+
+
+
                 <div className="dashboard-panel web-panel">
                     <div className="panel-header">
                         <FaServer />
@@ -122,7 +156,7 @@ export default function Skills() {
                         </div>
                         <div className="system-item">
                             <FaWindows className="system-icon" />
-                            <span>Windows Server</span>
+                            <span>Windows Servers</span>
                         </div>
                         <div className="system-item">
                             <FaTerminal className="system-icon" />
@@ -161,35 +195,35 @@ export default function Skills() {
                     </div>
                     <div className="security-grid">
                         <div className="security-item">
-                            <FaLock className="security-icon" />
+
                             <span>Embedded System Security</span>
                         </div>
                         <div className="security-item">
-                            <FaLock className="security-icon" />
+
                             <span>Cryptographic Implementations</span>
                         </div>
                         <div className="security-item">
-                            <FaLock className="security-icon" />
+
                             <span>Firmware Reverse Engineering</span>
                         </div>
                         <div className="security-item">
-                            <FaLock className="security-icon" />
-                            <span>Secure Boot & TPM</span>
+
+                            <span>ciphering</span>
                         </div>
                         <div className="security-item">
-                            <FaLock className="security-icon" />
+
                             <span>Penetration Testing & Defending</span>
                         </div>
                         <div className="security-item">
-                            <FaLock className="security-icon" />
+
                             <span>Hardware Security Modules</span>
                         </div>
                         <div className="security-item">
-                            <FaLock className="security-icon" />
+
                             <span>Vulnerability Research</span>
                         </div>
                         <div className="security-item">
-                            <FaLock className="security-icon" />
+
                             <span>Secure Architecture Design</span>
                         </div>
                     </div>
@@ -232,12 +266,9 @@ export default function Skills() {
                 </div>
             </div>
 
-            <footer className="dashboard-footer">
-                <div className="metric-item">Security Focus: 85%</div>
-                <div className="metric-item">Full-Stack Capability: 90%</div>
-                <div className="metric-item">Systems Design: 92%</div>
-                <div className="footer-status">Updated April 2025</div>
-            </footer>
+
+
+
         </section>
     );
 }

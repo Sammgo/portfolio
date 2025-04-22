@@ -11,7 +11,7 @@ export default function Home() {
                         Hi, I'm <span className="name-highlight">Sam Mathews</span>
                     </h1>
                     <h2 className="sub-heading">
-                        Cybersecurity Specialist & Information Security Enthusiast
+                        Cybersecurity Specialist & Information Security student
                     </h2>
                     <p className="description">
                         Computer Science student at Royal Holloway specialising in Information Security.
@@ -19,11 +19,11 @@ export default function Home() {
                     </p>
 
                     <p className="description">
-                        I hope you enjoy touring my portfolio, I have tried to use a different design style on each page. Thank you for reading.
+                        I hope you enjoy touring my portfolio, I have tried to incorporate interesting CSS styles on each page. Thank you for reading.
                     </p>
 
                     <div className="button-group">
-                        {/* Fix buttons to use proper href and target attributes */}
+
                         <a href="mailto:samuelmathews2187@gmail.com" className="contact-button">
                             Get in Touch
                         </a>

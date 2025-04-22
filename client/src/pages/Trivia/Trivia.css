@@ -1,9 +1,9 @@
-/* Updated Trivia.css - Matching Site Style */
+
 .trivia-section {
     position: relative;
     height: 100vh;
     width: 100%;
-    background-color: #0a0a0a; /* Match the Home section background */
+    background-color: #0a0a0a;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -52,7 +52,7 @@
 
 .panel-content {
     display: grid;
-    grid-template-columns: 0.8fr 1.2fr; /* Similar to the Home section ratio */
+    grid-template-columns: 0.8fr 1.2fr;
     height: 100%;
     max-width: 1400px;
     margin: 0 auto;
@@ -79,7 +79,7 @@
 
 .panel-number {
     font-size: 1.5rem;
-    color: #6b7280; /* Match the name-highlight color from Home */
+    color: #6b7280;
     margin-bottom: 1rem;
     font-weight: 500;
     letter-spacing: 0.125rem;
@@ -95,7 +95,7 @@
 
 .feature-text {
     font-size: 1.75rem;
-    color: #9ca3af; /* Match the sub-heading color from Home */
+    color: #9ca3af;
     margin-bottom: 3rem;
     line-height: 1.4;
 }
@@ -123,11 +123,11 @@
 .trivia-detail-column ul li {
     font-size: 1.125rem;
     line-height: 1.6;
-    color: #d1d5db; /* Match the description color from Home */
+    color: #d1d5db;
     margin-bottom: 0.5rem;
 }
 
-/* Stats grid */
+
 .trivia-stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -148,7 +148,7 @@
     color: #6b7280;
 }
 
-/* Locations grid */
+
 .trivia-locations {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -176,9 +176,9 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    border-radius: 15px; /* Match the profile-image border-radius from Home */
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4); /* Match the profile-image shadow from Home */
-    border: 4px solid #374151; /* Match the profile-image border from Home */
+    border-radius: 15px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+    border: 4px solid #374151;
 }
 
 .image-block img {
@@ -199,7 +199,7 @@
     100% { transform: scale(1); }
 }
 
-/* Carousel indicators */
+
 .carousel-indicators {
     position: absolute;
     bottom: 2rem;
@@ -225,7 +225,7 @@
     width: 4rem;
 }
 
-/* Animation for active panel */
+
 .trivia-panel.active .text-block > * {
     animation: fadeInUp 0.8s ease-out forwards;
     opacity: 0;
@@ -247,7 +247,7 @@
     }
 }
 
-/* Responsive design */
+
 @media (max-width: 1200px) {
     .panel-content {
         gap: 2rem;

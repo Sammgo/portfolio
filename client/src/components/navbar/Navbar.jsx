@@ -18,14 +18,14 @@ export default function SideNavbar({ activeSection, onSectionChange }) {
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
-    // Function to handle navigation click
+
     const handleNavClick = (sectionId) => {
         // Close mobile menu if needed
         if (window.innerWidth <= 768) {
             setMenuOpen(false);
         }
 
-        // Call the parent's onSectionChange handler to update activeSection state
+
         if (onSectionChange) {
             onSectionChange(sectionId);
         }
@@ -40,7 +40,7 @@ export default function SideNavbar({ activeSection, onSectionChange }) {
                 >
                     Sam Mathews
                 </div>
-                <div className="subtitle">Infosec Student</div>
+                <div className="subtitle">Information Security Student</div>
 
                 <button
                     className="mobile-toggle"

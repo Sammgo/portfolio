@@ -1,4 +1,4 @@
-/* Projects.css */
+
 
 .projects-section {
     background-color: #0a0a0a;
@@ -12,7 +12,7 @@
     margin: 0 auto;
 }
 
-/* Projects List Page */
+
 .projects-header {
     margin-bottom: 5rem;
 }
@@ -135,7 +135,7 @@
     transition: opacity 0.3s ease;
 }
 
-/* Project Detail Page */
+
 .project-detail {
     color: #f3f4f6;
     padding: 1rem 0 4rem;
@@ -356,7 +356,7 @@
     padding: 4rem 0;
 }
 
-/* Responsive Design */
+
 @media (max-width: 1200px) {
     .projects-title {
         font-size: 3.5rem;

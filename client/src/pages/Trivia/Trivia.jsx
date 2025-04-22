@@ -5,7 +5,7 @@ export default function Trivia() {
     const [activePanel, setActivePanel] = useState(0);
     const [isVisible, setIsVisible] = useState(false);
 
-    // Trivia data
+
     const triviaData = [
         {
             number: "01",
@@ -27,7 +27,7 @@ export default function Trivia() {
         },
         {
             number: "02",
-            title: "Semi Pro",
+            title: "Ex Semi Pro",
             subtitle: "Overwatch Support player",
             image: "/trivia-overwatch.jpg",
             imageAlt: "Gaming setup",
