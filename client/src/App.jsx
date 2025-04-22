@@ -1,4 +1,4 @@
-// In App.jsx
+
 import { useState, useEffect } from 'react';
 import SideNavbar from './components/navbar/Navbar';
 import SideDots from './components/navbar/SideDots';

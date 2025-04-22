@@ -8,17 +8,17 @@
 }
 
 .timeline-section {
-    padding: 4rem 0;
+    padding: 3rem 0;
     background: var(--timeline-bg);
     position: relative;
-    min-height: 100vh;
+    min-height: 80vh;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .timeline-container {
-    max-width: 1200px;
+    max-width: 800px;
     margin: 0 auto;
     padding: 2rem 0;
     position: relative;
@@ -30,7 +30,7 @@
     top: 50%;
     left: 50px;
     right: 50px;
-    height: 3px;
+    height: 2px;
     background: var(--timeline-line);
     transform: translateY(-50%);
     z-index: 1;
@@ -47,12 +47,12 @@
     position: relative;
     flex: 1;
     text-align: center;
-    padding: 0 1rem;
+    padding: 0 0.75rem;
 }
 
 .timeline-marker {
-    width: 20px;
-    height: 20px;
+    width: 16px;
+    height: 16px;
     background: var(--timeline-bg);
     border: 2px solid var(--timeline-accent);
     border-radius: 50%;
@@ -63,33 +63,34 @@
 
 .timeline-content {
     position: absolute;
-    width: 260px;
+    width: 200px;
     left: 50%;
     transform: translateX(-50%);
-    padding: 1.75rem;
+    padding: 1.25rem;
     background: var(--timeline-card-bg);
     border-radius: 8px;
     border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
 }
 
 .timeline-item:nth-child(odd) .timeline-content {
-    bottom: 60px;
+    bottom: 50px;
 }
 
 .timeline-item:nth-child(even) .timeline-content {
-    top: 60px;
+    top: 50px;
 }
 
 .timeline-year {
     color: var(--timeline-accent);
     font-weight: 600;
-    margin: 1rem 0;
-    font-size: 1.2rem;
+    margin: 0.5rem 0;
+    font-size: 0.95rem;
 }
 
 .timeline-title {
-    font-size: 1.3rem;
-    margin-bottom: 0.75rem;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
     color: var(--timeline-text);
 }
 
@@ -97,17 +98,41 @@
     list-style: none;
     padding: 0;
     margin: 0;
-    font-size: 1.05rem;
+    font-size: 0.85rem;
     color: var(--timeline-text-secondary);
 }
 
 .timeline-details li {
-    margin: 0.65rem 0;
+    margin: 0.4rem 0;
+}
+
+
+@media (max-width: 900px) {
+    .timeline-container {
+        width: 95%;
+    }
+
+    .timeline-content {
+        width: 180px;
+        padding: 1rem;
+    }
+
+    .timeline-title {
+        font-size: 0.9rem;
+    }
+
+    .timeline-details {
+        font-size: 0.8rem;
+    }
 }
 
 @media (max-width: 768px) {
+    .timeline-section {
+        padding: 2rem 0;
+    }
+
     .timeline-container {
-        padding: 2rem;
+        padding: 2rem 1rem;
     }
 
     .timeline-line {
@@ -123,14 +148,14 @@
     .timeline-item {
         width: 100%;
         text-align: left;
-        margin: 2.5rem 0;
+        margin: 2rem 0;
         padding-left: 40px;
     }
 
     .timeline-marker {
         position: absolute;
-        left: -10px;
-        top: 24px;
+        left: -8px;
+        top: 20px;
     }
 
     .timeline-content {
@@ -140,6 +165,29 @@
         transform: none;
         top: auto !important;
         bottom: auto !important;
-        margin: 1rem 0;
+        margin: 0.75rem 0;
+    }
+}
+
+
+@media (max-width: 480px) {
+    .timeline-content {
+        padding: 0.75rem;
+    }
+
+    .timeline-year {
+        font-size: 0.85rem;
+    }
+
+    .timeline-title {
+        font-size: 0.85rem;
+    }
+
+    .timeline-details {
+        font-size: 0.75rem;
+    }
+
+    .timeline-item {
+        margin: 1.5rem 0;
     }
 }

@@ -1,420 +1,72 @@
-
-.dashboard-skills {
-    background-color: #0a0a0a;
-    color: #ffffff;
+.terminal-wrapper {
+    max-width: 900px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
     font-family: 'JetBrains Mono', monospace;
-    min-height: 80vh;
-    display: flex;
-    flex-direction: column;
-    padding: 2rem;
-    box-sizing: border-box;
-    max-width: 1600px;
-    margin: 2rem auto;
+    color: #f8f8f2;
 }
 
-.dashboard-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid #333;
-    margin-bottom: 1rem;
+.terminal-header {
+    font-size: 1.5rem;
+    color: #75715e;
+    margin-bottom: 2.5rem;
+    text-align: center;
 }
 
-.dashboard-header h1 {
-    font-size: 1.8rem;
+.terminal-block {
+    margin-bottom: 2rem;
+}
+
+.terminal-category {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: #ff6188;
+}
+
+.prompt {
+    color: #a9dc76;
+}
+
+.cmd {
+    color: #ffd866;
+}
+
+.file {
+    color: #ab9df2;
+}
+
+.compact-list {
     margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: #ffffff;
-}
-
-
-.dashboard-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: auto auto auto auto;
-    gap: 1rem;
-    flex: 1;
-    min-height: 65vh;
-}
-
-
-.programming-panel {
-    grid-area: 1 / 1 / 2 / 3;
-    min-height: 16vh;
-}
-
-.hardware-panel {
-    grid-area: 2 / 1 / 3 / 3;
-    min-height: 15vh;
-}
-
-.web-panel {
-    grid-area: 1 / 3 / 3 / 4;
-    min-height: 31vh;
-}
-
-.systems-panel {
-    grid-area: 3 / 1 / 4 / 2;
-    min-height: 15vh;
-}
-
-.data-panel {
-    grid-area: 3 / 2 / 4 / 3;
-    min-height: 15vh;
-}
-
-.security-panel {
-    grid-area: 3 / 3 / 5 / 4;
-    min-height: 30vh;
-}
-
-.theory-panel {
-    grid-area: 4 / 1 / 5 / 2;
-    min-height: 15vh;
-}
-
-.network-panel {
-    grid-area: 4 / 2 / 5 / 3;
-    min-height: 15vh;
-}
-
-.dashboard-panel {
-    background-color: #111;
-    border: 1px solid #333;
-    border-radius: 6px;
-    padding: 1rem;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-}
-
-.panel-header {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 1.2rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid #333;
-    margin-bottom: 1rem;
-    color: #ffffff;
-}
-
-.panel-header h2 {
-    margin: 0;
-    font-size: 1.2rem;
-    font-weight: 600;
-}
-
-
-.lang-container {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.75rem;
-    padding: 0.5rem;
-    flex: 1;
-}
-
-.lang-item {
     font-size: 1rem;
-    color: #d1d5db;
-    background: rgba(255, 255, 255, 0.1);
-    padding: 0.75rem 0.5rem;
-    border-radius: 4px;
-    text-align: center;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    color: #f8f8f2;
+    line-height: 1.8;
 }
 
-.web-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    height: 100%;
+.skill-item {
+    color: #78dce8;
 }
 
-.web-column {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
+.skill-item:hover {
+    color: #ffd866;
+    cursor: default;
 }
 
-.web-column h3 {
-    margin: 0 0 0.75rem 0;
-    font-size: 1.1rem;
-    color: #d1d5db;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.tag-cloud {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-}
-
-.tech-tag {
-    background: rgba(255, 255, 255, 0.1);
-    color: #ffffff;
-    padding: 0.5rem 0.75rem;
-    font-size: 0.9rem;
-    border-radius: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-
-.systems-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
-    padding: 0.5rem;
-    flex: 1;
-}
-
-.system-item {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 1.3rem;
-    color: #d1d5db;
-    padding: 0.5rem;
-
-}
-
-.system-icon {
-    color: #ffffff;
-    font-size: 1.1rem;
-}
-
-
-.data-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
-    padding: 0.5rem;
-    flex: 1;
-}
-
-.data-item {
-    font-size: 0.9rem;
-    color: #d1d5db;
-    background: rgba(125, 211, 252, 0.1);
-    padding: 0.6rem 0.5rem;
-    border-radius: 4px;
-    text-align: center;
-    border: 1px solid rgba(125, 211, 252, 0.2);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-
-.security-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
-    padding: 0.75rem;
-    flex: 1;
-}
-
-.security-item {
-    font-size: 1.1rem;
-    color: #d1d5db;
-    background: rgba(251, 113, 133, 0.1);
-    padding: 0.6rem 0.5rem;
-    border-radius: 4px;
-    text-align: center;
-    border: 1px solid rgba(251, 113, 133, 0.2);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.security-icon {
-    color: #fb7185;
-    font-size: 1.1rem;
-    margin-right: 0.3rem;
-}
-
-
-.theory-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
-    padding: 0.5rem;
-    flex: 1;
-}
-
-.theory-column {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-}
-
-.theory-item {
-    font-size: 0.9rem;
-    color: #d1d5db;
-    background: rgba(251, 113, 133, 0.1);
-    padding: 0.6rem 0.5rem;
-    border-radius: 4px;
-    border: 1px solid rgba(251, 113, 133, 0.2);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-
-.network-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
-    padding: 0.5rem;
-    flex: 1;
-}
-
-.network-item {
-    font-size: 0.9rem;
-    color: #d1d5db;
-    background: rgba(125, 211, 252, 0.1);
-    padding: 0.6rem 0.5rem;
-    border-radius: 4px;
-    border: 1px solid rgba(125, 211, 252, 0.2);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-
-.hardware-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0.75rem;
-    padding: 0.5rem;
-    flex: 1;
-}
-
-.hardware-item {
-    font-size: 1.1rem;
-    color: #d1d5db;
-    background: rgba(52, 211, 153, 0.1);
-    padding: 0.6rem 0.5rem;
-    border-radius: 4px;
-    text-align: center;
-    border: 1px solid rgba(52, 211, 153, 0.2);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.hardware-icon {
-    color: #34d399;
-    font-size: 1.1rem;
-    margin-right: 0.3rem;
-}
-
-
-.dashboard-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.75rem 0;
-    border-top: 1px solid #333;
-    margin-top: 1rem;
-    font-size: 0.9rem;
-    color: #666;
-}
-
-.metric-item {
-    color: #ffffff;
-    font-size: 1rem;
-}
-
-.footer-status {
-    opacity: 0.7;
-    font-size: 0.9rem;
-}
-
-
-.dashboard-grid::-webkit-scrollbar,
-.lang-container::-webkit-scrollbar,
-.systems-grid::-webkit-scrollbar,
-.data-grid::-webkit-scrollbar,
-.security-grid::-webkit-scrollbar,
-.theory-grid::-webkit-scrollbar,
-.network-list::-webkit-scrollbar,
-.hardware-grid::-webkit-scrollbar {
-    width: 6px;
-}
-
-.dashboard-grid::-webkit-scrollbar-thumb,
-.lang-container::-webkit-scrollbar-thumb,
-.systems-grid::-webkit-scrollbar-thumb,
-.data-grid::-webkit-scrollbar-thumb,
-.security-grid::-webkit-scrollbar-thumb,
-.theory-grid::-webkit-scrollbar-thumb,
-.network-list::-webkit-scrollbar-thumb,
-.hardware-grid::-webkit-scrollbar-thumb {
-    background-color: #444;
-    border-radius: 6px;
-}
-
-
-@media (max-width: 1800px) {
-    .dashboard-skills {
-        max-width: 1400px;
-    }
-}
-
-@media (max-width: 1400px) {
-    .dashboard-grid {
-        min-height: 60vh;
-    }
-
-    .dashboard-skills {
-        max-width: 1200px;
-    }
-}
-
-@media (max-width: 1200px) {
-    .dashboard-grid {
-        grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: auto;
-    }
-
-    .programming-panel, .hardware-panel, .web-panel,
-    .systems-panel, .data-panel, .security-panel,
-    .theory-panel, .network-panel {
-        grid-column: auto;
-        grid-row: auto;
-        min-height: 180px;
-    }
-
-    .dashboard-skills {
-        max-width: 90%;
-        margin: 1.5rem auto;
-    }
-}
 
 @media (max-width: 768px) {
-    .dashboard-grid {
-        grid-template-columns: 1fr;
+    .terminal-header {
+        font-size: 1.3rem;
     }
 
-    .dashboard-skills {
-        padding: 1rem;
+    .terminal-category {
+        font-size: 1rem;
+    }
+
+    .compact-list {
+        font-size: 0.95rem;
     }
 }
 
 
-body {
-    background-color: #0a0a0a;
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-}
+
+
+

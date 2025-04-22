@@ -5,12 +5,11 @@ export default function Trivia() {
     const [activePanel, setActivePanel] = useState(0);
     const [isVisible, setIsVisible] = useState(false);
 
-
     const triviaData = [
         {
             number: "01",
             title: "Music & Bass",
-            subtitle: "Avid bass player and music listener",
+            subtitle: "I'm an avid bass player and music listener",
             image: "/trivia-bass.jpg",
             imageAlt: "Bass collection",
             contentType: "details",
@@ -34,16 +33,16 @@ export default function Trivia() {
             contentType: "stats",
             stats: [
                 {
-                    value: "Captain, Support player",
+                    value: "Captain",
                     label: "Dortmund ESports"
                 },
                 {
                     value: "2017-2021",
-                    label: "Pro Career Span"
+                    label: "Pro Career"
                 },
                 {
                     value: "#34",
-                    label: "Korean Server Support peak"
+                    label: "Korean Server Peak"
                 }
             ]
         },
@@ -55,35 +54,33 @@ export default function Trivia() {
             imageAlt: "China travels",
             contentType: "locations",
             locations: [
-                { name: "Xi'an", details: "Terracotta Army\nAncient City Walls" },
-                { name: "Nanjing", details: "Yangtze River\nMing Xiaoling Mausoleum" },
-                { name: "Talinn", details: "Eastern Orthodox churches\nCity walls" },
-                { name: "Stockholm", details: "Royal palaces\nMeatballs?" },
+                { name: "Xi'an", details: "Terracotta Army\nCity Walls" },
+                { name: "Nanjing", details: "Yangtze River\nMing Mausoleum" },
+                { name: "Talinn", details: "Orthodox churches\nCity walls" },
+                { name: "Stockholm", details: "Royal palaces\nMeatballs" },
                 { name: "Berlin", details: "Berlin Wall\nCurrywurst" },
-                { name: "Amsterdam", details: "Cheese\nRivers" }
+                { name: "Amsterdam", details: "Cheese\nCanals" }
             ]
         }
     ];
 
-    // Auto-slide effect
     useEffect(() => {
         setIsVisible(true);
 
         const slideInterval = setInterval(() => {
             setActivePanel(prev => (prev + 1) % triviaData.length);
-        }, 8000); // Change slide every 8 seconds
+        }, 8000);
 
         return () => clearInterval(slideInterval);
     }, [triviaData.length]);
 
-    // Intersection observer for animation
     useEffect(() => {
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
                     setIsVisible(true);
                 } else {
-                    setIsVisible(false); // Hide when not in view
+                    setIsVisible(false);
                 }
             },
             { threshold: 0.2 }
@@ -101,12 +98,19 @@ export default function Trivia() {
         };
     }, []);
 
-    // Function to manually change panel
+    const prevPanel = () => {
+        setActivePanel(prev => (prev - 1 + triviaData.length) % triviaData.length);
+    };
+
+    const nextPanel = () => {
+        setActivePanel(prev => (prev + 1) % triviaData.length);
+    };
+
     const changePanel = (index) => {
         setActivePanel(index);
     };
 
-    // Render Details Content
+    // Simplified rendering functions with more compact content
     const renderDetails = (details) => (
         <div className="trivia-details">
             {details.map((category, idx) => (
@@ -122,7 +126,6 @@ export default function Trivia() {
         </div>
     );
 
-    // Render Stats Content
     const renderStats = (stats) => (
         <div className="trivia-stats">
             {stats.map((stat, idx) => (
@@ -134,7 +137,6 @@ export default function Trivia() {
         </div>
     );
 
-    // Render Locations Content
     const renderLocations = (locations) => (
         <div className="trivia-locations">
             {locations.map((location, idx) => (
@@ -146,7 +148,6 @@ export default function Trivia() {
         </div>
     );
 
-    // Render content based on type
     const renderContent = (panel) => {
         switch (panel.contentType) {
             case 'details':
@@ -182,6 +183,26 @@ export default function Trivia() {
                         </div>
                     </div>
                 ))}
+
+                <button
+                    className="carousel-nav-button prev-button"
+                    onClick={prevPanel}
+                    aria-label="Previous slide"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+
+                <button
+                    className="carousel-nav-button next-button"
+                    onClick={nextPanel}
+                    aria-label="Next slide"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
 
                 <div className="carousel-indicators">
                     {triviaData.map((_, index) => (

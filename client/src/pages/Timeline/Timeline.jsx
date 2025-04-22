@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import './Timeline.css';
 
 export default function Timeline() {
@@ -26,7 +25,7 @@ export default function Timeline() {
         },
         {
             year: "2024-2025",
-            title: "CS Year 2 @ RHUL with focus on Infosec",
+            title: "CS Year 2 @ RHUL",
             details: [
                 "Network security",
                 "Advanced mathematics",
@@ -36,15 +35,14 @@ export default function Timeline() {
         },
         {
             year: "2025-2026",
-            title: "CS Year 3 @ RHUL, Dissertation on infosec",
+            title: "CS Year 3 @ RHUL",
             details: [
-                "cryptography",
-                "intelligent agents",
+                "Cryptography",
+                "Intelligent agents",
                 "Embedded systems Security",
-                "further mathematics"
+                "Further mathematics"
             ]
         },
-
     ];
 
     return (
