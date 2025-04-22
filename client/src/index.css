@@ -210,3 +210,145 @@ section {
     width: 100%;
   }
 }
+
+/* Add this to your global.css file */
+.app-container {
+  display: flex;
+  background: #0a0a0a;
+}
+
+.main-content {
+  margin-left: 260px;
+  width: calc(100% - 260px);
+  min-height: 100vh;
+  transition: margin-left 0.4s ease, width 0.4s ease;
+  background: #0a0a0a;
+}
+
+/* Additional styling for page transitions */
+.page-transition {
+  opacity: 0;
+  animation: fadeInContent 0.5s forwards;
+  animation-delay: 0.1s;
+}
+
+@keyframes fadeInContent {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Adjust padding for sections to accommodate side navbar */
+section {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+/* Remove the gradient overlay since we're using the same background color */
+.main-content::before {
+  display: none;
+}
+
+@media (max-width: 992px) {
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .side-navbar.open + .main-content {
+    margin-left: 240px;
+    width: calc(100% - 240px);
+  }
+}
+
+@media (max-width: 768px) {
+  .side-navbar.open + .main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+/* Disable default scroll */
+html, body {
+  overflow: hidden;
+}
+
+.main-content {
+  overflow-y: auto;
+  height: 100vh;
+  scroll-behavior: smooth;
+}
+
+
+
+
+
+/* Smooth transitions */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar */
+.scroll-container {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+.scroll-container::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+/* index.css */
+.scroll-container {
+  scroll-snap-type: y mandatory;
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-behavior: smooth;
+}
+
+section {
+  scroll-snap-align: start;
+  height: 100vh;
+  padding: 4rem 2rem;
+  position: relative;
+}
+
+/* Add these to your existing index.css */
+.scroll-container {
+  scroll-snap-type: y mandatory;
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+section {
+  scroll-snap-align: start;
+  height: 100vh;
+  padding: 4rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.main-content {
+  margin-left: 260px;
+  width: calc(100% - 260px);
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+@media (max-width: 992px) {
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .side-navbar.open + .main-content {
+    margin-left: 240px;
+    width: calc(100% - 240px);
+  }
+}

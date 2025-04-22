@@ -7,170 +7,237 @@ import {
     FaLinux,
     FaWindows,
     FaGitAlt,
-    FaCalculator
+    FaCalculator,
+    FaChevronRight,
+    FaCog,
+    FaNetworkWired,
+    FaBrain,
+    FaLock,
+    FaDocker,
+    FaCloud
 } from 'react-icons/fa';
 import './Skills.css';
 
 export default function Skills() {
     return (
-        <section className="skills-section">
-            <div className="skills-header">
-                <h1 className="skills-title">Technical Skills</h1>
-                <p className="skills-subtitle">Structured expertise in secure systems</p>
-            </div>
+        <section className="dashboard-skills">
+            <header className="dashboard-header">
+                <h1><FaTerminal /> Technical Skills</h1>
+                <div className="status-indicators">
 
-            <div className="skills-grid">
 
-                <article className="skill-card column-layout">
-                    <FaCode className="skill-icon" />
-                    <div className="skill-content">
-                        <h2>Core Languages</h2>
-                        <div className="three-column-grid">
-                            <div className="skill-track">
-                                <span>Python</span>
-                                <div className="progress-bar" style={{width: '25%'}}></div>
+                </div>
+            </header>
+
+            <div className="dashboard-grid">
+                <div className="dashboard-panel programming-panel">
+                    <div className="panel-header">
+                        <FaCode />
+                        <h2>Programming Languages</h2>
+                    </div>
+                    <div className="lang-container">
+                        <div className="lang-item">
+                            <span className="lang-name">Python</span>
+                            <div className="meter-container">
+                                <div className="meter-fill" style={{width: '90%'}}></div>
                             </div>
-                            <div className="skill-track">
-                                <span>Java</span>
-                                <div className="progress-bar" style={{width: '18%'}}></div>
+                        </div>
+                        <div className="lang-item">
+                            <span className="lang-name">Java</span>
+                            <div className="meter-container">
+                                <div className="meter-fill" style={{width: '75%'}}></div>
                             </div>
-                            <div className="skill-track">
-                                <span>C/C++</span>
-                                <div className="progress-bar" style={{width: '22%'}}></div>
+                        </div>
+                        <div className="lang-item">
+                            <span className="lang-name">C/C++</span>
+                            <div className="meter-container">
+                                <div className="meter-fill" style={{width: '85%'}}></div>
                             </div>
-                            <div className="skill-track">
-                                <span>Golang</span>
-                                <div className="progress-bar" style={{width: '25%'}}></div>
+                        </div>
+                        <div className="lang-item">
+                            <span className="lang-name">Golang</span>
+                            <div className="meter-container">
+                                <div className="meter-fill" style={{width: '80%'}}></div>
                             </div>
-                            <div className="skill-track">
-                                <span>JavaScript</span>
-                                <div className="progress-bar" style={{width: '39%'}}></div>
+                        </div>
+                        <div className="lang-item">
+                            <span className="lang-name">JavaScript</span>
+                            <div className="meter-container">
+                                <div className="meter-fill" style={{width: '95%'}}></div>
                             </div>
-                            <div className="skill-track">
-                                <span>TypeScript</span>
-                                <div className="progress-bar" style={{width: '39%'}}></div>
+                        </div>
+                        <div className="lang-item">
+                            <span className="lang-name">TypeScript</span>
+                            <div className="meter-container">
+                                <div className="meter-fill" style={{width: '92%'}}></div>
                             </div>
                         </div>
                     </div>
-                </article>
+                </div>
 
-
-                <article className="skill-card list-layout">
-                    <FaShieldAlt className="skill-icon" />
-                    <div className="skill-content">
-                        <h2>Security Specialization</h2>
-                        <div className="two-column-list">
-                            <ul className="skill-list">
-                                <li>Embedded System Security</li>
-                                <li>Cryptographic Implementations</li>
-                                <li>Firmware Reverse Engineering</li>
-                                <li>Secure Boot & TPM</li>
-                            </ul>
-                            <ul className="skill-list">
-                                <li>Penetration Testing & Defending</li>
-                                <li>Hardware Security Modules</li>
-                                <li>Vulnerability Research</li>
-                                <li>Secure Architecture Design</li>
-                            </ul>
-                        </div>
-                    </div>
-                </article>
-
-
-                <article className="skill-card column-layout">
-                    <FaServer className="skill-icon" />
-                    <div className="skill-content">
+                <div className="dashboard-panel web-panel">
+                    <div className="panel-header">
+                        <FaServer />
                         <h2>Web Development</h2>
-                        <div className="two-column-grid">
-                            <div>
-                                <h3>Frontend</h3>
-                                <ul className="skill-list">
-                                    <li>React</li>
-                                    <li>HTML5</li>
-                                    <li>CSS</li>
-                                    <li>TailwindCSS</li>
-                                    <li>JavaScript</li>
-                                    <li>TypeScript</li>
-                                </ul>
+                    </div>
+                    <div className="web-grid">
+                        <div className="web-column">
+                            <h3><FaChevronRight /> Frontend</h3>
+                            <div className="tag-cloud">
+                                <span className="tech-tag">React</span>
+                                <span className="tech-tag">HTML5</span>
+                                <span className="tech-tag">CSS</span>
+                                <span className="tech-tag">TailwindCSS</span>
+                                <span className="tech-tag">JavaScript</span>
+                                <span className="tech-tag">TypeScript</span>
                             </div>
-                            <div>
-                                <h3>Backend</h3>
-                                <ul className="skill-list">
-                                    <li>Flask</li>
-                                    <li>Django</li>
-                                    <li>FastAPI</li>
-                                    <li>Echo</li>
-                                    <li>Gin</li>
-                                    <li>SpringBoot</li>
-                                </ul>
+                        </div>
+                        <div className="web-column">
+                            <h3><FaChevronRight /> Backend</h3>
+                            <div className="tag-cloud">
+                                <span className="tech-tag">Flask</span>
+                                <span className="tech-tag">Django</span>
+                                <span className="tech-tag">FastAPI</span>
+                                <span className="tech-tag">Echo</span>
+                                <span className="tech-tag">Gin</span>
+                                <span className="tech-tag">SpringBoot</span>
                             </div>
                         </div>
                     </div>
-                </article>
+                </div>
 
-
-                <article className="skill-card list-layout">
-                    <FaDatabase className="skill-icon" />
-                    <div className="skill-content">
-                        <h2>Data Systems</h2>
-                        <div className="compact-grid">
-                            <span className="tech-pill">PostgreSQL</span>
-                            <span className="tech-pill">MySQL</span>
-                            <span className="tech-pill">SQLite</span>
-                            <span className="tech-pill">BadgerDB</span>
-                        </div>
-                    </div>
-                </article>
-
-
-                <article className="skill-card column-layout">
-                    <FaTerminal className="skill-icon" />
-                    <div className="skill-content">
+                <div className="dashboard-panel systems-panel">
+                    <div className="panel-header">
+                        <FaCog />
                         <h2>Systems Environment</h2>
-                        <div className="two-column-grid">
-                            <div>
-                                <h3>System Engineering</h3>
-                                <ul className="skill-list">
-                                    <li><FaGitAlt /> Git/GitHub</li>
-                                    <li><FaLinux /> Linux Kernels</li>
-                                    <li><FaWindows /> Windows Server</li>
-
-                                </ul>
-                            </div>
-                            <div>
-                                <h3>Terminal Expertise</h3>
-                                <ul className="skill-list">
-                                    <li>Bash/Zsh Scripting</li>
-                                    <li>PowerShell</li>
-                                    <li>SSH/Telnet</li>
-                                    <li>CLI Development</li>
-                                </ul>
-                            </div>
+                    </div>
+                    <div className="systems-grid">
+                        <div className="system-item">
+                            <FaGitAlt className="system-icon" />
+                            <span>Git/GitHub</span>
+                        </div>
+                        <div className="system-item">
+                            <FaLinux className="system-icon" />
+                            <span>Linux Kernels</span>
+                        </div>
+                        <div className="system-item">
+                            <FaWindows className="system-icon" />
+                            <span>Windows Server</span>
+                        </div>
+                        <div className="system-item">
+                            <FaTerminal className="system-icon" />
+                            <span>Shell Scripting</span>
+                        </div>
+                        <div className="system-item">
+                            <FaDocker className="system-icon" />
+                            <span>Containers</span>
+                        </div>
+                        <div className="system-item">
+                            <FaCloud className="system-icon" />
+                            <span>Cloud Infrastructure</span>
                         </div>
                     </div>
-                </article>
+                </div>
 
-                <article className="skill-card list-layout">
-                    <FaCalculator className="skill-icon" />
-                    <div className="skill-content">
-                        <h2>Theory & Fundamentals</h2>
-                        <div className="two-column-list">
-                            <ul className="skill-list">
-                                <li>Discrete Mathematics</li>
-                                <li>Algorithm Analysis</li>
-                                <li>Formal Logic</li>
-                                <li>Complexity Theory</li>
-                            </ul>
-                            <ul className="skill-list">
-                                <li>Automata Theory</li>
-                                <li>Computational Models</li>
-                                <li>Cryptographic Theory</li>
-                                <li>Number Theory</li>
-                            </ul>
+                <div className="dashboard-panel data-panel">
+                    <div className="panel-header">
+                        <FaDatabase />
+                        <h2>Data Systems</h2>
+                    </div>
+                    <div className="data-grid">
+                        <div className="data-item">PostgreSQL</div>
+                        <div className="data-item">MySQL</div>
+                        <div className="data-item">SQLite</div>
+                        <div className="data-item">BadgerDB</div>
+                        <div className="data-item">Redis</div>
+                        <div className="data-item">MongoDB</div>
+                    </div>
+                </div>
+
+                <div className="dashboard-panel security-panel">
+                    <div className="panel-header">
+                        <FaShieldAlt />
+                        <h2>Security Specialization</h2>
+                    </div>
+                    <div className="security-grid">
+                        <div className="security-item">
+                            <FaLock className="security-icon" />
+                            <span>Embedded System Security</span>
+                        </div>
+                        <div className="security-item">
+                            <FaLock className="security-icon" />
+                            <span>Cryptographic Implementations</span>
+                        </div>
+                        <div className="security-item">
+                            <FaLock className="security-icon" />
+                            <span>Firmware Reverse Engineering</span>
+                        </div>
+                        <div className="security-item">
+                            <FaLock className="security-icon" />
+                            <span>Secure Boot & TPM</span>
+                        </div>
+                        <div className="security-item">
+                            <FaLock className="security-icon" />
+                            <span>Penetration Testing & Defending</span>
+                        </div>
+                        <div className="security-item">
+                            <FaLock className="security-icon" />
+                            <span>Hardware Security Modules</span>
+                        </div>
+                        <div className="security-item">
+                            <FaLock className="security-icon" />
+                            <span>Vulnerability Research</span>
+                        </div>
+                        <div className="security-item">
+                            <FaLock className="security-icon" />
+                            <span>Secure Architecture Design</span>
                         </div>
                     </div>
-                </article>
+                </div>
+
+                <div className="dashboard-panel theory-panel">
+                    <div className="panel-header">
+                        <FaBrain />
+                        <h2>Theoretical Foundations</h2>
+                    </div>
+                    <div className="theory-grid">
+                        <div className="theory-column">
+                            <div className="theory-item">Discrete Mathematics</div>
+                            <div className="theory-item">Algorithm Analysis</div>
+                            <div className="theory-item">Formal Logic</div>
+                            <div className="theory-item">Complexity Theory</div>
+                        </div>
+                        <div className="theory-column">
+                            <div className="theory-item">Automata Theory</div>
+                            <div className="theory-item">Computational Models</div>
+                            <div className="theory-item">Cryptographic Theory</div>
+                            <div className="theory-item">Number Theory</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="dashboard-panel network-panel">
+                    <div className="panel-header">
+                        <FaNetworkWired />
+                        <h2>Network & Infrastructure</h2>
+                    </div>
+                    <div className="network-list">
+                        <span className="network-item">TCP/IP Protocol Suite</span>
+                        <span className="network-item">Network Security</span>
+                        <span className="network-item">Packet Analysis</span>
+                        <span className="network-item">API Design</span>
+                        <span className="network-item">Microservices</span>
+                        <span className="network-item">CI/CD Pipelines</span>
+                    </div>
+                </div>
             </div>
+
+            <footer className="dashboard-footer">
+                <div className="metric-item">Security Focus: 85%</div>
+                <div className="metric-item">Full-Stack Capability: 90%</div>
+                <div className="metric-item">Systems Design: 92%</div>
+                <div className="footer-status">Updated April 2025</div>
+            </footer>
         </section>
     );
 }

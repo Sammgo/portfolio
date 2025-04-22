@@ -1,106 +1,90 @@
-import { FaCode, FaUniversity, FaTools, FaProjectDiagram } from 'react-icons/fa';
+import { useState } from 'react';
+import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import './Timeline.css';
 
 export default function Timeline() {
+    const timelineItems = [
+        {
+            year: "2022-2023",
+            title: "CNC Machine Operator",
+            details: [
+                "Precision machining",
+                "Heidenhain programming",
+                "Engineering projects",
+                "Quality control"
+            ]
+        },
+        {
+            year: "2023-2024",
+            title: "Computer Science",
+            details: [
+                "First year studies",
+                "Python development",
+                "Student leadership",
+                "Database fundamentals"
+            ]
+        },
+        {
+            year: "2024-2025",
+            title: "Security Focus",
+            details: [
+                "Network security",
+                "Advanced mathematics",
+                "System architecture",
+                "Vulnerability assessment"
+            ]
+        },
+        {
+            year: "2025-2026",
+            title: "Advanced Research",
+            details: [
+                "Machine learning",
+                "Cybersecurity research",
+                "Capstone projects",
+                "Team leadership"
+            ]
+        },
+        {
+            year: "2026-2027",
+            title: "Professional Development",
+            details: [
+                "Industry internship",
+                "Specialized certifications",
+                "Research publication",
+                "Conference presentations"
+            ]
+        },
+        {
+            year: "2027-2028",
+            title: "Career Launch",
+            details: [
+                "Security engineering",
+                "Full-stack development",
+                "Cloud infrastructure",
+                "AI/ML integration"
+            ]
+        }
+    ];
+
     return (
         <section className="timeline-section">
-            <div className="timeline-header">
-                <h1 className="timeline-title">Career Timeline</h1>
-                <p className="timeline-subtitle">Professional & academic milestones</p>
-            </div>
-
             <div className="timeline-container">
-
                 <div className="timeline-line"></div>
-
-
-                <div className="timeline-item left">
-                    <div className="timeline-content">
-                        <div className="timeline-icon">
-                            <FaTools />
-                        </div>
-                        <h3>2022-2023</h3>
-                        <h2>CNC Machine Operator</h2>
-                        <p className="company">Wenham Profiles, Harlow</p>
-                        <ul className="timeline-list">
-                            <li>Precision machining for film industry props</li>
-                            <li>Heidenhain programming specialist</li>
-                            <li>High-tolerance engineering projects</li>
-                        </ul>
-                        <div className="timeline-tags">
-                            <span>Manufacturing</span>
-                            <span>Precision Engineering</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="timeline-item right">
-                    <div className="timeline-content">
-                        <div className="timeline-icon">
-                            <FaUniversity />
-                        </div>
-                        <h3>2023-2024</h3>
-                        <h2>First Year Computer Science</h2>
-                        <p className="company">Royal Holloway, University of London</p>
-                        <ul className="timeline-list">
-                            <li>Achieved high first</li>
-                            <li>Python Game Development Project</li>
-                            <li>Managed 350+ student CS group</li>
-                        </ul>
-                        <div className="timeline-project">
-                            <FaProjectDiagram />
-                            <div>
-                                <h4>Doodle Jump inspired game</h4>
-                                <p>East-Asian themed Python game using simpleGUI</p>
-                                <div className="tech-tags">
-                                    <span>Python</span>
-                                    <span>Game Development</span>
-                                </div>
+                <div className="timeline-items">
+                    {timelineItems.map((item, index) => (
+                        <div className="timeline-item" key={index}>
+                            <div className="timeline-marker"></div>
+                            <div className="timeline-content">
+                                <div className="timeline-year">{item.year}</div>
+                                <h3 className="timeline-title">{item.title}</h3>
+                                <ul className="timeline-details">
+                                    {item.details.map((detail, i) => (
+                                        <li key={i}>{detail}</li>
+                                    ))}
+                                </ul>
                             </div>
                         </div>
-                    </div>
-                </div>
-
-                <div className="timeline-item left">
-                    <div className="timeline-content">
-                        <div className="timeline-icon">
-                            <FaCode />
-                        </div>
-                        <h3>2024-2025</h3>
-                        <h2>Second Year CS Specialization</h2>
-                        <p className="company">Information Security Focus</p>
-                        <ul className="timeline-list">
-                            <li>Currently pursuing First class degree</li>
-                            <li>Advanced discrete maths modules</li>
-                            <li>Network security implementations</li>
-                        </ul>
-                        <div className="timeline-project">
-                            <FaProjectDiagram />
-                            <div>
-                                <h4>Restaurant Management System</h4>
-                                <p>Full-stack solution with React & Flask</p>
-                                <div className="tech-tags">
-                                    <span>React</span>
-                                    <span>Flask</span>
-                                    <span>SQL</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="timeline-item future right">
-                    <div className="timeline-content">
-                        <div className="timeline-icon">
-                            <FaUniversity />
-                        </div>
-                        <h3>2025-2027</h3>
-                        <h2>Final Year</h2>
-                        <p className="company">PLACEHOLDER</p>
-                        <div className="future-message">
-                            PLACEHOLDER
-                        </div>
-                    </div>
+                    ))}
                 </div>
             </div>
         </section>

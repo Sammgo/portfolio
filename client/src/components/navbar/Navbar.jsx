@@ -1,58 +1,66 @@
-import { Link, useLocation } from 'react-router-dom';
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import './Navbar.css';
 
-export default function SideNavbar() {
-    const location = useLocation();
-    const isActive = (path) => location.pathname === path;
-    const navRef = useRef(null);
+export default function SideNavbar({ activeSection, onSectionChange }) {
+    const sections = ['home', 'skills', 'projects', 'timeline', 'trivia', 'album-ranking'];
+    const [menuOpen, setMenuOpen] = useState(window.innerWidth > 768);
 
-    // Add subtle hover effect on active link indicator
     useEffect(() => {
-        const handleMouseMove = (e) => {
-            const activeLink = navRef.current?.querySelector('.active-link');
-            if (activeLink) {
-                const rect = activeLink.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-
-                activeLink.style.setProperty('--x', `${x}px`);
-                activeLink.style.setProperty('--y', `${y}px`);
+        const handleResize = () => {
+            if (window.innerWidth > 768) {
+                setMenuOpen(true);
+            } else {
+                setMenuOpen(false);
             }
         };
 
-        document.addEventListener('mousemove', handleMouseMove);
-        return () => {
-            document.removeEventListener('mousemove', handleMouseMove);
-        };
-    }, [location]);
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
+
+    // Function to handle navigation click
+    const handleNavClick = (sectionId) => {
+        // Close mobile menu if needed
+        if (window.innerWidth <= 768) {
+            setMenuOpen(false);
+        }
+
+        // Call the parent's onSectionChange handler to update activeSection state
+        if (onSectionChange) {
+            onSectionChange(sectionId);
+        }
+    };
 
     return (
-        <nav className="side-navbar" ref={navRef}>
-            <div className="side-navbar-content">
-                <Link to="/" className="logo">
+        <nav className={`side-navbar ${menuOpen ? 'open' : ''}`}>
+            <div className="navbar-header">
+                <div
+                    className="logo"
+                    onClick={() => handleNavClick('home')}
+                >
                     Sam Mathews
-                </Link>
-                <div className="nav-links">
-                    <Link to="/" className={`nav-link ${isActive('/') ? 'active-link' : ''}`}>
-                        Home
-                    </Link>
-                    <Link to="/skills" className={`nav-link ${isActive('/skills') ? 'active-link' : ''}`}>
-                        Skills
-                    </Link>
-                    <Link to="/projects" className={`nav-link ${isActive('/projects') ? 'active-link' : ''}`}>
-                        Projects
-                    </Link>
-                    <Link to="/Timeline" className={`nav-link ${isActive('/Timeline') ? 'active-link' : ''}`}>
-                        Timeline
-                    </Link>
-                    <Link to="/trivia" className={`nav-link ${isActive('/trivia') ? 'active-link' : ''}`}>
-                        Trivia
-                    </Link>
-                    <Link to="/album-ranking" className={`nav-link ${isActive('/album-ranking') ? 'active-link' : ''}`}>
-                        Album Ranking
-                    </Link>
                 </div>
+                <div className="subtitle">Infosec Student</div>
+
+                <button
+                    className="mobile-toggle"
+                    onClick={() => setMenuOpen(!menuOpen)}
+                    aria-label="Toggle menu"
+                >
+                    {menuOpen ? '×' : '☰'}
+                </button>
+            </div>
+
+            <div className="nav-links">
+                {sections.map((section) => (
+                    <div
+                        key={section}
+                        onClick={() => handleNavClick(section)}
+                        className={`nav-link ${activeSection === section ? 'active' : ''}`}
+                    >
+                        {section.charAt(0).toUpperCase() + section.slice(1).replace('-', ' ')}
+                    </div>
+                ))}
             </div>
         </nav>
     );
