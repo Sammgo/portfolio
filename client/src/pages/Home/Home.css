@@ -180,3 +180,169 @@
     }
 }
 
+
+
+@media (max-width: 768px) {
+    .home-section {
+        min-height: 100vh;
+        padding: 30px 20px;
+        display: flex;
+        align-items: center;
+    }
+
+    .content-wrapper {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        align-items: center;
+    }
+
+
+    .image-container {
+        order: 1;
+        max-width: 150px;
+        margin: 0 auto;
+    }
+
+    .text-content {
+        order: 2;
+        padding: 0;
+        text-align: center;
+    }
+
+    .main-heading {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .sub-heading {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+    }
+
+
+    .description {
+        font-size: 0.9rem;
+        line-height: 1.4;
+        margin-bottom: 15px;
+    }
+
+
+    .description:nth-of-type(2) {
+        display: none;
+    }
+
+
+    .button-group {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .contact-button {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+        min-width: 0;
+        flex: 1 1 30%;
+        margin: 0;
+        text-align: center;
+    }
+}
+
+
+@media (max-width: 480px) {
+    .home-section {
+        padding: 20px 15px;
+    }
+
+    .image-container {
+        max-width: 130px;
+    }
+
+    .main-heading {
+        font-size: 1.7rem;
+        margin-bottom: 8px;
+    }
+
+    .sub-heading {
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+    }
+
+    .description {
+        font-size: 0.85rem;
+        line-height: 1.3;
+        margin-bottom: 15px;
+        max-width: 280px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+
+    .button-group {
+        gap: 8px;
+    }
+
+    .contact-button {
+        padding: 8px 10px;
+        font-size: 0.85rem;
+        border-radius: 6px;
+    }
+}
+
+
+@media (max-height: 700px) {
+    .home-section {
+        padding: 15px;
+    }
+
+    .content-wrapper {
+        gap: 15px;
+    }
+
+    .image-container {
+        max-width: 120px;
+    }
+
+    .main-heading {
+        font-size: 1.6rem;
+        margin-bottom: 5px;
+    }
+
+    .sub-heading {
+        font-size: 1rem;
+        margin-bottom: 10px;
+    }
+
+    .description {
+        margin-bottom: 12px;
+    }
+}
+
+
+@media (max-height: 600px) {
+    .image-container {
+        max-width: 90px;
+    }
+
+    .main-heading {
+        font-size: 1.4rem;
+    }
+
+    .sub-heading {
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+    }
+
+    .description {
+        font-size: 0.8rem;
+        line-height: 1.2;
+        margin-bottom: 10px;
+    }
+
+    .contact-button {
+        padding: 6px 8px;
+        font-size: 0.75rem;
+    }
+}
+

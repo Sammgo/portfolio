@@ -107,14 +107,15 @@
 }
 
 
+/* Tablet Breakpoint */
 @media (max-width: 900px) {
     .timeline-container {
-        width: 95%;
+        width: 100%;
+        padding: 1rem;
     }
 
     .timeline-content {
-        width: 180px;
-        padding: 1rem;
+        width: 160px;
     }
 
     .timeline-title {
@@ -126,52 +127,44 @@
     }
 }
 
+/* Mobile Breakpoint */
 @media (max-width: 768px) {
     .timeline-section {
-        padding: 2rem 0;
+        padding: 1rem 0;
+        min-height: auto;
+        overflow-x: auto;
     }
 
     .timeline-container {
-        padding: 2rem 1rem;
+        min-width: 800px;
+        padding: 1rem;
+        padding-left: 2rem; /* Add extra padding on the left */
+        margin-left: 1rem; /* Add margin to prevent first card cutoff */
     }
 
+    /* Keep the horizontal layout but make it scrollable */
     .timeline-line {
-        left: 20px;
-        right: 20px;
+        left: 60px; /* Increased from 50px */
+        right: 50px;
     }
 
     .timeline-items {
-        flex-direction: column;
-        align-items: flex-start;
+        flex-direction: row;
+        justify-content: space-around;
+        padding-left: 1rem; /* Additional padding for items */
     }
 
     .timeline-item {
-        width: 100%;
-        text-align: left;
-        margin: 2rem 0;
-        padding-left: 40px;
+        flex: 0 0 180px;
     }
 
-    .timeline-marker {
-        position: absolute;
-        left: -8px;
-        top: 20px;
+    /* Give the first item extra space */
+    .timeline-item:first-child {
+        margin-left: 0.5rem;
     }
 
     .timeline-content {
-        position: relative;
-        width: 100%;
-        left: 0;
-        transform: none;
-        top: auto !important;
-        bottom: auto !important;
-        margin: 0.75rem 0;
-    }
-}
-
-
-@media (max-width: 480px) {
-    .timeline-content {
+        width: 160px;
         padding: 0.75rem;
     }
 
@@ -187,7 +180,41 @@
         font-size: 0.75rem;
     }
 
+    .timeline-details li {
+        margin: 0.3rem 0;
+    }
+}
+
+/* Small Phone Tweaks */
+@media (max-width: 480px) {
+    .timeline-container {
+        padding-left: 2.5rem; /* More padding for smallest screens */
+        margin-left: 1.5rem; /* More margin for smallest screens */
+    }
+
+    .timeline-content {
+        width: 140px;
+        padding: 0.6rem;
+    }
+
     .timeline-item {
-        margin: 1.5rem 0;
+        flex: 0 0 160px;
+    }
+
+    .timeline-item:first-child {
+        margin-left: 1rem; /* Even more space for first item on smallest screens */
+    }
+
+    .timeline-year {
+        font-size: 0.8rem;
+    }
+
+    .timeline-title {
+        font-size: 0.8rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .timeline-details {
+        font-size: 0.7rem;
     }
 }

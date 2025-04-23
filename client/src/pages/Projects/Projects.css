@@ -314,25 +314,46 @@
     z-index: 10;
 }
 
+
+
 @media (max-width: 960px) {
     .window-container {
-        width: 90%;
+        width: 95%;
         height: 75vh;
     }
 
     .md-content-block {
         grid-template-columns: 1fr;
     }
+
+    .terminal-filename {
+        max-width: 180px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .md-h1 {
+        font-size: 1.6rem;
+    }
+
+    .md-h2 {
+        font-size: 1.2rem;
+    }
+
+    .md-p {
+        font-size: 0.95rem;
+    }
 }
 
 @media (max-width: 768px) {
     .projects-section {
-        padding: 5rem 1rem;
+        padding: 4rem 1rem;
     }
 
     .window-container {
         height: 80vh;
-        width: 92%;
+        width: 95%;
     }
 
     .projects-navigation {
@@ -340,22 +361,327 @@
     }
 
     .project-content {
-        padding: 1.5rem 1.5rem 4rem;
+        padding: 1.5rem 1.5rem 3.5rem;
     }
 
     .md-h1 {
-        font-size: 1.5rem;
+        font-size: 1.3rem;
+        word-break: break-word;
+    }
+
+    .md-h2 {
+        font-size: 1rem;
+        word-break: break-word;
+    }
+
+    .md-preview-content {
+        padding: 1rem;
+    }
+
+    .md-p {
+        font-size: 0.85rem;
+        line-height: 1.5;
+    }
+
+    .md-tech {
+        font-size: 0.85rem;
+    }
+
+    .md-code {
+        font-size: 0.75rem;
+    }
+
+    .md-footer {
+        font-size: 0.7rem;
+    }
+
+    .projects-container {
+        scroll-snap-type: y proximity;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .terminal-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.8rem;
+    }
+
+    .terminal-filename {
+        max-width: 160px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .project-card {
+        height: auto;
+        min-height: 100%;
+    }
+
+    .project-index {
+        font-size: 0.75rem;
     }
 }
 
 @media (max-width: 480px) {
     .window-container {
-        width: 95%;
+        width: 100%;
         height: 85vh;
         border-radius: 4px;
     }
 
     .project-card {
         padding: 0;
+    }
+
+    .project-content {
+        padding: 1rem 1rem 3rem;
+        height: auto;
+        min-height: 100%;
+    }
+
+    .md-preview-content {
+        padding: 0.75rem;
+    }
+
+    .terminal-header {
+        font-size: 0.7rem;
+        margin-bottom: 1rem;
+    }
+
+    .md-h1 {
+        font-size: 1.1rem;
+    }
+
+    .md-h2 {
+        font-size: 0.9rem;
+    }
+
+    .md-tech {
+        margin-bottom: 1rem;
+        font-size: 0.8rem;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+    }
+
+    .md-code {
+        font-size: 0.7rem;
+        padding: 0.1rem 0.3rem;
+        display: inline-block;
+        margin-bottom: 3px;
+    }
+
+    .md-p {
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+
+    .project-index {
+        bottom: 1rem;
+        right: 1rem;
+        font-size: 0.7rem;
+    }
+
+    .terminal-filename {
+        max-width: 120px;
+    }
+
+    .projects-container::-webkit-scrollbar {
+        width: 3px;
+    }
+
+    .nav-indicator {
+        margin-bottom: 1.5rem;
+    }
+
+    .nav-dot {
+        width: 8px;
+        height: 8px;
+    }
+
+    /* Improve touch scrolling */
+    .projects-container {
+        overscroll-behavior: contain;
+        scroll-padding: 10px;
+    }
+
+    /* Fix card height issues */
+    .project-card {
+        flex: 0 0 auto;
+    }
+
+    .md-footer {
+        font-size: 0.65rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .md-h1 {
+        font-size: 1rem;
+    }
+
+    .md-h2 {
+        font-size: 0.85rem;
+        margin-top: 0.8rem;
+    }
+
+    .md-content-block {
+        gap: 0.8rem;
+    }
+
+    .md-p {
+        font-size: 0.75rem;
+        line-height: 1.4;
+    }
+
+    .md-tech {
+        font-size: 0.75rem;
+    }
+
+    .md-code {
+        font-size: 0.65rem;
+    }
+
+    .window-title {
+        font-size: 0.7rem;
+        max-width: 50%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .terminal-filename {
+        max-width: 90px;
+    }
+
+    .terminal-header {
+        font-size: 0.65rem;
+    }
+
+    .control {
+        width: 10px;
+        height: 10px;
+    }
+
+    .projects-navigation {
+        width: 35px;
+    }
+
+    .md-footer {
+        font-size: 0.6rem;
+    }
+
+    .project-index {
+        font-size: 0.65rem;
+    }
+}
+
+@media (max-height: 700px) {
+    .projects-section {
+        padding: 1.5rem 1rem;
+    }
+
+    .window-container {
+        height: 90vh;
+    }
+
+    .md-hr {
+        margin: 0.75rem 0;
+        height: 0.2rem;
+    }
+
+    .md-footer {
+        margin-top: 0.75rem;
+        padding-top: 0.75rem;
+    }
+
+    .md-h1 {
+        font-size: 1.1rem;
+    }
+
+    .md-h2 {
+        font-size: 0.9rem;
+    }
+
+    .md-p {
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+
+    /* Improve scroll behavior */
+    .projects-container {
+        scroll-snap-type: y proximity;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+    .window-container {
+        height: 95vh;
+    }
+
+    .md-content-block {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .md-h1 {
+        font-size: 1rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .md-h2 {
+        font-size: 0.85rem;
+        margin-top: 0.3rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .md-tech {
+        margin-bottom: 0.3rem;
+        font-size: 0.75rem;
+    }
+
+    .md-p {
+        font-size: 0.75rem;
+        line-height: 1.3;
+    }
+
+    .md-code {
+        font-size: 0.65rem;
+    }
+
+    .md-hr {
+        margin: 0.3rem 0;
+        height: 0.15rem;
+    }
+
+    .md-footer {
+        margin-top: 0.3rem;
+        padding-top: 0.3rem;
+        font-size: 0.6rem;
+    }
+
+    .project-content {
+        padding: 1rem 1rem 2.5rem;
+    }
+
+    /* Improve touch scrolling for landscape */
+    .projects-container {
+        scroll-snap-type: y proximity;
+    }
+
+    .project-card {
+        height: auto;
+        min-height: 100%;
+    }
+
+    .terminal-header {
+        font-size: 0.65rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .project-index {
+        font-size: 0.65rem;
     }
 }

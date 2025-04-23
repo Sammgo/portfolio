@@ -227,4 +227,98 @@
     }
 }
 
+/* Add these media queries to your existing Skills.css file */
+
+@media (max-width: 768px) {
+    .terminal-window {
+        margin: 10px auto;
+        max-width: 98%;
+    }
+
+    .terminal-content {
+        min-height: auto;
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .terminal-command {
+        font-size: 11px;
+        gap: 2px;
+        margin-bottom: 2px;
+    }
+
+    .command {
+        margin-left: 4px;
+    }
+
+    .file {
+        margin-left: 2px;
+    }
+
+    .terminal-output {
+        padding: 2px 0 2px 8px;
+        margin-left: 4px;
+    }
+
+    .neofetch-output {
+        flex-direction: column;
+        margin-bottom: 6px;
+        padding-bottom: 6px;
+    }
+
+    .ascii-art {
+        font-size: 6px;
+        line-height: 0.9;
+        transform: scale(0.8);
+        transform-origin: left top;
+    }
+
+    .system-info {
+        margin-left: 0;
+        margin-top: 4px;
+        font-size: 11px;
+        line-height: 1.2;
+    }
+
+    .system-info p {
+        margin: 1px 0;
+    }
+
+    .skill-list {
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    .terminal-section {
+        margin-bottom: 6px;
+    }
+}
+
+@media (max-width: 480px) {
+    .terminal-content {
+        padding: 8px;
+        font-size: 10px;
+    }
+
+    .ascii-art {
+        font-size: 5px;
+        line-height: 0.8;
+        transform: scale(0.7);
+    }
+
+    .system-info {
+        font-size: 10px;
+        line-height: 1.1;
+    }
+
+    .terminal-command {
+        font-size: 10px;
+    }
+
+    .skill-list {
+        font-size: 10px;
+        line-height: 1.3;
+    }
+}
+
 
