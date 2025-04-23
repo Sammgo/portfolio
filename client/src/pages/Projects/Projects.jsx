@@ -7,6 +7,30 @@ export default function Projects() {
 
     const projects = [
         {
+            id: 'rising-pixel',
+            title: "The Rising Pixel",
+            subtitle: "Python game inspired by Doodle Jump with Eastern theme",
+            tech: ["Python", "SimpleGUI"],
+            image: '/images/rising_pixel.jpg',
+            details: "A Doodle Jump-style game with an Eastern aesthetic created during Year 1 CS studies. Built using SimpleGUI library despite minimal documentation. "
+        },
+        {
+            id: 'portfolio-website',
+            title: "Portfolio Website",
+            subtitle: "Full-stack portfolio with Linux-inspired UI design",
+            tech: ["React JSX", "Echo Framework", "Database", "CSS"],
+            image: '/images/portfolio.jpg',
+            details: "A personal portfolio website featuring a database backend built with Echo framework and a React JSX frontend. The UI features a Linux-inspired design with terminal aesthetics and custom CSS styling for a unique developer-focused presentation."
+        },
+        {
+            id: 'restaurant-management',
+            title: "Restaurant Management System",
+            subtitle: "Year 2 team project with Flask backend",
+            tech: ["Flask", "Python", "SQL"],
+            image: '/images/resturant_system.jpg',
+            details: "Developed as part of a Year 2 team project, I was responsible for designing and implementing almost the  backend of this restaurant management system using Flask. Created robust API endpoints and database interactions to handle orders, Authentication and more."
+        },
+        {
             id: 'fast-phone-charger',
             title: "Phone Charger",
             subtitle: "Universal charging solution with power management",
@@ -20,11 +44,11 @@ export default function Projects() {
             subtitle: "Keylogger for Windows designed for an interview for penetration testing role",
             tech: ["Python", "Windows"],
             image: '/images/keylogger.jpg',
-            details: "This is a keylogger I created for a penetration testing interview. It captures keystrokes across the entire PC and saves them to a file. The code is designed to be simple and effective, demonstrating my understanding of Python and basic security concepts."
+            details: "This is a keylogger I created for a penetration testing interview. It captures keystrokes across the entire PC and saves them to a file. The code is designed to be simple and effective."
         },
     ];
 
-    // Set up intersection observer to detect which project is in view
+
     useEffect(() => {
         const options = {
             root: null,
@@ -52,7 +76,7 @@ export default function Projects() {
         };
     }, []);
 
-    // Navigate to specific project
+
     const scrollToProject = (index) => {
         projectRefs.current[index].scrollIntoView({
             behavior: 'smooth',

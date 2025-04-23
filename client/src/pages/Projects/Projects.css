@@ -1,7 +1,7 @@
 .projects-section {
     width: 100%;
     min-height: 100vh;
-    padding: 4rem 2rem;
+    padding: 8rem 2rem;
     background-color: #0a0a0a;
     color: #ffffff;
     font-family: 'Ubuntu Mono', 'Droid Sans Mono', monospace;
@@ -11,9 +11,9 @@
 }
 
 .window-container {
-    width: 90%;
+    width: 80%;
     max-width: 1000px;
-    height: 85vh;
+    height: 75vh;
     background-color: rgba(22, 22, 26, 0.8);
     backdrop-filter: blur(10px);
     border-radius: 6px;
@@ -22,6 +22,7 @@
     border: 1px solid rgba(255, 255, 255, 0.1);
     overflow: hidden;
     position: relative;
+    margin: 0 auto;
 }
 
 .window-header {
@@ -135,6 +136,7 @@
     scroll-snap-type: y mandatory;
     scrollbar-width: thin;
     scrollbar-color: rgba(167, 139, 250, 0.5) rgba(30, 30, 46, 0.7);
+    background-color: rgba(24, 24, 36, 0.7);
 }
 
 .projects-container::-webkit-scrollbar {
@@ -152,21 +154,25 @@
 
 .project-card {
     height: 100%;
+    min-height: 100%;
     scroll-snap-align: center;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 2rem;
+    padding: 0;
 }
 
 .project-content {
     background-color: rgba(24, 24, 36, 0.7);
-    border-radius: 4px;
-    border: 1px solid rgba(167, 139, 250, 0.15);
+    border-radius: 0;
+    border: none;
     padding: 2.5rem 2.5rem 4rem;
     width: 100%;
+    height: 100%;
     position: relative;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
 }
 
 .terminal-header {
@@ -187,7 +193,6 @@
     font-weight: bold;
 }
 
-
 .md-preview {
     background-color: transparent;
     color: #cdd6f4;
@@ -198,12 +203,15 @@
     position: relative;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     border: none;
+    flex: 1;
 }
 
 .md-preview-content {
     padding: 1.5rem;
     flex: 1;
     line-height: 1.6;
+    display: flex;
+    flex-direction: column;
 }
 
 .md-h1 {
@@ -258,6 +266,7 @@
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
     margin-bottom: 1.5rem;
+    flex: 1;
 }
 
 .md-image-container {
@@ -307,8 +316,8 @@
 
 @media (max-width: 960px) {
     .window-container {
-        width: 95%;
-        height: 80vh;
+        width: 90%;
+        height: 75vh;
     }
 
     .md-content-block {
@@ -318,11 +327,12 @@
 
 @media (max-width: 768px) {
     .projects-section {
-        padding: 2rem 1rem;
+        padding: 5rem 1rem;
     }
 
     .window-container {
-        height: 85vh;
+        height: 80vh;
+        width: 92%;
     }
 
     .projects-navigation {
@@ -340,12 +350,12 @@
 
 @media (max-width: 480px) {
     .window-container {
-        width: 100%;
-        height: 90vh;
+        width: 95%;
+        height: 85vh;
         border-radius: 4px;
     }
 
     .project-card {
-        padding: 1rem;
+        padding: 0;
     }
 }
