@@ -106,7 +106,6 @@
     margin: 0.4rem 0;
 }
 
-
 /* Tablet Breakpoint */
 @media (max-width: 900px) {
     .timeline-container {
@@ -127,94 +126,262 @@
     }
 }
 
-/* Mobile Breakpoint */
+/* Mobile Breakpoint - Single Card Carousel */
 @media (max-width: 768px) {
     .timeline-section {
-        padding: 1rem 0;
-        min-height: auto;
-        overflow-x: auto;
+        padding: 2rem 1rem;
+        min-height: 100vh;
+        align-items: center;
+        justify-content: center;
+        display: flex;
     }
 
     .timeline-container {
-        min-width: 800px;
-        padding: 1rem;
-        padding-left: 2rem; /* Add extra padding on the left */
-        margin-left: 1rem; /* Add margin to prevent first card cutoff */
+        width: 100%;
+        max-width: 400px;
+        padding: 0;
+        position: relative;
     }
 
-    /* Keep the horizontal layout but make it scrollable */
+    /* Hide the horizontal line on mobile */
     .timeline-line {
-        left: 60px; /* Increased from 50px */
-        right: 50px;
+        display: none;
     }
 
+    /* Single card container */
     .timeline-items {
-        flex-direction: row;
-        justify-content: space-around;
-        padding-left: 1rem; /* Additional padding for items */
+        position: relative;
+        width: 100%;
+        height: 500px;
+        overflow: hidden;
+        border-radius: 20px;
+        background: var(--timeline-card-bg);
+        border: 1px solid rgba(255,255,255,0.15);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.5);
     }
 
     .timeline-item {
-        flex: 0 0 180px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transform: translateX(100%);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
     }
 
-    /* Give the first item extra space */
-    .timeline-item:first-child {
-        margin-left: 0.5rem;
+    .timeline-item.active {
+        opacity: 1;
+        transform: translateX(0);
     }
 
+    .timeline-item.prev {
+        transform: translateX(-100%);
+    }
+
+    /* Hide the circular markers */
+    .timeline-marker {
+        display: none;
+    }
+
+    /* Card content styling */
     .timeline-content {
-        width: 160px;
-        padding: 0.75rem;
+        position: static;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        transform: none;
+        padding: 3rem 2rem;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    /* Reset positioning */
+    .timeline-item:nth-child(odd) .timeline-content,
+    .timeline-item:nth-child(even) .timeline-content {
+        bottom: auto;
+        top: auto;
+        position: static;
+        margin: 0;
+        width: 100%;
+        height: 100%;
     }
 
     .timeline-year {
-        font-size: 0.85rem;
+        font-size: 1.1rem;
+        margin: 0 0 1.5rem 0;
+        font-weight: 700;
+        color: var(--timeline-accent);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        opacity: 0.9;
     }
 
     .timeline-title {
-        font-size: 0.85rem;
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+        color: var(--timeline-text);
+        font-weight: 600;
+        line-height: 1.2;
     }
 
     .timeline-details {
-        font-size: 0.75rem;
+        font-size: 1rem;
+        line-height: 1.8;
+        margin: 0;
+        max-width: 280px;
     }
 
     .timeline-details li {
-        margin: 0.3rem 0;
+        margin: 1rem 0;
+        padding: 0;
+        position: relative;
+        color: var(--timeline-text-secondary);
+        list-style: none;
+    }
+
+    .timeline-details li::before {
+        content: '';
+        position: absolute;
+        left: -1.5rem;
+        top: 0.9rem;
+        width: 4px;
+        height: 4px;
+        background: var(--timeline-accent);
+        border-radius: 50%;
+        transform: translateY(-50%);
+    }
+
+    /* Navigation arrows */
+    .timeline-nav {
+        position: absolute;
+        top: 35%;
+        transform: translateY(-50%);
+        width: 20px;
+        height: 20px;
+        background: rgba(255,255,255,0.1);
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 35%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+        z-index: 10;
+    }
+
+    .timeline-nav:hover {
+        background: rgba(255,255,255,0.2);
+        border-color: rgba(255,255,255,0.4);
+        transform: translateY(-50%) scale(1.1);
+    }
+
+    .timeline-nav.prev {
+        left: -25px;
+    }
+
+    .timeline-nav.next {
+        right: -25px;
+    }
+
+    .timeline-nav::before {
+        content: '';
+        width: 12px;
+        height: 12px;
+        border: 2px solid var(--timeline-accent);
+        border-bottom: none;
+        border-left: none;
+        transform: rotate(-135deg);
+    }
+
+    .timeline-nav.next::before {
+        transform: rotate(45deg);
+    }
+
+    /* Dot indicators */
+    .timeline-dots {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 1rem;
+        z-index: 10;
+    }
+
+    .timeline-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.3);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .timeline-dot.active {
+        background: var(--timeline-accent);
+        border-color: var(--timeline-accent);
+        transform: scale(1.2);
+    }
+
+    .timeline-dot:hover {
+        background: rgba(255,255,255,0.5);
+        transform: scale(1.1);
     }
 }
 
-/* Small Phone Tweaks */
+/* Small Phone Adjustments */
 @media (max-width: 480px) {
-    .timeline-container {
-        padding-left: 2.5rem; /* More padding for smallest screens */
-        margin-left: 1.5rem; /* More margin for smallest screens */
-    }
-
-    .timeline-content {
-        width: 140px;
-        padding: 0.6rem;
+    .timeline-section {
+        padding: 1.5rem 0.75rem;
     }
 
     .timeline-item {
-        flex: 0 0 160px;
+        margin-bottom: 1.25rem;
     }
 
-    .timeline-item:first-child {
-        margin-left: 1rem; /* Even more space for first item on smallest screens */
+    .timeline-item:not(:last-child)::after {
+        bottom: -20px;
+        border-left: 10px solid transparent;
+        border-right: 10px solid transparent;
+        border-top: 14px solid var(--timeline-accent);
+    }
+
+    .timeline-content {
+        padding: 1.25rem;
+        border-radius: 12px;
     }
 
     .timeline-year {
-        font-size: 0.8rem;
+        font-size: 0.9rem;
+        margin-bottom: 0.875rem;
     }
 
     .timeline-title {
-        font-size: 0.8rem;
-        margin-bottom: 0.3rem;
+        font-size: 1.15rem;
+        margin-bottom: 1rem;
     }
 
     .timeline-details {
-        font-size: 0.7rem;
+        font-size: 0.9rem;
+    }
+
+    .timeline-details li {
+        margin: 0.6rem 0;
+        padding-left: 1.25rem;
     }
 }

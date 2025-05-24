@@ -144,9 +144,7 @@ export default function Projects() {
                                                 <p className="md-p">{project.details}</p>
                                             </div>
 
-                                            <div className="md-footer">
-                                                <span className="md-meta">Last updated: April 2025</span>
-                                            </div>
+
                                         </div>
                                     </div>
 
