@@ -685,3 +685,369 @@
         font-size: 0.65rem;
     }
 }
+
+/* Mobile-first improvements - add these to your existing CSS */
+
+@media (max-width: 768px) {
+    .projects-section {
+        padding: 2rem 0.5rem; /* Reduced padding */
+        min-height: 100vh;
+        height: 100vh; /* Force full height */
+    }
+
+    .window-container {
+        height: 95vh; /* Use most of viewport */
+        width: 98%;
+        margin: 0 auto;
+    }
+
+    .window-header {
+        padding: 0.3rem 0.5rem; /* Smaller header */
+        font-size: 0.75rem;
+    }
+
+    .window-controls {
+        gap: 8px;
+    }
+
+    .control {
+        width: 10px;
+        height: 10px;
+    }
+
+    .projects-navigation {
+        width: 35px; /* Narrower navigation */
+        padding-top: 1rem;
+    }
+
+    .nav-indicator {
+        margin-bottom: 1rem; /* Tighter spacing */
+    }
+
+    .nav-dot {
+        width: 8px;
+        height: 8px;
+    }
+
+    .project-content {
+        padding: 1rem 1rem 2.5rem; /* Much smaller padding */
+        height: 100%;
+        overflow-y: auto;
+    }
+
+    .terminal-header {
+        font-size: 0.7rem;
+        margin-bottom: 0.8rem;
+        flex-wrap: nowrap; /* Prevent wrapping */
+    }
+
+    .terminal-filename {
+        max-width: 120px;
+    }
+
+    .md-preview-content {
+        padding: 0.5rem; /* Minimal padding */
+        gap: 0.5rem;
+    }
+
+    .md-h1 {
+        font-size: 1.1rem; /* Smaller heading */
+        margin-bottom: 0.4rem;
+        line-height: 1.2;
+    }
+
+    .md-h2 {
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+        margin-bottom: 0.5rem;
+        line-height: 1.2;
+    }
+
+    .md-tech {
+        margin-bottom: 0.8rem;
+        font-size: 0.75rem;
+        line-height: 1.3;
+    }
+
+    .md-code {
+        font-size: 0.7rem;
+        padding: 0.1rem 0.3rem;
+        margin: 0 0.1rem;
+    }
+
+    .md-hr {
+        margin: 0.8rem 0;
+        height: 0.15rem;
+    }
+
+    .md-content-block {
+        grid-template-columns: 1fr; /* Stack content */
+        gap: 0.8rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .md-image-container {
+        max-height: 150px; /* Limit image height */
+        overflow: hidden;
+    }
+
+    .md-img {
+        height: 150px;
+        object-fit: cover;
+    }
+
+    .md-p {
+        font-size: 0.8rem;
+        line-height: 1.4;
+        margin: 0;
+    }
+
+    .project-index {
+        bottom: 0.8rem;
+        right: 1rem;
+        font-size: 0.7rem;
+    }
+
+    /* Make sure content fits in viewport */
+    .projects-container {
+        height: calc(95vh - 35px); /* Account for header */
+    }
+
+    .project-card {
+        height: 100%;
+        min-height: unset; /* Remove min-height constraint */
+    }
+}
+
+@media (max-width: 480px) {
+    .projects-section {
+        padding: 1rem 0.25rem; /* Even smaller padding */
+    }
+
+    .window-container {
+        width: 99%;
+        height: 97vh; /* Use almost full viewport */
+        border-radius: 3px;
+    }
+
+    .window-header {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.7rem;
+    }
+
+    .window-title {
+        font-size: 0.7rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .control {
+        width: 8px;
+        height: 8px;
+    }
+
+    .projects-navigation {
+        width: 30px;
+        padding-top: 0.5rem;
+    }
+
+    .nav-indicator {
+        margin-bottom: 0.8rem;
+    }
+
+    .nav-dot {
+        width: 6px;
+        height: 6px;
+    }
+
+    .project-content {
+        padding: 0.75rem 0.75rem 2rem;
+    }
+
+    .terminal-header {
+        font-size: 0.65rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .terminal-filename {
+        max-width: 100px;
+    }
+
+    .md-preview-content {
+        padding: 0.25rem;
+    }
+
+    .md-h1 {
+        font-size: 1rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .md-h2 {
+        font-size: 0.85rem;
+        margin: 0.3rem 0;
+    }
+
+    .md-tech {
+        margin-bottom: 0.5rem;
+        font-size: 0.7rem;
+    }
+
+    .md-code {
+        font-size: 0.65rem;
+        padding: 0.05rem 0.2rem;
+    }
+
+    .md-hr {
+        margin: 0.5rem 0;
+        height: 0.1rem;
+    }
+
+    .md-content-block {
+        gap: 0.5rem;
+    }
+
+    .md-image-container {
+        max-height: 120px;
+    }
+
+    .md-img {
+        height: 120px;
+    }
+
+    .md-p {
+        font-size: 0.75rem;
+        line-height: 1.3;
+    }
+
+    .project-index {
+        bottom: 0.5rem;
+        right: 0.75rem;
+        font-size: 0.65rem;
+    }
+
+    /* Optimize scrolling */
+    .projects-container {
+        height: calc(97vh - 30px);
+        scroll-snap-type: y proximity;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .projects-container::-webkit-scrollbar {
+        width: 2px;
+    }
+}
+
+@media (max-width: 380px) {
+    .window-container {
+        height: 98vh;
+    }
+
+    .projects-navigation {
+        width: 25px;
+    }
+
+    .project-content {
+        padding: 0.5rem 0.5rem 1.5rem;
+    }
+
+    .md-h1 {
+        font-size: 0.9rem;
+    }
+
+    .md-h2 {
+        font-size: 0.8rem;
+    }
+
+    .md-tech {
+        font-size: 0.65rem;
+    }
+
+    .md-code {
+        font-size: 0.6rem;
+    }
+
+    .md-p {
+        font-size: 0.7rem;
+        line-height: 1.25;
+    }
+
+    .md-image-container {
+        max-height: 100px;
+    }
+
+    .md-img {
+        height: 100px;
+    }
+
+    .terminal-header {
+        font-size: 0.6rem;
+    }
+
+    .terminal-filename {
+        max-width: 80px;
+    }
+}
+
+/* Landscape orientation fixes for mobile */
+@media (orientation: landscape) and (max-height: 500px) {
+    .projects-section {
+        padding: 0.5rem 0.25rem;
+    }
+
+    .window-container {
+        height: 98vh;
+    }
+
+    .project-content {
+        padding: 0.5rem 0.75rem 1.5rem;
+    }
+
+    .md-content-block {
+        grid-template-columns: 1.2fr 1fr; /* Side by side in landscape */
+        gap: 0.75rem;
+    }
+
+    .md-image-container {
+        max-height: 140px;
+    }
+
+    .md-img {
+        height: 140px;
+    }
+
+    .md-h1 {
+        font-size: 0.9rem;
+        margin-bottom: 0.2rem;
+    }
+
+    .md-h2 {
+        font-size: 0.8rem;
+        margin: 0.2rem 0;
+    }
+
+    .md-tech {
+        margin-bottom: 0.3rem;
+        font-size: 0.65rem;
+    }
+
+    .md-hr {
+        margin: 0.3rem 0;
+    }
+
+    .md-p {
+        font-size: 0.7rem;
+        line-height: 1.2;
+    }
+}
+
+/* Ensure content always fits */
+@media (max-height: 600px) {
+    .projects-section {
+        padding: 0.5rem;
+        height: 100vh;
+    }
+
+    .window-container {
+        height: 95vh;
+    }
+}

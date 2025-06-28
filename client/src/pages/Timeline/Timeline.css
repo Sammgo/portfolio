@@ -126,262 +126,155 @@
     }
 }
 
-/* Mobile Breakpoint - Single Card Carousel */
 @media (max-width: 768px) {
     .timeline-section {
         padding: 2rem 1rem;
-        min-height: 100vh;
-        align-items: center;
-        justify-content: center;
-        display: flex;
+        min-height: auto;
+        display: block;
     }
 
     .timeline-container {
-        width: 100%;
-        max-width: 400px;
-        padding: 0;
-        position: relative;
+        max-width: 100%;
+        padding: 0 1rem;
     }
 
-    /* Hide the horizontal line on mobile */
-    .timeline-line {
-        display: none;
-    }
-
-    /* Single card container */
     .timeline-items {
-        position: relative;
-        width: 100%;
-        height: 500px;
-        overflow: hidden;
-        border-radius: 20px;
-        background: var(--timeline-card-bg);
-        border: 1px solid rgba(255,255,255,0.15);
-        box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        display: flex;
+        flex-direction: column;
+        height: auto !important;
+        overflow: visible !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding-left: 0;
+    }
+
+    .timeline-items::before {
+        left: 12px;
+        top: 20px;
+        bottom: 20px;
     }
 
     .timeline-item {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        opacity: 0;
-        transform: translateX(100%);
-        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+        opacity: 1 !important;
+        transform: none !important;
+        margin-bottom: 2rem;
+        padding-left: 2rem;
+        animation: none !important;
     }
 
-    .timeline-item.active {
-        opacity: 1;
-        transform: translateX(0);
-    }
-
-    .timeline-item.prev {
-        transform: translateX(-100%);
-    }
-
-    /* Hide the circular markers */
-    .timeline-marker {
-        display: none;
-    }
-
-    /* Card content styling */
     .timeline-content {
-        position: static;
-        width: 100%;
-        height: 100%;
-        margin: 0;
-        transform: none;
-        padding: 3rem 2rem;
-        background: transparent;
-        border: none;
-        border-radius: 0;
-        box-shadow: none;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-    }
-
-    /* Reset positioning */
-    .timeline-item:nth-child(odd) .timeline-content,
-    .timeline-item:nth-child(even) .timeline-content {
-        bottom: auto;
-        top: auto;
-        position: static;
-        margin: 0;
-        width: 100%;
-        height: 100%;
+        position: relative !important;
+        width: 100% !important;
+        padding: 1.5rem !important;
+        margin: 0 !important;
+        background: var(--timeline-card-bg) !important;
+        backdrop-filter: none !important;
     }
 
     .timeline-year {
-        font-size: 1.1rem;
-        margin: 0 0 1.5rem 0;
-        font-weight: 700;
-        color: var(--timeline-accent);
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        opacity: 0.9;
+        font-size: 0.9rem !important;
+        margin-bottom: 0.75rem !important;
     }
 
     .timeline-title {
-        font-size: 1.8rem;
-        margin-bottom: 2rem;
-        color: var(--timeline-text);
-        font-weight: 600;
-        line-height: 1.2;
+        font-size: 1.2rem !important;
+        margin-bottom: 0.75rem !important;
+    }
+
+    .timeline-title::after {
+        width: 30px;
     }
 
     .timeline-details {
-        font-size: 1rem;
-        line-height: 1.8;
-        margin: 0;
-        max-width: 280px;
+        font-size: 0.9rem !important;
+        padding-left: 0.5rem !important;
     }
 
     .timeline-details li {
-        margin: 1rem 0;
-        padding: 0;
-        position: relative;
-        color: var(--timeline-text-secondary);
-        list-style: none;
+        margin: 0.5rem 0 !important;
+        padding-left: 1rem !important;
     }
 
     .timeline-details li::before {
-        content: '';
-        position: absolute;
-        left: -1.5rem;
-        top: 0.9rem;
-        width: 4px;
-        height: 4px;
-        background: var(--timeline-accent);
-        border-radius: 50%;
-        transform: translateY(-50%);
+        font-size: 0.9rem !important;
+        top: 2px !important;
     }
 
-    /* Navigation arrows */
+    .timeline-marker {
+        left: 4px !important;
+        top: 6px !important;
+        width: 16px !important;
+        height: 16px !important;
+    }
+
     .timeline-nav {
-        position: absolute;
-        top: 35%;
-        transform: translateY(-50%);
-        width: 20px;
-        height: 20px;
-        background: rgba(255,255,255,0.1);
-        border: 1px solid rgba(255,255,255,0.2);
-        border-radius: 35%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        backdrop-filter: blur(10px);
-        z-index: 10;
-    }
-
-    .timeline-nav:hover {
-        background: rgba(255,255,255,0.2);
-        border-color: rgba(255,255,255,0.4);
-        transform: translateY(-50%) scale(1.1);
+        width: 30px !important;
+        height: 30px !important;
+        background: rgba(255,255,255,0.1) !important;
+        border: 1px solid rgba(255,255,255,0.2) !important;
+        backdrop-filter: blur(4px) !important;
     }
 
     .timeline-nav.prev {
-        left: -25px;
+        left: 10px !important;
     }
 
     .timeline-nav.next {
-        right: -25px;
+        right: 10px !important;
     }
 
     .timeline-nav::before {
-        content: '';
-        width: 12px;
-        height: 12px;
-        border: 2px solid var(--timeline-accent);
-        border-bottom: none;
-        border-left: none;
-        transform: rotate(-135deg);
+        width: 8px !important;
+        height: 8px !important;
+        border-width: 1px !important;
     }
 
-    .timeline-nav.next::before {
-        transform: rotate(45deg);
-    }
-
-    /* Dot indicators */
-    .timeline-dots {
-        position: absolute;
-        bottom: 2rem;
-        left: 50%;
-        transform: translateX(-50%);
-        display: flex;
-        gap: 1rem;
-        z-index: 10;
-    }
-
-    .timeline-dot {
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        background: rgba(255,255,255,0.3);
-        cursor: pointer;
-        transition: all 0.3s ease;
-        border: 1px solid rgba(255,255,255,0.1);
-    }
-
-    .timeline-dot.active {
-        background: var(--timeline-accent);
-        border-color: var(--timeline-accent);
-        transform: scale(1.2);
-    }
-
-    .timeline-dot:hover {
-        background: rgba(255,255,255,0.5);
-        transform: scale(1.1);
+    .timeline-container {
+        padding: 0 2rem !important;
     }
 }
 
-/* Small Phone Adjustments */
+
+}
+
 @media (max-width: 480px) {
-    .timeline-section {
-        padding: 1.5rem 0.75rem;
-    }
-
-    .timeline-item {
-        margin-bottom: 1.25rem;
-    }
-
-    .timeline-item:not(:last-child)::after {
-        bottom: -20px;
-        border-left: 10px solid transparent;
-        border-right: 10px solid transparent;
-        border-top: 14px solid var(--timeline-accent);
-    }
-
     .timeline-content {
-        padding: 1.25rem;
-        border-radius: 12px;
-    }
-
-    .timeline-year {
-        font-size: 0.9rem;
-        margin-bottom: 0.875rem;
+        padding: 1rem !important;
     }
 
     .timeline-title {
-        font-size: 1.15rem;
-        margin-bottom: 1rem;
+        font-size: 1.1rem !important;
     }
 
     .timeline-details {
-        font-size: 0.9rem;
+        font-size: 0.85rem !important;
     }
 
     .timeline-details li {
-        margin: 0.6rem 0;
-        padding-left: 1.25rem;
+        padding-left: 0.75rem !important;
+    }
+
+    .timeline-marker {
+        width: 14px !important;
+        height: 14px !important;
+        left: 5px !important;
+    }
+
+    .timeline-nav {
+        width: 28px !important;
+        height: 28px !important;
+    }
+
+    .timeline-nav::before {
+        width: 6px !important;
+        height: 6px !important;
+    }
+
+    .timeline-container {
+        padding: 0 1.5rem !important;
     }
 }
