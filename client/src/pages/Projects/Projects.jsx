@@ -15,6 +15,14 @@ export default function Projects() {
             details: "A Doodle Jump-style game with an Eastern aesthetic created during Year 1 CS studies. Built using SimpleGUI library despite minimal documentation. "
         },
         {
+            id: 'Huawei-Audio-Manager',
+            title: "Huawei Audio Manager",
+            subtitle: "Daemon in C, programmed to find soundcard",
+            tech: ["C", "linux daemon"],
+            image: '/images/daemon.png',
+            details: "This is a deamon I programmed in C so find, register and connect to my laptop's soundcard on Ubuntu which wasn't automatically found. "
+        },
+        {
             id: 'portfolio-website',
             title: "Portfolio Website",
             subtitle: "Full-stack portfolio with Linux-inspired UI design",
