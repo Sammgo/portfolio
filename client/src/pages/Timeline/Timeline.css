@@ -220,11 +220,11 @@
     }
 
     .timeline-nav.prev {
-        left: 10px !important;
+        left: 20px !important;
     }
 
     .timeline-nav.next {
-        right: 10px !important;
+        right: 20px !important;
     }
 
     .timeline-nav::before {
@@ -234,11 +234,8 @@
     }
 
     .timeline-container {
-        padding: 0 2rem !important;
+        padding: 0 3rem !important;
     }
-}
-
-
 }
 
 @media (max-width: 480px) {
@@ -269,12 +266,20 @@
         height: 28px !important;
     }
 
+    .timeline-nav.prev {
+        left: 15px !important;
+    }
+
+    .timeline-nav.next {
+        right: 15px !important;
+    }
+
     .timeline-nav::before {
         width: 6px !important;
         height: 6px !important;
     }
 
     .timeline-container {
-        padding: 0 1.5rem !important;
+        padding: 0 2.5rem !important;
     }
 }

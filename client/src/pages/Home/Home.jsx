@@ -15,7 +15,7 @@ export default function Home() {
                     </h2>
                     <p className="description">
                         Computer Science student at Royal Holloway specialising in Information Security.
-                        Passionate about secure system architecture, cryptographic implementations as well as penetration testing & defense.
+                        Interest rests in Cryptographic implementations, secure system architecture, as well as penetration testing & defense.
                     </p>
 
                     <p className="description">

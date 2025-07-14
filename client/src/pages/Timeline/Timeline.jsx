@@ -1,8 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 export default function Timeline() {
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isMobile, setIsMobile] = useState(false);
+    const [touchStart, setTouchStart] = useState(0);
+    const [touchEnd, setTouchEnd] = useState(0);
+    const containerRef = useRef(null);
 
     const timelineItems = [
         {
@@ -30,19 +33,20 @@ export default function Timeline() {
             title: "CS Year 2 @ RHUL",
             details: [
                 "Network security",
-                "Advanced mathematics",
+                "Advanced mathematics and algorithms",
                 "System architecture",
-                "Vulnerability assessment"
+                "Databases design",
+                "Basic cryptography"
             ]
         },
         {
             year: "2025-2026",
             title: "CS Year 3 @ RHUL",
             details: [
-                "Cryptography",
+                "Advanced Cryptography",
                 "Infrastructure Security",
                 "Embedded systems Security",
-                "Full project in Lattice based crytpgraphy(probably)"
+                "Full project in Lattice based cryptography"
             ]
         },
     ];
@@ -69,11 +73,43 @@ export default function Timeline() {
         setCurrentIndex(index);
     };
 
+    // Touch handlers for swipe functionality
+    const handleTouchStart = (e) => {
+        setTouchStart(e.targetTouches[0].clientX);
+    };
+
+    const handleTouchMove = (e) => {
+        setTouchEnd(e.targetTouches[0].clientX);
+    };
+
+    const handleTouchEnd = () => {
+        if (!touchStart || !touchEnd) return;
+
+        const distance = touchStart - touchEnd;
+        const isLeftSwipe = distance > 50;
+        const isRightSwipe = distance < -50;
+
+        if (isLeftSwipe) {
+            nextSlide();
+        } else if (isRightSwipe) {
+            prevSlide();
+        }
+
+        setTouchStart(0);
+        setTouchEnd(0);
+    };
+
     return (
         <section className="timeline-section">
             <div className="timeline-container">
                 <div className="timeline-line"></div>
-                <div className="timeline-items">
+                <div
+                    className="timeline-items"
+                    ref={containerRef}
+                    onTouchStart={handleTouchStart}
+                    onTouchMove={handleTouchMove}
+                    onTouchEnd={handleTouchEnd}
+                >
                     {timelineItems.map((item, index) => (
                         <div
                             className={`timeline-item ${
@@ -100,31 +136,18 @@ export default function Timeline() {
                         </div>
                     ))}
 
-                    {/* Mobile Navigation */}
+                    {/* Mobile Navigation - Only Dots */}
                     {isMobile && (
-                        <>
-                            <button
-                                className="timeline-nav prev"
-                                onClick={prevSlide}
-                                aria-label="Previous timeline item"
-                            ></button>
-                            <button
-                                className="timeline-nav next"
-                                onClick={nextSlide}
-                                aria-label="Next timeline item"
-                            ></button>
-
-                            <div className="timeline-dots">
-                                {timelineItems.map((_, index) => (
-                                    <button
-                                        key={index}
-                                        className={`timeline-dot ${index === currentIndex ? 'active' : ''}`}
-                                        onClick={() => goToSlide(index)}
-                                        aria-label={`Go to timeline item ${index + 1}`}
-                                    ></button>
-                                ))}
-                            </div>
-                        </>
+                        <div className="timeline-dots">
+                            {timelineItems.map((_, index) => (
+                                <button
+                                    key={index}
+                                    className={`timeline-dot ${index === currentIndex ? 'active' : ''}`}
+                                    onClick={() => goToSlide(index)}
+                                    aria-label={`Go to timeline item ${index + 1}`}
+                                ></button>
+                            ))}
+                        </div>
                     )}
                 </div>
             </div>
@@ -258,7 +281,7 @@ export default function Timeline() {
                     }
                 }
 
-                /* Mobile Breakpoint - Single Card Carousel */
+                /* Mobile Breakpoint - Single Card Carousel with Swipe */
                 @media (max-width: 768px) {
                     .timeline-section {
                         padding: 2rem 1rem;
@@ -288,6 +311,8 @@ export default function Timeline() {
                         background: var(--timeline-card-bg);
                         border: 1px solid rgba(255,255,255,0.15);
                         box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+                        touch-action: pan-x;
+                        user-select: none;
                     }
 
                     .timeline-item {
@@ -391,52 +416,6 @@ export default function Timeline() {
                         transform: translateY(-50%);
                     }
 
-                    .timeline-nav {
-                        position: absolute;
-                        top: 50%;
-                        transform: translateY(-50%);
-                        width: 50px;
-                        height: 50px;
-                        background: rgba(255,255,255,0.1);
-                        border: 1px solid rgba(255,255,255,0.2);
-                        border-radius: 50%;
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        cursor: pointer;
-                        transition: all 0.3s ease;
-                        backdrop-filter: blur(10px);
-                        z-index: 10;
-                    }
-
-                    .timeline-nav:hover {
-                        background: rgba(255,255,255,0.2);
-                        border-color: rgba(255,255,255,0.4);
-                        transform: translateY(-50%) scale(1.1);
-                    }
-
-                    .timeline-nav.prev {
-                        left: -25px;
-                    }
-
-                    .timeline-nav.next {
-                        right: -25px;
-                    }
-
-                    .timeline-nav::before {
-                        content: '';
-                        width: 12px;
-                        height: 12px;
-                        border: 2px solid var(--timeline-accent);
-                        border-bottom: none;
-                        border-left: none;
-                        transform: rotate(-135deg);
-                    }
-
-                    .timeline-nav.next::before {
-                        transform: rotate(45deg);
-                    }
-
                     .timeline-dots {
                         position: absolute;
                         bottom: 2rem;
@@ -497,19 +476,6 @@ export default function Timeline() {
                     .timeline-details {
                         font-size: 0.9rem;
                         max-width: 250px;
-                    }
-
-                    .timeline-nav {
-                        width: 45px;
-                        height: 45px;
-                    }
-
-                    .timeline-nav.prev {
-                        left: -20px;
-                    }
-
-                    .timeline-nav.next {
-                        right: -20px;
                     }
 
                     .timeline-dots {

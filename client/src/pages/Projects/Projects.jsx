@@ -17,10 +17,10 @@ export default function Projects() {
         {
             id: 'Huawei-Audio-Manager',
             title: "Huawei Audio Manager",
-            subtitle: "Daemon in C, programmed to find soundcard",
+            subtitle: "Daemon in C, programmed to fix soundcard issue on my laptop.",
             tech: ["C", "linux daemon"],
             image: '/images/daemon.png',
-            details: "This is a deamon I programmed in C so find, register and connect to my laptop's soundcard on Ubuntu which wasn't automatically found. "
+            details: "This is a deamon I programmed in C so find, register and connect to my laptop's soundcard on Ubuntu which wasn't automatically found or supported on Linux systems. "
         },
         {
             id: 'portfolio-website',
@@ -28,7 +28,7 @@ export default function Projects() {
             subtitle: "Full-stack portfolio with Linux-inspired UI design",
             tech: ["React JSX", "Echo Framework", "Database", "CSS"],
             image: '/images/portfolio.jpg',
-            details: "A personal portfolio website featuring a database backend built with Echo framework and a React JSX frontend. The UI features a Linux-inspired design with terminal aesthetics and custom CSS styling for a unique developer-focused presentation."
+            details: "A personal portfolio website featuring a database backend built with Echo framework and a React JSX frontend. "
         },
         {
             id: 'restaurant-management',
@@ -52,7 +52,7 @@ export default function Projects() {
             subtitle: "Keylogger for Windows designed for an interview for penetration testing role",
             tech: ["Python", "Windows"],
             image: '/images/keylogger.jpg',
-            details: "This is a keylogger I created for a penetration testing interview. It captures keystrokes across the entire PC and saves them to a file. The code is designed to be simple and effective."
+            details: "This is a keylogger I created for a penetration testing interview. It captures keystrokes across the entire PC and saves them to a file."
         },
     ];
 
