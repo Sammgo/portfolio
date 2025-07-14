@@ -5,6 +5,7 @@ import (
 	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo/v4/middleware"
 	"net/http"
+	"os"
 	"portfolio/database"
 )
 
@@ -43,7 +44,11 @@ func main() {
 	// Routes
 	e.GET("/api/albums", getAlbums(db))
 
-	e.Logger.Fatal(e.Start(":8080"))
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+	e.Logger.Fatal(e.Start(":" + port))
 }
 
 func getAlbums(db *sql.DB) echo.HandlerFunc {
