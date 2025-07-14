@@ -1,0 +1,37 @@
+name: portfolio-app
+services:
+  - name: react-frontend
+    source_dir: /client
+    github:
+      repo: SamToTheEnd/portfolio
+      branch: main
+    run_command: serve -s build -l $PORT
+    build_command: npm ci && npm run build
+    environment_slug: node-js
+    instance_count: 1
+    instance_size_slug: basic-xxs
+    http_port: 8080
+    routes:
+      - path: /
+    envs:
+      - key: NODE_ENV
+        value: production
+
+  - name: go-backend
+    source_dir: /server
+    github:
+      repo: SamToTheEnd/portfolio
+      branch: main
+    run_command: ./main
+    build_command: go build -o main .
+    environment_slug: go
+    instance_count: 1
+    instance_size_slug: basic-xxs
+    http_port: 8080
+    routes:
+      - path: /api
+    envs:
+      - key: PORT
+        value: "8080"
+      - key: ECHO_ENV
+        value: production
