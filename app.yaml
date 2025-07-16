@@ -1,0 +1,24 @@
+name: portfolio
+services:
+  - name: backend
+    source_dir: /server
+    github:
+      repo: SamToTheEnd/portfolio
+      branch: main
+    run_command: go run main.go
+    environment_slug: go
+    instance_count: 1
+    instance_size_slug: basic-xxs
+    routes:
+      - path: /api
+  - name: frontend
+    source_dir: /client
+    github:
+      repo: SamToTheEnd/portfolio
+      branch: main
+    run_command: npm run preview
+    environment_slug: node-js
+    instance_count: 1
+    instance_size_slug: basic-xxs
+    routes:
+      - path: /
