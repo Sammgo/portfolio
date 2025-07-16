@@ -1,0 +1,26 @@
+stages:
+  - build
+
+build-backend:
+  image: golang:1.21-alpine
+  stage: build
+  script:
+    - cd server
+    - go mod download
+    - go build -o main .
+  artifacts:
+    paths:
+      - server/main
+    expire_in: 1 hour
+
+build-frontend:
+  image: node:18-alpine
+  stage: build
+  script:
+    - cd client
+    - npm install
+    - npm run build
+  artifacts:
+    paths:
+      - client/dist/
+    expire_in: 1 hour
