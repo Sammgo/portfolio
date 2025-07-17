@@ -6,6 +6,7 @@ import (
 	"github.com/labstack/echo/v4/middleware"
 	"net/http"
 	"os"
+	"path/filepath"
 	"portfolio/database"
 )
 
@@ -25,7 +26,10 @@ func main() {
 
 	// Initialize database with CSV data
 	database.ClearDatabase(db)
-	database.ImportFromCSV(db, "albums.csv")
+
+	// Find albums.csv using multiple possible locations
+	csvPath := findCSVPath()
+	database.ImportFromCSV(db, csvPath)
 
 	// Middleware
 	e.Use(middleware.Logger())
@@ -49,6 +53,47 @@ func main() {
 		port = "8080"
 	}
 	e.Logger.Fatal(e.Start(":" + port))
+}
+
+// findCSVPath searches for albums.csv in multiple possible locations
+func findCSVPath() string {
+	// Try current directory first
+	if fileExists("./albums.csv") {
+		return "./albums.csv"
+	}
+
+	// Try going up one level (project root)
+	if fileExists("../albums.csv") {
+		return "../albums.csv"
+	}
+
+	// Try working directory
+	wd, err := os.Getwd()
+	if err == nil {
+		path := filepath.Join(wd, "albums.csv")
+		if fileExists(path) {
+			return path
+		}
+	}
+
+	// Try executable directory
+	exe, err := os.Executable()
+	if err == nil {
+		exeDir := filepath.Dir(exe)
+		path := filepath.Join(exeDir, "albums.csv")
+		if fileExists(path) {
+			return path
+		}
+	}
+
+	// Fallback to project root relative to server
+	return "../albums.csv"
+}
+
+// fileExists checks if a file exists
+func fileExists(path string) bool {
+	_, err := os.Stat(path)
+	return err == nil
 }
 
 func getAlbums(db *sql.DB) echo.HandlerFunc {

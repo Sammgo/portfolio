@@ -294,9 +294,7 @@
     z-index: 10;
 }
 
-/* Responsive Design - Mobile First Approach */
 
-/* Large tablets and small desktops */
 @media (max-width: 1200px) {
     .trivia-section {
         height: 100vh;
@@ -331,7 +329,7 @@
     }
 }
 
-/* Tablets */
+
 @media (max-width: 992px) {
     .trivia-section {
         height: 100vh;
@@ -407,7 +405,6 @@
     }
 }
 
-/* Mobile phones */
 @media (max-width: 768px) {
     .trivia-section {
         height: 100vh;
@@ -525,7 +522,7 @@
     }
 }
 
-/* Small mobile phones */
+
 @media (max-width: 576px) {
     .trivia-section {
         padding: 0.25rem;
@@ -581,7 +578,7 @@
     }
 }
 
-/* Very small screens and landscape phones */
+
 @media (max-width: 480px) {
     .image-block {
         height: 22vh;
@@ -602,7 +599,7 @@
     }
 }
 
-/* Extra small screens */
+
 @media (max-width: 360px) {
     .trivia-section {
         padding: 0.125rem;
@@ -634,7 +631,7 @@
     }
 }
 
-/* Short screens (landscape orientation) */
+
 @media (max-height: 600px) {
     .trivia-section {
         height: 100vh;
@@ -661,7 +658,7 @@
     }
 }
 
-/* Very short screens */
+
 @media (max-height: 500px) {
     .image-block {
         height: 35vh;
@@ -684,7 +681,7 @@
     }
 }
 
-/* Force visibility of navigation on touch devices */
+
 @media (max-width: 992px) {
     .carousel-nav-button,
     .carousel-indicators {
@@ -698,7 +695,7 @@
     }
 }
 
-/* Ensure scrollable content doesn't overflow */
+
 @media (max-width: 992px) {
     .trivia-panel {
         overflow-y: auto;

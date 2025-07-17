@@ -54,12 +54,12 @@ export default function Trivia() {
             imageAlt: "China travels",
             contentType: "locations",
             locations: [
-                { name: "Xi'an", details: "Terracotta Army\nCity Walls" },
-                { name: "Nanjing", details: "Yangtze River\nMing Mausoleum" },
-                { name: "Talinn", details: "Orthodox churches\nCity walls" },
-                { name: "Stockholm", details: "Royal palaces\nMeatballs" },
-                { name: "Berlin", details: "Berlin Wall\nCurrywurst" },
-                { name: "Amsterdam", details: "Cheese\nCanals" }
+                { name: "Xi'an",  },
+                { name: "Nanjing",},
+                { name: "Talinn", },
+                { name: "Stockholm",},
+                { name: "Berlin",  },
+                { name: "Amsterdam", }
             ]
         }
     ];

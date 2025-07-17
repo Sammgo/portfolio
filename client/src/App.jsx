@@ -35,7 +35,7 @@ export default function App() {
         };
     }, []);
 
-    // Enhanced scroll detection
+    // scroll detection
     useEffect(() => {
         // Function to determine which section is most visible in the viewport
         const determineActiveSection = () => {
@@ -56,7 +56,7 @@ export default function App() {
                 const sectionHeight = rect.height;
                 const visiblePercentage = (visibleHeight / sectionHeight) * 100;
 
-                // Weight sections differently based on their position
+
                 // Prefer sections that are centered in the viewport
                 const viewportCenter = windowHeight / 2;
                 const sectionCenter = rect.top + (rect.height / 2);
@@ -83,9 +83,9 @@ export default function App() {
         const scrollContainer = document.querySelector('.scroll-container');
 
         if (scrollContainer) {
-            // Use a throttled scroll event to improve performance
+
             let lastScrollTime = 0;
-            const scrollThrottle = 100; // ms between scroll checks
+            const scrollThrottle = 100;
 
             const handleScroll = () => {
                 const now = Date.now();
@@ -147,7 +147,7 @@ export default function App() {
                 clearTimeout(scrollTimeout);
             };
         }
-    }, [activeSection]);  // Added activeSection as dependency
+    }, [activeSection]);
 
     // Handle direct navigation via buttons/links
     const handleSectionChange = (sectionId) => {

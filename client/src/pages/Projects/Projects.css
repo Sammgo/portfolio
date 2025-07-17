@@ -314,26 +314,44 @@
     z-index: 10;
 }
 
-/* IMPROVED MOBILE STYLING */
 @media (max-width: 768px) {
     .projects-section {
-        padding: 1rem 0.5rem 2rem;
+        padding: 1rem 0.5rem;
         min-height: 100vh;
-        height: auto;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 
     .window-container {
         width: 100%;
-        height: calc(100vh - 3rem);
+        height: 90vh;
+        max-height: 90vh;
         margin: 0;
-        border-radius: 0;
+        border-radius: 8px;
         max-width: none;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        overflow: hidden;
+    }
+
+    .projects-container {
+        flex: 1;
+        height: calc(100% - 60px);
+        overflow-y: auto;
+        scroll-snap-type: y mandatory;
+        border-bottom-left-radius: 8px;
+        border-bottom-right-radius: 8px;
     }
 
     .window-header {
         padding: 0.75rem 1rem;
-        height: auto;
-        min-height: 45px;
+        height: 50px;
+        min-height: 50px;
         flex-shrink: 0;
     }
 
@@ -351,8 +369,11 @@
     }
 
     .window-content {
+        flex: 1;
+        height: calc(100% - 50px);
+        display: flex;
         flex-direction: column;
-        height: calc(100% - 45px);
+        overflow: hidden;
     }
 
     .projects-navigation {
@@ -389,130 +410,142 @@
     }
 
     .projects-container {
-        width: 100%;
-        height: calc(100% - 60px);
-        scroll-snap-type: y mandatory;
         flex: 1;
+        height: calc(100% - 60px);
         overflow-y: auto;
+        scroll-snap-type: y mandatory;
     }
 
     .project-card {
-        min-height: calc(100vh - 3rem - 45px - 60px);
+        height: 100%;
+        min-height: 100%;
         scroll-snap-align: start;
         display: flex;
         flex-direction: column;
     }
 
     .project-content {
-        padding: 1.5rem 1.5rem 3rem;
-        height: auto;
-        min-height: 100%;
-        overflow-y: visible;
+        padding: 1rem;
+        height: 100%;
         flex: 1;
         display: flex;
         flex-direction: column;
+        overflow: hidden;
     }
 
     .terminal-header {
         font-size: 0.8rem;
-        margin-bottom: 1rem;
-        flex-wrap: wrap;
+        margin-bottom: 0.75rem;
+        flex-shrink: 0;
     }
 
     .terminal-filename {
-        max-width: none;
         word-break: break-word;
     }
 
     .md-preview {
-        overflow: visible;
+        flex: 1;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
     }
 
     .md-preview-content {
         padding: 0;
-        height: auto;
-        overflow: visible;
+        flex: 1;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
     }
 
     .md-h1 {
-        font-size: 1.5rem;
-        margin-bottom: 1rem;
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem;
         line-height: 1.3;
+        flex-shrink: 0;
     }
 
     .md-h2 {
-        font-size: 1.1rem;
-        margin: 1rem 0 0.8rem 0;
+        font-size: 1rem;
+        margin: 0.75rem 0 0.5rem 0;
         line-height: 1.4;
+        flex-shrink: 0;
     }
 
     .md-tech {
-        font-size: 0.9rem;
-        margin-bottom: 1rem;
+        font-size: 0.85rem;
+        margin-bottom: 0.75rem;
         line-height: 1.5;
+        flex-shrink: 0;
     }
 
     .md-code {
-        font-size: 0.8rem;
-        padding: 0.2rem 0.4rem;
+        font-size: 0.75rem;
+        padding: 0.2rem 0.3rem;
         margin: 0 0.1rem;
         display: inline-block;
         word-break: break-word;
     }
 
+    .md-hr {
+        margin: 0.75rem 0;
+        flex-shrink: 0;
+    }
+
     .md-content-block {
         grid-template-columns: 1fr;
-        gap: 1.5rem;
-        margin-bottom: 1rem;
+        gap: 1rem;
+        margin-bottom: 0.75rem;
+        flex: 1;
+        overflow: hidden;
     }
 
     .md-image-container {
         width: 100%;
-        height: auto;
-        max-height: none;
+        height: 180px;
+        flex-shrink: 0;
     }
 
     .md-img {
         width: 100%;
-        height: auto;
-        max-height: 250px;
+        height: 100%;
         object-fit: cover;
     }
 
     .md-p {
-        font-size: 0.9rem;
-        line-height: 1.6;
+        font-size: 0.85rem;
+        line-height: 1.5;
         margin-top: 0;
-    }
-
-    .md-hr {
-        margin: 1rem 0;
+        overflow-y: auto;
+        flex: 1;
     }
 
     .project-index {
-        position: static;
-        margin-top: 1.5rem;
-        text-align: center;
-        font-size: 0.8rem;
-        padding-bottom: 0.5rem;
+        position: absolute;
+        bottom: 0.75rem;
+        right: 1rem;
+        font-size: 0.75rem;
+        background-color: rgba(0, 0, 0, 0.7);
+        padding: 0.25rem 0.5rem;
+        border-radius: 3px;
     }
 }
 
-/* Extra small devices */
+
 @media (max-width: 480px) {
     .projects-section {
-        padding: 0.5rem 0.25rem 1.5rem;
+        padding: 0.5rem;
     }
 
     .window-container {
-        width: 100%;
-        height: calc(100vh - 2rem);
-        border-radius: 0;
+        height: calc(100vh - 1rem);
+        border-radius: 6px;
     }
 
     .window-header {
         padding: 0.5rem 0.75rem;
-        min-height: 40px;
+        height: 45px;
+        min-height: 45px;
     }
 
     .window-title {
@@ -522,6 +555,10 @@
     .control {
         width: 10px;
         height: 10px;
+    }
+
+    .window-content {
+        height: calc(100% - 45px);
     }
 
     .projects-navigation {
@@ -537,55 +574,65 @@
         height: 12px;
     }
 
-    .project-card {
-        min-height: calc(100vh - 2rem - 40px - 55px);
+    .projects-container {
+        height: calc(100% - 55px);
     }
 
     .project-content {
-        padding: 1rem 1rem 2.5rem;
+        padding: 0.75rem;
     }
 
     .md-h1 {
-        font-size: 1.3rem;
+        font-size: 1.2rem;
     }
 
     .md-h2 {
-        font-size: 1rem;
+        font-size: 0.9rem;
     }
 
     .md-tech {
-        font-size: 0.85rem;
+        font-size: 0.8rem;
     }
 
     .md-code {
-        font-size: 0.75rem;
+        font-size: 0.7rem;
     }
 
-    .md-img {
-        max-height: 200px;
+    .md-image-container {
+        height: 150px;
     }
 
     .md-p {
-        font-size: 0.85rem;
+        font-size: 0.8rem;
+    }
+
+    .project-index {
+        bottom: 0.5rem;
+        right: 0.75rem;
+        font-size: 0.7rem;
     }
 }
 
-/* Very small devices */
+
 @media (max-width: 360px) {
     .projects-section {
-        padding: 0.5rem 0.25rem 1rem;
+        padding: 0.25rem;
     }
 
     .window-container {
-        height: calc(100vh - 1.5rem);
+        height: calc(100vh - 0.5rem);
     }
 
-    .project-card {
-        min-height: calc(100vh - 1.5rem - 40px - 55px);
+    .window-content {
+        height: calc(100% - 45px);
+    }
+
+    .projects-container {
+        height: calc(100% - 55px);
     }
 
     .project-content {
-        padding: 0.75rem 0.75rem 2rem;
+        padding: 0.5rem;
     }
 
     .nav-indicator {
@@ -598,51 +645,60 @@
     }
 
     .md-h1 {
-        font-size: 1.2rem;
+        font-size: 1.1rem;
     }
 
     .md-h2 {
-        font-size: 0.95rem;
+        font-size: 0.85rem;
     }
 
     .md-tech {
-        font-size: 0.8rem;
+        font-size: 0.75rem;
     }
 
     .md-code {
-        font-size: 0.7rem;
-        padding: 0.15rem 0.3rem;
+        font-size: 0.65rem;
+        padding: 0.15rem 0.25rem;
     }
 
-    .md-img {
-        max-height: 180px;
+    .md-image-container {
+        height: 130px;
     }
 
     .md-p {
-        font-size: 0.8rem;
+        font-size: 0.75rem;
     }
 }
 
-/* Landscape orientation on mobile */
+
 @media (orientation: landscape) and (max-width: 768px) {
     .projects-section {
-        padding: 0.5rem 0.25rem 1rem;
+        padding: 0.5rem;
     }
 
     .window-container {
-        height: calc(100vh - 1.5rem);
+        height: calc(100vh - 1rem);
+    }
+
+    .window-header {
+        height: 40px;
+        min-height: 40px;
+    }
+
+    .window-content {
+        height: calc(100% - 40px);
     }
 
     .projects-navigation {
-        height: 50px;
+        height: 45px;
     }
 
-    .project-card {
-        min-height: calc(100vh - 1.5rem - 45px - 50px);
+    .projects-container {
+        height: calc(100% - 45px);
     }
 
     .project-content {
-        padding: 1rem 1rem 2rem;
+        padding: 0.75rem;
     }
 
     .md-content-block {
@@ -650,15 +706,15 @@
         gap: 1rem;
     }
 
-    .md-img {
-        max-height: 200px;
+    .md-image-container {
+        height: 120px;
     }
 
     .md-h1 {
-        font-size: 1.3rem;
+        font-size: 1.2rem;
     }
 
     .md-h2 {
-        font-size: 1rem;
+        font-size: 0.9rem;
     }
 }

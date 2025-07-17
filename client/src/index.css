@@ -281,21 +281,21 @@ html, body {
 
 
 
-/* Smooth transitions */
+
 html {
   scroll-behavior: smooth;
 }
 
-/* Hide scrollbar */
+
 .scroll-container {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE/Edge */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 .scroll-container::-webkit-scrollbar {
-  display: none; /* Chrome/Safari */
+  display: none;
 }
 
-/* index.css */
+
 .scroll-container {
   scroll-snap-type: y mandatory;
   height: 100vh;
@@ -310,7 +310,7 @@ section {
   position: relative;
 }
 
-/* Add these to your existing index.css */
+
 .scroll-container {
   scroll-snap-type: y mandatory;
   height: 100vh;

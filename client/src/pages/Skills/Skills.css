@@ -196,8 +196,8 @@
     }
 
     .terminal-window {
-        margin: 20px auto;
-        max-width: 95%;
+        margin: 0 auto;
+        max-width: 98%;
     }
 
     .terminal-content {
@@ -227,7 +227,7 @@
     }
 }
 
-/* Add these media queries to your existing Skills.css file */
+
 
 @media (max-width: 768px) {
     .terminal-window {
