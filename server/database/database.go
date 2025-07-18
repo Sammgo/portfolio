@@ -49,13 +49,12 @@ func InitDB() *sql.DB {
 }
 
 func ClearDatabase(db *sql.DB) {
-	// Delete all existing records
+	
 	_, err := db.Exec("DELETE FROM albums;")
 	if err != nil {
 		panic(fmt.Errorf("error clearing database: %v", err))
 	}
 
-	// Reset auto-increment counter (SQLite specific)
 	_, err = db.Exec("DELETE FROM sqlite_sequence WHERE name='albums';")
 	if err != nil {
 		fmt.Println("Note: Auto-increment reset not required for this database")

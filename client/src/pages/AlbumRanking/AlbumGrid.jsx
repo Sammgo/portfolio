@@ -12,7 +12,7 @@ const AlbumGrid = () => {
     useEffect(() => {
         const fetchAlbums = async () => {
             try {
-                // Use relative URL instead of hardcoded localhost
+
                 const response = await fetch('https://sammathews.co.uk/api/albums', {
                     method: 'GET',
                     headers: {
@@ -30,11 +30,11 @@ const AlbumGrid = () => {
                     throw new Error(`HTTP error! status: ${response.status} - ${response.statusText}. Response: ${errorText.substring(0, 200)}`);
                 }
 
-                // Get the raw response text first to debug
+
                 const responseText = await response.text();
                 console.log('Raw response:', responseText.substring(0, 200));
 
-                // Try to parse as JSON
+
                 let data;
                 try {
                     data = JSON.parse(responseText);
@@ -44,7 +44,7 @@ const AlbumGrid = () => {
                     throw new Error(`Invalid JSON response from server. Got: ${responseText.substring(0, 100)}...`);
                 }
 
-                // Validate that we got an array
+
                 if (!Array.isArray(data)) {
                     throw new Error('Invalid data format received from server - expected array');
                 }
@@ -64,7 +64,7 @@ const AlbumGrid = () => {
 
     const filteredAlbums = albums
         .filter(album => {
-            // Add null safety for filter operations
+
             const artist = album.artist || '';
             const albumName = album.album || '';
             const artistMatch = artist.toLowerCase().includes(artistFilter.toLowerCase());
@@ -219,7 +219,7 @@ const AlbumGrid = () => {
                     )}
                 </div>
 
-                {/* Debug info for production troubleshooting */}
+                {/* Debug  */}
                 {process.env.NODE_ENV === 'development' && (
                     <div style={{
                         marginTop: '20px',

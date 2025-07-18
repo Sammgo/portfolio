@@ -23,8 +23,19 @@ export default function Home() {
                     </p>
 
                     <div className="button-group">
+                        <a
+                            href="mailto:samuelmathews2187@gmail.com"
+                            className="contact-button"
+                            onClick={(e) => {
 
-                        <a href="mailto:samuelmathews2187@gmail.com" className="contact-button">
+                                setTimeout(() => {
+                                    if (document.hasFocus()) {
+
+                                        alert('Please email me at: samuelmathews2187@gmail.com');
+                                    }
+                                }, 500);
+                            }}
+                        >
                             Get in Touch
                         </a>
                         <a
