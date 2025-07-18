@@ -37,7 +37,7 @@ export default function Trivia() {
                     label: "Dortmund ESports"
                 },
                 {
-                    value: "2017-2021",
+                    value: "2020-2022",
                     label: "Pro Career"
                 },
                 {
