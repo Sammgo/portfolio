@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80" style="background:#0f0f13">
+    <!-- Terminal window -->
+    <rect x="5" y="5" width="90" height="70" rx="4" fill="#1c1c1c"/>
+
+    <!-- Title bar -->
+    <rect x="8" y="8" width="84" height="12" rx="2" fill="#333"/>
+    <circle cx="15" cy="14" r="3" fill="#ff5f57"/>
+    <circle cx="25" cy="14" r="3" fill="#ffbd2e"/>
+    <circle cx="35" cy="14" r="3" fill="#28c940"/>
+    <text x="50" y="15" text-anchor="middle" font-family="monospace" font-size="6" fill="#aaa">SAM</text>
+
+    <!-- Terminal content -->
+    <rect x="10" y="22" width="80" height="50" rx="2" fill="#0a0a0a"/>
+
+    <!-- Command prompt -->
+    <text x="12" y="35" font-family="monospace" font-size="8" fill="#FFEE8C">$</text>
+    <rect x="20" y="31" width="40" height="2" fill="#FFEE8C"/>
+
+    <!-- Cursor -->
+    <rect x="62" y="31" width="2" height="8" fill="#FFEE8C"/>
+</svg>
