@@ -15,7 +15,7 @@ export default function Home() {
                     </h2>
                     <p className="description">
                         Computer Science student at Royal Holloway specialising in Information Security.
-                        Interest rests in Cryptographic implementations, secure system architecture, as well as penetration testing & defense.
+                        Interest rests in Cryptographic implementations, secure system architecture, as well as penetration testing & defence.
                     </p>
 
                     <p className="description">
@@ -59,7 +59,7 @@ export default function Home() {
                 <div className="image-container">
                     <div className="image-wrapper">
                         <img
-                            src="/sam.jpg"
+                            src="/tube.jpeg"
                             alt="Samuel Mathews"
                             className="profile-image"
                         />
