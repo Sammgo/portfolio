@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import SideNavbar from './components/navbar/Navbar';
 import SideDots from './components/navbar/SideDots';
@@ -63,8 +62,7 @@ export default function App() {
                 const distanceFromCenter = Math.abs(viewportCenter - sectionCenter);
                 const distanceWeight = 1 - (distanceFromCenter / windowHeight);
 
-                // Combined score gives preference to sections that are more visible
-                // and closer to the center of the viewport
+
                 const score = visiblePercentage * distanceWeight;
 
                 if (score > maxVisiblePercentage && visiblePercentage > 10) {
@@ -79,7 +77,7 @@ export default function App() {
             }
         };
 
-        // Set up a more efficient scroll listener
+
         const scrollContainer = document.querySelector('.scroll-container');
 
         if (scrollContainer) {
@@ -160,15 +158,7 @@ export default function App() {
 
     return (
         <div className="app-container">
-            {window.innerWidth <= 992 && (
-                <button
-                    className="menu-toggle"
-                    onClick={() => setIsNavOpen(!isNavOpen)}
-                    aria-label="Toggle navigation"
-                >
-                    {isNavOpen ? '✕' : '☰'}
-                </button>
-            )}
+
 
             <div className={`side-navbar-container ${isNavOpen ? 'open' : ''}`}>
                 <SideNavbar

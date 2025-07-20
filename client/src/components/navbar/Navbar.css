@@ -1,4 +1,3 @@
-
 .side-navbar {
     position: fixed;
     left: 0;
@@ -72,7 +71,6 @@
     border-radius: 50%;
 }
 
-
 .mobile-toggle {
     display: none;
     background: none;
@@ -85,34 +83,124 @@
     right: 20px;
 }
 
+
+.mobile-tab-selector {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: #0a0a0a;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 1001;
+    padding: 12px 16px;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.mobile-tab-title {
+    font-family: monospace;
+    font-size: 18px;
+    font-weight: 500;
+    color: #fff;
+    margin: 0;
+}
+
+.mobile-tab-toggle {
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    color: #fff;
+    font-size: 16px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: monospace;
+}
+
+.mobile-tab-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.mobile-tab-toggle:active {
+    transform: scale(0.98);
+}
+
 @media (max-width: 768px) {
     .side-navbar {
         width: 100%;
         height: auto;
         transform: translateY(-100%);
         transition: transform 0.3s ease;
+        border-right: none;
+        border-bottom: none;
+        top: 60px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
     }
 
     .side-navbar.open {
         transform: translateY(0);
         height: auto;
-        max-height: 100vh;
+        max-height: calc(100vh - 60px);
         overflow-y: auto;
     }
 
     .mobile-toggle {
-        display: block;
+        display: none !important;
+    }
+
+    .mobile-tab-selector {
+        display: flex;
     }
 
     .navbar-header {
-        padding-bottom: 15px;
+        padding: 15px 25px;
+        border-bottom: none;
+    }
+
+    .navbar-header .mobile-toggle {
+        display: none !important;
     }
 
     .nav-links {
         padding: 10px 0;
     }
 
+    .nav-link {
+        padding: 12px 25px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+    }
+
+    .nav-link:last-child {
+        border-bottom: none;
+    }
+
     .nav-link.active {
         font-weight: 600;
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-link.active::before {
+        left: 15px;
+        width: 3px;
+        height: 3px;
+    }
+}
+
+@media (max-width: 480px) {
+    .mobile-tab-title {
+        font-size: 16px;
+    }
+
+    .mobile-tab-toggle {
+        font-size: 14px;
+        padding: 6px 10px;
+    }
+
+    .nav-link {
+        padding: 14px 20px;
+        font-size: 14px;
     }
 }
