@@ -20,7 +20,7 @@ export default function Projects() {
             subtitle: "Daemon in C, programmed to fix soundcard issue on my laptop.",
             tech: ["C", "linux daemon"],
             image: '/images/daemon.png',
-            details: "This is a deamon I programmed in C so find, register and connect to my laptop's soundcard on Ubuntu which wasn't automatically found or supported on Linux systems. "
+            details: "This is a deamon I programmed in C to find, register and connect to my laptop's soundcard on Ubuntu which wasn't automatically found or supported on Linux systems. "
         },
         {
             id: 'portfolio-website',
