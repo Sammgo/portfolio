@@ -156,9 +156,7 @@ export default function Projects() {
                                         </div>
                                     </div>
 
-                                    <div className="project-index">
-                                        <span className="terminal-prompt">project</span> {index + 1}/{projects.length}
-                                    </div>
+
                                 </div>
                             </div>
                         ))}

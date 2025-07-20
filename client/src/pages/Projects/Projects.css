@@ -314,38 +314,55 @@
     z-index: 10;
 }
 
-@media (max-width: 768px) {
+
+@media (max-width: 1024px) and (min-width: 769px) {
     .projects-section {
-        padding: 1rem 0.5rem;
-        min-height: 100vh;
-        height: 100vh;
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        padding: 2rem 1rem;
     }
 
     .window-container {
-        width: 100%;
-        height: 90vh;
-        max-height: 90vh;
+        width: 90%;
+        height: 80vh;
+    }
+
+    .md-content-block {
+        gap: 1.5rem;
+    }
+
+    .md-h1 {
+        font-size: 1.8rem;
+    }
+
+    .md-h2 {
+        font-size: 1.2rem;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .projects-section {
+        padding: 1rem;
+        min-height: 100vh;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+
+    .window-container {
+        width: calc(100% - 2rem);
+        height: 75vh;
+        max-height: 75vh;
         margin: 0;
         border-radius: 8px;
-        max-width: none;
+        max-width: 400px;
         display: flex;
         flex-direction: column;
         border: 1px solid rgba(255, 255, 255, 0.1);
         box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
         overflow: hidden;
-    }
-
-    .projects-container {
-        flex: 1;
-        height: calc(100% - 60px);
-        overflow-y: auto;
-        scroll-snap-type: y mandatory;
-        border-bottom-left-radius: 8px;
-        border-bottom-right-radius: 8px;
+        box-sizing: border-box;
     }
 
     .window-header {
@@ -353,6 +370,7 @@
         height: 50px;
         min-height: 50px;
         flex-shrink: 0;
+        box-sizing: border-box;
     }
 
     .window-title {
@@ -374,11 +392,12 @@
         display: flex;
         flex-direction: column;
         overflow: hidden;
+        box-sizing: border-box;
     }
 
     .projects-navigation {
         width: 100%;
-        height: 60px;
+        height: 50px;
         flex-direction: row;
         padding: 0;
         justify-content: center;
@@ -386,16 +405,17 @@
         border-right: none;
         border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         flex-shrink: 0;
+        box-sizing: border-box;
     }
 
     .nav-indicator {
-        margin: 0 1rem;
+        margin: 0 0.8rem;
         position: relative;
     }
 
     .nav-dot {
-        width: 14px;
-        height: 14px;
+        width: 12px;
+        height: 12px;
         border-radius: 50%;
     }
 
@@ -403,17 +423,22 @@
         top: 100%;
         left: 50%;
         transform: translateX(-50%);
-        margin-top: 10px;
+        margin-top: 8px;
         margin-left: 0;
         font-size: 0.7rem;
         padding: 0.3rem 0.6rem;
+        white-space: nowrap;
+        max-width: 120px;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     .projects-container {
         flex: 1;
-        height: calc(100% - 60px);
+        height: calc(100% - 50px);
         overflow-y: auto;
         scroll-snap-type: y mandatory;
+        box-sizing: border-box;
     }
 
     .project-card {
@@ -422,6 +447,7 @@
         scroll-snap-align: start;
         display: flex;
         flex-direction: column;
+        box-sizing: border-box;
     }
 
     .project-content {
@@ -431,11 +457,12 @@
         display: flex;
         flex-direction: column;
         overflow: hidden;
+        box-sizing: border-box;
     }
 
     .terminal-header {
         font-size: 0.8rem;
-        margin-bottom: 0.75rem;
+        margin-bottom: 0.5rem;
         flex-shrink: 0;
     }
 
@@ -456,54 +483,71 @@
         overflow-y: auto;
         display: flex;
         flex-direction: column;
+        box-sizing: border-box;
     }
 
     .md-h1 {
-        font-size: 1.4rem;
+        font-size: 1.3rem;
         margin-bottom: 0.5rem;
         line-height: 1.3;
         flex-shrink: 0;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        hyphens: auto;
     }
 
     .md-h2 {
         font-size: 1rem;
-        margin: 0.75rem 0 0.5rem 0;
-        line-height: 1.4;
+        margin: 0.5rem 0 0.5rem 0;
+        line-height: 1.3;
         flex-shrink: 0;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        hyphens: auto;
     }
 
     .md-tech {
         font-size: 0.85rem;
         margin-bottom: 0.75rem;
-        line-height: 1.5;
+        line-height: 1.4;
         flex-shrink: 0;
+        word-wrap: break-word;
     }
 
     .md-code {
         font-size: 0.75rem;
-        padding: 0.2rem 0.3rem;
+        padding: 0.15rem 0.3rem;
         margin: 0 0.1rem;
         display: inline-block;
         word-break: break-word;
+        white-space: nowrap;
+        max-width: 100px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        vertical-align: middle;
     }
 
     .md-hr {
-        margin: 0.75rem 0;
+        margin: 0.5rem 0;
         flex-shrink: 0;
     }
 
     .md-content-block {
         grid-template-columns: 1fr;
-        gap: 1rem;
-        margin-bottom: 0.75rem;
+        gap: 0.75rem;
+        margin-bottom: 0.5rem;
         flex: 1;
         overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
     }
 
     .md-image-container {
         width: 100%;
-        height: 180px;
+        height: 120px;
         flex-shrink: 0;
+        margin-bottom: 0.5rem;
     }
 
     .md-img {
@@ -514,32 +558,42 @@
 
     .md-p {
         font-size: 0.85rem;
-        line-height: 1.5;
+        line-height: 1.4;
         margin-top: 0;
-        overflow-y: auto;
         flex: 1;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        hyphens: auto;
+        overflow-y: auto;
+        min-height: 0;
+        padding-right: 0.5rem;
     }
 
     .project-index {
         position: absolute;
-        bottom: 0.75rem;
-        right: 1rem;
-        font-size: 0.75rem;
-        background-color: rgba(0, 0, 0, 0.7);
+        bottom: 0.5rem;
+        right: 0.75rem;
+        font-size: 0.7rem;
+        background-color: rgba(0, 0, 0, 0.8);
         padding: 0.25rem 0.5rem;
         border-radius: 3px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(5px);
     }
 }
 
 
 @media (max-width: 480px) {
     .projects-section {
-        padding: 0.5rem;
+        padding: 0.75rem;
     }
 
     .window-container {
-        height: calc(100vh - 1rem);
+        width: calc(100% - 1.5rem);
+        height: 70vh;
+        max-height: 70vh;
         border-radius: 6px;
+        max-width: 350px;
     }
 
     .window-header {
@@ -562,81 +616,11 @@
     }
 
     .projects-navigation {
-        height: 55px;
+        height: 45px;
     }
 
     .nav-indicator {
-        margin: 0 0.75rem;
-    }
-
-    .nav-dot {
-        width: 12px;
-        height: 12px;
-    }
-
-    .projects-container {
-        height: calc(100% - 55px);
-    }
-
-    .project-content {
-        padding: 0.75rem;
-    }
-
-    .md-h1 {
-        font-size: 1.2rem;
-    }
-
-    .md-h2 {
-        font-size: 0.9rem;
-    }
-
-    .md-tech {
-        font-size: 0.8rem;
-    }
-
-    .md-code {
-        font-size: 0.7rem;
-    }
-
-    .md-image-container {
-        height: 150px;
-    }
-
-    .md-p {
-        font-size: 0.8rem;
-    }
-
-    .project-index {
-        bottom: 0.5rem;
-        right: 0.75rem;
-        font-size: 0.7rem;
-    }
-}
-
-
-@media (max-width: 360px) {
-    .projects-section {
-        padding: 0.25rem;
-    }
-
-    .window-container {
-        height: calc(100vh - 0.5rem);
-    }
-
-    .window-content {
-        height: calc(100% - 45px);
-    }
-
-    .projects-container {
-        height: calc(100% - 55px);
-    }
-
-    .project-content {
-        padding: 0.5rem;
-    }
-
-    .nav-indicator {
-        margin: 0 0.5rem;
+        margin: 0 0.6rem;
     }
 
     .nav-dot {
@@ -644,8 +628,91 @@
         height: 10px;
     }
 
+    .nav-label {
+        font-size: 0.65rem;
+        padding: 0.2rem 0.4rem;
+        max-width: 100px;
+    }
+
+    .projects-container {
+        height: calc(100% - 45px);
+    }
+
+    .project-content {
+        padding: 0.75rem;
+    }
+
     .md-h1 {
         font-size: 1.1rem;
+        margin-bottom: 0.4rem;
+    }
+
+    .md-h2 {
+        font-size: 0.9rem;
+        margin: 0.4rem 0;
+    }
+
+    .md-tech {
+        font-size: 0.8rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .md-code {
+        font-size: 0.7rem;
+        padding: 0.1rem 0.25rem;
+        max-width: 80px;
+    }
+
+    .md-image-container {
+        height: 100px;
+    }
+
+    .md-p {
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+
+    .project-index {
+        bottom: 0.5rem;
+        right: 0.5rem;
+        font-size: 0.65rem;
+        padding: 0.2rem 0.4rem;
+    }
+}
+
+
+@media (max-width: 360px) {
+    .projects-section {
+        padding: 0.5rem;
+    }
+
+    .window-container {
+        width: calc(100% - 1rem);
+        height: 65vh;
+        max-height: 65vh;
+        max-width: 320px;
+    }
+
+    .nav-indicator {
+        margin: 0 0.4rem;
+    }
+
+    .nav-dot {
+        width: 8px;
+        height: 8px;
+    }
+
+    .nav-label {
+        font-size: 0.6rem;
+        max-width: 80px;
+    }
+
+    .project-content {
+        padding: 0.5rem;
+    }
+
+    .md-h1 {
+        font-size: 1rem;
     }
 
     .md-h2 {
@@ -658,43 +725,55 @@
 
     .md-code {
         font-size: 0.65rem;
-        padding: 0.15rem 0.25rem;
+        max-width: 70px;
     }
 
     .md-image-container {
-        height: 130px;
+        height: 100px;
     }
 
     .md-p {
         font-size: 0.75rem;
+        line-height: 1.3;
     }
 }
 
 
 @media (orientation: landscape) and (max-width: 768px) {
     .projects-section {
-        padding: 0.5rem;
+        padding: 0.25rem;
     }
 
     .window-container {
-        height: calc(100vh - 1rem);
+        height: calc(100vh - 0.5rem);
+        width: calc(100% - 0.5rem);
     }
 
     .window-header {
-        height: 40px;
-        min-height: 40px;
+        height: 35px;
+        min-height: 35px;
+        padding: 0.4rem 0.75rem;
+    }
+
+    .window-title {
+        font-size: 0.8rem;
     }
 
     .window-content {
-        height: calc(100% - 40px);
+        height: calc(100% - 35px);
     }
 
     .projects-navigation {
-        height: 45px;
+        height: 40px;
+    }
+
+    .nav-dot {
+        width: 10px;
+        height: 10px;
     }
 
     .projects-container {
-        height: calc(100% - 45px);
+        height: calc(100% - 40px);
     }
 
     .project-content {
@@ -702,19 +781,64 @@
     }
 
     .md-content-block {
-        grid-template-columns: 1fr 1fr;
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
         gap: 1rem;
     }
 
     .md-image-container {
-        height: 120px;
+        height: 100px;
+        margin-bottom: 0;
     }
 
     .md-h1 {
-        font-size: 1.2rem;
+        font-size: 1.1rem;
+        margin-bottom: 0.3rem;
     }
 
     .md-h2 {
         font-size: 0.9rem;
+        margin: 0.3rem 0;
+    }
+
+    .md-tech {
+        font-size: 0.8rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .md-p {
+        font-size: 0.8rem;
+        line-height: 1.4;
+        padding-bottom: 1.5rem;
+    }
+}
+
+
+@media (min-width: 769px) and (max-width: 1024px) and (orientation: landscape) {
+    .projects-section {
+        padding: 1rem;
+    }
+
+    .window-container {
+        width: 95%;
+        height: 85vh;
+    }
+
+    .md-content-block {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+
+    .md-h1 {
+        font-size: 1.6rem;
+    }
+
+    .md-h2 {
+        font-size: 1.1rem;
+    }
+
+    .md-p {
+        font-size: 0.9rem;
+        line-height: 1.6;
     }
 }
