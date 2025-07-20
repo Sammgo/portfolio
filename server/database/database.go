@@ -252,7 +252,11 @@ func InitializeDefaultData(db *sql.DB) {
 		{"Spoon", "Lucifer On The Sofa", 8, "Wild", "Lucifer On THe Sofa"},
 		{"Spoon", "Inside Out", 8.5, "Do You", "Outlier"},
 		{"Spoon", "Gimme Fiction", 8, "My Mathematical Mind", "The Infinite Pet"},
-		{"Royal Blood", "Royal Blood(self titled)", 7.5, "Figure It Out", "Loose Change"},
+		{"Royal Blood", "Royal Blood(self titled)", 7, "Figure It Out", "Loose Change"},
+		{"Royal Blood", "How Did We Get So Dark", 7.5, "Light's Out", "Sleep"},
+		{"Royal Blood", "Typhoons", 6.5, "Typhoons", "Hold on"},
+		{"Royal Blood", "Back To The Water Below", 5, "Pull Me Through", "The Firing Line"},
+		{"The Doors", "The Doors(self titled)", 9.5, "The Crystal Ship", "The End"},
 	}
 
 	for _, album := range albums {
