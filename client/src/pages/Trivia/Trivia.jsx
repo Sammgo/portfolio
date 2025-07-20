@@ -42,7 +42,7 @@ export default function Trivia() {
                 },
                 {
                     value: "#34",
-                    label: "Korean Server Peak"
+                    label: "Europe Server Peak"
                 }
             ]
         },
