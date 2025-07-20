@@ -49,7 +49,7 @@ func InitDB() *sql.DB {
 }
 
 func ClearDatabase(db *sql.DB) {
-	
+
 	_, err := db.Exec("DELETE FROM albums;")
 	if err != nil {
 		panic(fmt.Errorf("error clearing database: %v", err))
