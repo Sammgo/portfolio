@@ -20,7 +20,7 @@ export default function Trivia() {
                 },
                 {
                     title: "Favourite music styles",
-                    items: ["Britpop", "classic rock", "bass slides", "jazz", "psychedelic rock", "Indie rock"]
+                    items: ["Britpop", "classic rock", "jazz", "psychedelic rock", "Indie rock"]
                 }
             ]
         },
@@ -56,10 +56,14 @@ export default function Trivia() {
             locations: [
                 { name: "Xi'an",  },
                 { name: "Nanjing",},
+                { name: "Shanghai"},
                 { name: "Talinn", },
                 { name: "Stockholm",},
                 { name: "Berlin",  },
-                { name: "Amsterdam", }
+                { name: "Amsterdam", },
+                { name: "Rome"},
+                { name: "Copenhagen"},
+
             ]
         }
     ];
