@@ -36,7 +36,7 @@ export default function Projects() {
             subtitle: "Year 2 team project with Flask backend",
             tech: ["Flask", "Python", "SQL"],
             image: '/images/resturant_system.jpg',
-            details: "Developed as part of a Year 2 team project, I was responsible for designing and implementing almost the  backend of this restaurant management system using Flask. Created robust API endpoints and database interactions to handle orders, Authentication and more."
+            details: "Developed as part of a Year 2 team project, I was responsible for designing and implementing the backend of this restaurant management system. Created robust API endpoints and database interactions to handle orders, Authentication and more."
         },
         {
             id: 'fast-phone-charger',

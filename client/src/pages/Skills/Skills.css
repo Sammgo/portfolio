@@ -196,7 +196,7 @@
     }
 
     .terminal-window {
-        margin: 0 auto;
+        margin: 30px;
         max-width: 98%;
     }
 
@@ -231,7 +231,7 @@
 
 @media (max-width: 768px) {
     .terminal-window {
-        margin: 10px auto;
+        margin:65px auto;
         max-width: 98%;
     }
 
