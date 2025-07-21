@@ -155,9 +155,10 @@
 @media (max-width: 768px) {
     .home-section {
         min-height: 100vh;
-        padding: 30px 20px;
+        padding: 10px 20px 30px 20px;
         display: flex;
-        align-items: center;
+        align-items: flex-start;
+        padding-top: 20px;
     }
 
     .content-wrapper {
@@ -231,7 +232,8 @@
 
 @media (max-width: 480px) {
     .home-section {
-        padding: 20px 15px;
+        padding: 10px 15px 25px 15px;
+        padding-top: 15px;
     }
 
     .image-container {
@@ -271,6 +273,10 @@
 
 
 @media (max-width: 360px) {
+    .home-section {
+        padding-top: 10px;
+    }
+
     .image-container {
         max-width: 180px;
     }
@@ -296,7 +302,9 @@
 
 @media (max-height: 700px) and (orientation: landscape) {
     .home-section {
-        padding: 15px;
+        padding: 10px;
+        align-items: flex-start;
+        padding-top: 10px;
     }
 
     .content-wrapper {
@@ -333,6 +341,10 @@
 }
 
 @media (max-height: 600px) and (orientation: landscape) {
+    .home-section {
+        padding-top: 5px;
+    }
+
     .image-container {
         max-width: 140px;
     }
