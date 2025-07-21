@@ -256,12 +256,15 @@ func InitializeDefaultData(db *sql.DB) {
 		{"Royal Blood", "How Did We Get So Dark", 7.5, "Light's Out", "Sleep"},
 		{"Royal Blood", "Typhoons", 6.5, "Typhoons", "Hold on"},
 		{"Royal Blood", "Back To The Water Below", 5, "Pull Me Through", "The Firing Line"},
-		{"Doors, The", "The Doors(self titled)", 9.5, "The Crystal Ship", "The End"},
+		{"Doors, The", "Doors, the(self titled)", 9.5, "The Crystal Ship", "The End"},
 		{"Doors, The", "Strange Days", 7, "Love Me Two Times", "Horse Latitudes"},
 		{"Doors, The", "Waiting for the Sun", 6, "Hello, I Love You,", " Summer's Almost Gone"},
-		{"Doors, The", "The Soft Parade", 7.5, "Touvh me", "Runnin' Blue"},
+		{"Doors, The", "The Soft Parade", 7.5, "Touch me", "Runnin' Blue"},
 		{"Doors, The", "Morrison Hotel", 8, "Peace Frog", "Indian Summer"},
 		{"Doors, The", "L.A Woman", 7, "Riders on the Storm", "Cars Hiss by My Window"},
+		{"Beach Boys, The", "Pet Sounds", 8, "God Only Knows", "I'm waiting for the day"},
+		{"Beach Boys, The", "Surfin' USA", 7, "Surfin' USA", "Honky Tonk"},
+		{"Beach Boys, The", "Smiley Smile", 5, "Good Vibrations", "Wonderful"},
 	}
 
 	for _, album := range albums {
