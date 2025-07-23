@@ -136,7 +136,7 @@
 
     .image-container {
         order: 1;
-        max-width: 320px;
+        max-width: 4000px;
     }
 
     .button-group {
@@ -173,7 +173,7 @@
 
     .image-container {
         order: 1;
-        max-width: 220px;
+        max-width: 300px;
         margin: 0 auto;
     }
 
@@ -245,7 +245,7 @@
     }
 
     .image-container {
-        max-width: 200px;
+        max-width: 250px;
     }
 
     .main-heading {
@@ -290,7 +290,7 @@
     }
 
     .image-container {
-        max-width: 180px;
+        max-width: 220px;
     }
 
     .main-heading {
@@ -328,7 +328,7 @@
     }
 
     .image-container {
-        max-width: 160px;
+        max-width: 220px;
     }
 
     .main-heading {
@@ -366,7 +366,7 @@
     }
 
     .image-container {
-        max-width: 140px;
+        max-width: 180px;
     }
 
     .main-heading {
