@@ -83,7 +83,6 @@
     right: 20px;
 }
 
-
 .mobile-tab-selector {
     display: none;
     position: fixed;
@@ -97,6 +96,9 @@
     align-items: center;
     justify-content: space-between;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 12px;
 }
 
 .mobile-tab-title {
@@ -105,6 +107,79 @@
     font-weight: 500;
     color: #fff;
     margin: 0;
+}
+
+.mobile-tab-center {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobile-tab-right {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.mobile-quick-button {
+    width: 32px;
+    height: 32px;
+    background: #3c3836;
+    border: 1px solid #504945;
+    border-radius: 4px;
+    color: #ebdbb2;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-family: monospace;
+    font-weight: 500;
+}
+
+.mobile-quick-button:hover {
+    background: #504945;
+    border-color: #665c54;
+    transform: scale(1.05);
+}
+
+.mobile-quick-button:active {
+    transform: scale(0.95);
+}
+
+.mobile-quick-button.email {
+    background: #d79921;
+    border-color: #b57614;
+    color: #1d2021;
+}
+
+.mobile-quick-button.email:hover {
+    background: #fabd2f;
+    border-color: #d79921;
+}
+
+.mobile-quick-button.linkedin {
+    background: #458588;
+    border-color: #076678;
+    color: #ebdbb2;
+}
+
+.mobile-quick-button.linkedin:hover {
+    background: #83a598;
+    border-color: #458588;
+}
+
+.mobile-quick-button.cv {
+    background: #b16286;
+    border-color: #8f3f71;
+    color: #ebdbb2;
+}
+
+.mobile-quick-button.cv:hover {
+    background: #d3869b;
+    border-color: #b16286;
 }
 
 .mobile-tab-toggle {
@@ -153,6 +228,9 @@
 
     .mobile-tab-selector {
         display: flex;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 8px;
     }
 
     .navbar-header {
@@ -187,6 +265,30 @@
         width: 3px;
         height: 3px;
     }
+
+    .mobile-quick-button.email {
+        background: #d79921;
+        border-color: #b57614;
+        color: transparent;
+        font-size: 30px;
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+
+    .mobile-quick-button.email::before {
+        content: "✉";
+        color: #1d2021;
+        transform: translateY(-2px);
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, calc(-50% - 2px));
+    }
+
+
 }
 
 @media (max-width: 480px) {
@@ -199,8 +301,42 @@
         padding: 6px 10px;
     }
 
+    .mobile-quick-button {
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
+    }
+
+    .mobile-tab-center {
+        gap: 6px;
+    }
+
     .nav-link {
         padding: 14px 20px;
         font-size: 14px;
     }
+
+    .mobile-quick-button.email {
+        background: #d79921;
+        border-color: #b57614;
+        color: transparent;
+        font-size: 30px;
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+
+    .mobile-quick-button.email::before {
+        content: "✉";
+        color: #1d2021;
+        transform: translateY(-2px);
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, calc(-50% - 2px));
+    }
+
+
 }

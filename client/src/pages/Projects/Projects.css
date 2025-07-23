@@ -318,7 +318,7 @@
 @media (max-width: 1024px) and (min-width: 769px) {
     .projects-section {
         padding: 1rem 1rem;
-        margin-top: 30px;
+        margin-top: 50px;
     }
 
     .window-container {
@@ -342,20 +342,21 @@
 
 @media (max-width: 768px) {
     .projects-section {
-        padding: 1rem;
+        padding: 0.5rem;
         min-height: 100vh;
         height: 100vh;
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         justify-content: center;
         box-sizing: border-box;
+        margin-top: 3rem;
     }
 
     .window-container {
-        width: calc(100% - 2rem);
-        height: 75vh;
-        max-height: 85vh;
-        margin:20px;
+        width: calc(100% - 1rem);
+        height: 70vh;
+        max-height: 75vh;
+        margin: 0.5rem;
         border-radius: 8px;
         max-width: 400px;
         display: flex;
@@ -586,15 +587,17 @@
 
 @media (max-width: 480px) {
     .projects-section {
-        padding: 0.75rem;
+        padding: 0.25rem;
+        margin-top: 2rem;
     }
 
     .window-container {
-        width: calc(100% - 1.5rem);
-        height: 70vh;
-        max-height: 70vh;
+        width: calc(100% - 0.5rem);
+        height: 75vh;
+        max-height: 80vh;
         border-radius: 6px;
         max-width: 350px;
+        margin: 0.25rem;
     }
 
     .window-header {
@@ -684,14 +687,16 @@
 
 @media (max-width: 360px) {
     .projects-section {
-        padding: 0.5rem;
+        padding: 0.25rem;
+        margin-top: 2rem;
     }
 
     .window-container {
-        width: calc(100% - 1rem);
-        height: 65vh;
-        max-height: 65vh;
+        width: calc(100% - 0.5rem);
+        height: 70vh;
+        max-height: 75vh;
         max-width: 320px;
+        margin: 0.25rem;
     }
 
     .nav-indicator {
@@ -743,6 +748,7 @@
 @media (orientation: landscape) and (max-width: 768px) {
     .projects-section {
         padding: 0.25rem;
+        margin-top: 2rem;
     }
 
     .window-container {
@@ -822,7 +828,7 @@
 
     .window-container {
         width: 95%;
-        height: 85vh;
+        height: 65vh;
     }
 
     .md-content-block {
