@@ -268,6 +268,7 @@ func InitializeDefaultData(db *sql.DB) {
 		{"Beach Boys, The", "All Summer Long", 6, "I Get Around", "Girls OnThe Beach"},
 		{"Beach Boys, The", "Shut Down, Vol.2", 6, "Fun,Fun,Fun", "'Cassius' Love Vs. 'Sonny' Wilson"},
 		{"Talking Head", "Remain in Light", 7.5, "Once in a Lifetime", "Listening Wind"},
+		{"Coldplay", "Parachutes", 7, "Yellow", "Trouble"},
 	}
 
 	for _, album := range albums {
