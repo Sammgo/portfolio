@@ -193,11 +193,15 @@ func InitializeDefaultData(db *sql.DB) {
 		{"Queen", "The Works", 8, "Hammer to Fall", "Man On The Prowl"},
 		{"Queen", "A Day At The Races", 7, "Good Old Fashioned Lover Boy", "Long Away"},
 		{"Queen", "Jazz", 7, "Dont Stop Me Now", "More Of That Jazz"},
-		{"Radiohead", "In Rainbows", 8, "Jigsaw Falling Into Place", "Faust Arp"},
-		{"Radiohead", "Kid A", 7, "Everything In Its Right Place", "Idioteque"},
-		{"Radiohead", "OK Computer", 7, "No Surprises", "Fitter Happier"},
-		{"Radiohead", "Pablo Honey", 6, "Creep", "Blow Out"},
-		{"Radiohead", "The Bends", 9, "(Nice Dream)", "Bones"},
+		{"Radiohead", "In Rainbows", 10, "15 step", "Reckoner"},
+		{"Radiohead", "Kid A", 7, "Everything In Its Right Place", "Tree Fingers"},
+		{"Radiohead", "OK Computer", 9, "Let Down", "Fitter Happier"},
+		{"Radiohead", "Pablo Honey", 7, "Creep", "Lurgee"},
+		{"Radiohead", "The Bends", 10, "(Nice Dream)", "Street Spirit(fade out"},
+		{"Radiohead", "Amensiac", 7, "Morning Bell/amnesiac", "Hunting bears"},
+		{"Radiohead", "Hail To THe Thief", 9.5, "Myxomatosis", "WE Suck Young Blood"},
+		{"Radiohead", "The King Of Limbs", 6.5, "Lotus Flower", "Give Up The Ghost"},
+		{"Radiohead", "A Moon Shaped Pool", 7, "Daydreaming", "Tinker Tailor"},
 		{"Red Hot Chilli Peppers", "Red Hot Chilli Peppers", 7, "Baby Appeal", "Grand Pappy Du Plenty"},
 		{"Red Hot Chilli Peppers", "Blood Sugar Sex Magik", 7, "Give It Away", "I could have lied"},
 		{"Red Hot Chilli Peppers", "Californication", 8.5, "Californication", "Won't Stop Trippin"},
@@ -269,6 +273,7 @@ func InitializeDefaultData(db *sql.DB) {
 		{"Beach Boys, The", "Shut Down, Vol.2", 6, "Fun,Fun,Fun", "'Cassius' Love Vs. 'Sonny' Wilson"},
 		{"Talking Head", "Remain in Light", 7.5, "Once in a Lifetime", "Listening Wind"},
 		{"Coldplay", "Parachutes", 7, "Yellow", "Trouble"},
+		{"Drums, The", "Portamento", 7, "Money", "In The Cold"},
 	}
 
 	for _, album := range albums {
