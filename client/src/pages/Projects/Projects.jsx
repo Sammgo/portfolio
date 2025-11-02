@@ -54,6 +54,14 @@ export default function Projects() {
             image: '/images/keylogger.jpg',
             details: "This is a keylogger I created for a penetration testing interview. It captures keystrokes across the entire PC and saves them to a file."
         },
+        {
+            id: 'DashDocs',
+            title: "DashDocs - A cheetsheet for devs and more",
+            subtitle: "A quick sheetsheet for devs to use to look up languages,libaries, Frameworks, Terminal commands, git commands, data structures are more",
+            tech: ["Webdev","CSS","Typescript", "Development", "Linux", "Git", "Maths,logic and data structures"],
+            image: '/images/dashdocs.png',
+            details: "This is a typescript and CSS Project I developed so that developers could quickly look up any syntax, command or mathmatical princible they might need to remember quickly. Available at: dashdocs.co.uk  "
+        },
     ];
 
 
