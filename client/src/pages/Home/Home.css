@@ -27,7 +27,30 @@
     font-size: 3rem;
     margin-bottom: 1.5rem;
     color: #fff;
+
+}
+
+.main-heading .heading-line-one,
+.main-heading .heading-line-two {
+    display: block; /* Puts them on separate lines */
+}
+
+.main-heading .heading-line-one {
+    font-size: 0.6em;  
+    font-weight: 500;
+
+    line-height: 1.2;
+}
+
+.main-heading .heading-line-two {
+
+    font-weight: 700;
     line-height: 1.1;
+}
+
+
+.name-highlight {
+    color: #6b7280;
 }
 
 .name-highlight {
