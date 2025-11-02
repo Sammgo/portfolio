@@ -7,14 +7,6 @@ export default function Projects() {
 
     const projects = [
         {
-            id: 'rising-pixel',
-            title: "The Rising Pixel",
-            subtitle: "Python game inspired by Doodle Jump with Eastern theme",
-            tech: ["Python", "SimpleGUI"],
-            image: '/images/rising_pixel.jpg',
-            details: "A Doodle Jump-style game with an Eastern aesthetic created during Year 1 CS studies. Built using SimpleGUI library despite minimal documentation. "
-        },
-        {
             id: 'Huawei-Audio-Manager',
             title: "Huawei Audio Manager",
             subtitle: "Daemon in C, programmed to fix soundcard issue on my laptop.",
@@ -22,6 +14,25 @@ export default function Projects() {
             image: '/images/daemon.png',
             details: "This is a deamon I programmed in C to find, register and connect to my laptop's soundcard on Ubuntu which wasn't automatically found or supported on Linux systems. "
         },
+        {
+            id: 'fast-phone-charger',
+            title: "Phone Charger",
+            subtitle: "Universal charging solution with power management",
+            tech: ["Python", "Circuit Design"],
+            image: '/images/charger_design.jpg',
+            details: "Multi-standard support with dynamic power adjustment and custom Python firmware. Hand-soldered PCB with Arduino-based control."
+        },
+
+        {
+            id: 'DashDocs',
+            title: "DashDocs - A cheetsheet for devs and more",
+            subtitle: "A quick sheetsheet for devs to use to look up languages,libaries, Frameworks, Terminal commands, git commands, data structures are more",
+            tech: ["Webdev","CSS","Typescript", "Development", "Linux", "Git", "Maths,logic and data structures"],
+            image: '/images/dashdocs.png',
+            details: "This is a typescript Project I developed so that developers could quickly look up any syntax, command, etc with ease. Available at: dashdocs.co.uk  "
+        },
+
+
         {
             id: 'portfolio-website',
             title: "Portfolio Website",
@@ -38,14 +49,7 @@ export default function Projects() {
             image: '/images/resturant_system.jpg',
             details: "Developed as part of a Year 2 team project, I was responsible for designing and implementing the backend of this restaurant management system. Created robust API endpoints and database interactions to handle orders, Authentication and more."
         },
-        {
-            id: 'fast-phone-charger',
-            title: "Phone Charger",
-            subtitle: "Universal charging solution with power management",
-            tech: ["Python", "Circuit Design"],
-            image: '/images/charger_design.jpg',
-            details: "Multi-standard support with dynamic power adjustment and custom Python firmware. Hand-soldered PCB with Arduino-based control."
-        },
+
         {
             id: 'keylogger',
             title: "Keylogger in Python",
@@ -55,13 +59,15 @@ export default function Projects() {
             details: "This is a keylogger I created for a penetration testing interview. It captures keystrokes across the entire PC and saves them to a file."
         },
         {
-            id: 'DashDocs',
-            title: "DashDocs - A cheetsheet for devs and more",
-            subtitle: "A quick sheetsheet for devs to use to look up languages,libaries, Frameworks, Terminal commands, git commands, data structures are more",
-            tech: ["Webdev","CSS","Typescript", "Development", "Linux", "Git", "Maths,logic and data structures"],
-            image: '/images/dashdocs.png',
-            details: "This is a typescript Project I developed so that developers could quickly look up any syntax, command, etc with ease. Available at: dashdocs.co.uk  "
+            id: 'rising-pixel',
+            title: "The Rising Pixel",
+            subtitle: "Python game inspired by Doodle Jump with Eastern theme",
+            tech: ["Python", "SimpleGUI"],
+            image: '/images/rising_pixel.jpg',
+            details: "A Doodle Jump-style game with an Eastern aesthetic created during Year 1 CS studies. Built using SimpleGUI library despite minimal documentation. "
         },
+
+
     ];
 
 
