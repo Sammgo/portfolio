@@ -276,6 +276,8 @@ func InitializeDefaultData(db *sql.DB) {
 		{"Drums, The", "Portamento", 7, "Money", "In The Cold"},
 		{"Yusuf/Cat Stevens", "Tea for the Tillerman", 10, "Father and Son", "Sad Lisa"},
 		{"A-ha", "Hunting High and Low", 7.5, "Take on me", "Living a Boy's Adventure Tale"},
+		{"Kaiser Chiefs", "Employment", 8, "Oh My God ", "Na,Na,Na,Na,Na"},
+		{"Muse", "ShowBiz", 7, "Muscle Museum", "Falling Down"},
 	}
 
 	for _, album := range albums {
