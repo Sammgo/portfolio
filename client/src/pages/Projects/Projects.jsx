@@ -60,7 +60,7 @@ export default function Projects() {
             subtitle: "A quick sheetsheet for devs to use to look up languages,libaries, Frameworks, Terminal commands, git commands, data structures are more",
             tech: ["Webdev","CSS","Typescript", "Development", "Linux", "Git", "Maths,logic and data structures"],
             image: '/images/dashdocs.png',
-            details: "This is a typescript and CSS Project I developed so that developers could quickly look up any syntax, command or mathmatical princible they might need to remember quickly. Available at: dashdocs.co.uk  "
+            details: "This is a typescript Project I developed so that developers could quickly look up any syntax, command, etc with ease. Available at: dashdocs.co.uk  "
         },
     ];
 
