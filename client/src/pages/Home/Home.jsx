@@ -7,9 +7,15 @@ export default function Home() {
             <div className="content-wrapper">
 
                 <div className="text-content">
+
                     <h1 className="main-heading">
-                        Hi, I'm <span className="name-highlight">Sam Mathews</span>
+                        <span className="heading-line-one">Hi, I'm</span>
+                        <span className="heading-line-two">
+                            <span className="name-highlight">Sam Mathews</span>
+                        </span>
                     </h1>
+
+
                     <h2 className="sub-heading">
                         Cybersecurity Specialist & Information Security student
                     </h2>
@@ -47,19 +53,18 @@ export default function Home() {
                             LinkedIn
                         </a>
                         <a
-                            href="/CV.pdf"
-                            download="Samuel_Mathews_CV.pdf"
+                            href="/SamuelMathews-CV.pdf"
+                            download="SamuelMathews-CV.pdf"
                             className="contact-button cv-button"
                         >
-                            Download CV
-                        </a>
+                            Download CV                        </a>
                     </div>
                 </div>
 
                 <div className="image-container">
                     <div className="image-wrapper">
                         <img
-                            src="/tube.jpeg"
+                            src="/SamPic.jpeg"
                             alt="Samuel Mathews"
                             className="profile-image"
                         />
