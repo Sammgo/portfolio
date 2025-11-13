@@ -271,13 +271,18 @@ func InitializeDefaultData(db *sql.DB) {
 		{"Beach Boys, The", "Smiley Smile", 5, "Good Vibrations", "Wonderful"},
 		{"Beach Boys, The", "All Summer Long", 6, "I Get Around", "Girls OnThe Beach"},
 		{"Beach Boys, The", "Shut Down, Vol.2", 6, "Fun,Fun,Fun", "'Cassius' Love Vs. 'Sonny' Wilson"},
-		{"Talking Head", "Remain in Light", 7.5, "Once in a Lifetime", "Listening Wind"},
+		{"Talking Heads", "Remain in Light", 7.5, "Once in a Lifetime", "Listening Wind"},
 		{"Coldplay", "Parachutes", 7, "Yellow", "Trouble"},
 		{"Drums, The", "Portamento", 7, "Money", "In The Cold"},
 		{"Yusuf/Cat Stevens", "Tea for the Tillerman", 10, "Father and Son", "Sad Lisa"},
 		{"A-ha", "Hunting High and Low", 7.5, "Take on me", "Living a Boy's Adventure Tale"},
 		{"Kaiser Chiefs", "Employment", 8, "Oh My God ", "Na,Na,Na,Na,Na"},
 		{"Muse", "ShowBiz", 7, "Muscle Museum", "Falling Down"},
+		{"Fukui, Ryo ", "Scenery", 8, "Scenery", "It could happen to you"},
+		{"Casiopea", "MINT JAMS(Live)", 8.5, "Domino Line", "Time Limit"},
+		{"Jiro Inagaki & his Soul Media", "Funky Stuff", 9, "Funky Motion", "One for Jiro"},
+		{"Imada Masaru", "Songs On My Mind", 7, "BLACK ORPHEUS", "I REMEMBER CLIFFORD"},
+		{"Takahashi, Yukihiro", "Saravah!", 7, "Volare(Nel Blu Dipinto Di Blu", "Mood Indigo"},
 	}
 
 	for _, album := range albums {
