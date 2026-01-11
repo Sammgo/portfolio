@@ -50,10 +50,12 @@ export default function Trivia() {
             number: "03",
             title: "Travel Experience",
             subtitle: "China + Europe",
-            image: "/trivia-china.jpg",
+            image: "/KoreaSam.jpg",
             imageAlt: "China travels",
             contentType: "locations",
             locations: [
+                { name: "Seoul"},
+                { name: "Naksansa"},
                 { name: "Xi'an",  },
                 { name: "Nanjing",},
                 { name: "Shanghai"},
@@ -63,6 +65,7 @@ export default function Trivia() {
                 { name: "Amsterdam", },
                 { name: "Rome"},
                 { name: "Copenhagen"},
+                { name: "Nuremberg"},
 
             ]
         }

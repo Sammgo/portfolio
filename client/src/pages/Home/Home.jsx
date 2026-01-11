@@ -64,7 +64,7 @@ export default function Home() {
                 <div className="image-container">
                     <div className="image-wrapper">
                         <img
-                            src="/SamPic.jpeg"
+                            src="/chaSam.jpeg"
                             alt="Samuel Mathews"
                             className="profile-image"
                         />
