@@ -50,7 +50,7 @@ export default function Trivia() {
             number: "03",
             title: "Travel Experience",
             subtitle: "China + Europe",
-            image: "/trivia-overwatch.jpg",
+            image: "/pictureOfMe.jpg",
             imageAlt: "Korean photograph",
             contentType: "locations",
             locations: [
