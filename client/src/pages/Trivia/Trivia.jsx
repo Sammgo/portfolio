@@ -50,8 +50,8 @@ export default function Trivia() {
             number: "03",
             title: "Travel Experience",
             subtitle: "China + Europe",
-            image: "/KoreaSam.jpg",
-            imageAlt: "China travels",
+            image: "/TreeSam.jpg",
+            imageAlt: "Korean photograph",
             contentType: "locations",
             locations: [
                 { name: "Seoul"},
