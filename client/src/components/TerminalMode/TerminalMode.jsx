@@ -1,39 +1,20 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import './TerminalMode.css';
 
-// ── THEMES ───────────────────────────────────────────────────────────────────
 
-const THEMES = {
-  gruvbox: {
-    name: 'Gruvbox Dark',
-    bg: '#282828', bgHard: '#1d2021', surface: '#3c3836', border: '#504945',
-    fg: '#ebdbb2', fgDim: '#928374',
-    red: '#fb4934', green: '#b8bb26', yellow: '#fabd2f',
-    blue: '#83a598', purple: '#d3869b', orange: '#fe8019',
-  },
-  monokai: {
-    name: 'Monokai',
-    bg: '#272822', bgHard: '#1e1f1c', surface: '#3e3d32', border: '#75715e',
-    fg: '#f8f8f2', fgDim: '#75715e',
-    red: '#f92672', green: '#a6e22e', yellow: '#e6db74',
-    blue: '#66d9e8', purple: '#ae81ff', orange: '#fd971f',
-  },
-  xcode: {
-    name: 'Xcode Dark',
-    bg: '#1c1c1e', bgHard: '#000000', surface: '#2c2c2e', border: '#3a3a3c',
-    fg: '#ffffff', fgDim: '#7f8c98',
-    red: '#ff6961', green: '#65d98b', yellow: '#ffd426',
-    blue: '#4eb0cc', purple: '#bf83d4', orange: '#f0a44c',
-  },
+const THEME = {
+  name: 'Xcode Dark',
+  bg: '#1c1c1e', bgHard: '#000000', surface: '#2c2c2e', border: '#3a3a3c',
+  fg: '#ffffff', fgDim: '#7f8c98',
+  red: '#ff6961', green: '#65d98b', yellow: '#ffd426',
+  blue: '#4eb0cc', purple: '#bf83d4', orange: '#f0a44c',
 };
 
-// ── CONTENT HELPERS ──────────────────────────────────────────────────────────
 
 const L = (...spans) => spans;
 const S = (text, color = 'fg', bold = false) => ({ text, color, bold });
 const BLANK = [];
 
-// ── SECTION CONTENT ──────────────────────────────────────────────────────────
 
 const HOME_OUTPUT = [
   L(S('╔══════════════════════════════════════════╗', 'blue')),
@@ -196,7 +177,7 @@ const buildAlbumsOutput = (albums, filter = '') => {
 
   const lines = [
     L(S('╔═══════════════════════════════════════════════════════════╗', 'blue')),
-    L(S('║', 'blue'), S('  ♪  ALBUM RANKINGS                                      ', 'yellow', true), S('║', 'blue')),
+    L(S('║', 'blue'), S('  *  ALBUM RANKINGS                                        ', 'yellow', true), S('║', 'blue')),
     L(S('╚═══════════════════════════════════════════════════════════╝', 'blue')),
     BLANK,
     L(S(`  ${header}`, 'fgDim')),
@@ -305,7 +286,6 @@ const HELP_OUTPUT = [
   L(S('  Ctrl+L     ', 'blue'), S('Clear screen', 'fg')),
 ];
 
-// ── PROJECT DETAILS ──────────────────────────────────────────────────────────
 
 const PROJECT_DETAILS = {
   pqseal: [
@@ -387,10 +367,9 @@ const PROJECT_DETAILS = {
   ],
 };
 
-// ── NEOFETCH ─────────────────────────────────────────────────────────────────
 
-const buildNeofetchOutput = (themeName) => {
-  const t = THEMES[themeName];
+const buildNeofetchOutput = () => {
+  const t = THEME;
   const ascii = [
     '  /$$$$$$   /$$$$$$  /$$      /$$   ',
     ' /$$__  $$ /$$__  $$| $$$    /$$$   ',
@@ -423,26 +402,22 @@ const buildNeofetchOutput = (themeName) => {
   return result;
 };
 
-// ── WELCOME ──────────────────────────────────────────────────────────────────
 
-const buildWelcome = (themeName) => [
-  ...buildNeofetchOutput(themeName),
+const buildWelcome = () => [
+  ...buildNeofetchOutput(),
   L(S('Welcome to ', 'fgDim'), S('sam-term v1.0', 'green', true)),
   L(S('Type ', 'fgDim'), S('help', 'yellow'), S(' for available commands or click any command in the sidebar.', 'fgDim')),
   BLANK,
 ];
 
-// ── COMPLETIONS ───────────────────────────────────────────────────────────────
 
 const COMPLETIONS = [
   'cd', 'albums', 'project', 'help', 'ls', 'clear',
   'whoami', 'neofetch', 'contact', 'classic',
 ];
 
-// ── COMPONENT ────────────────────────────────────────────────────────────────
 
 export default function TerminalMode({ onSwitchToClassic }) {
-  const [currentTheme, setCurrentTheme] = useState('gruvbox');
   const [history, setHistory] = useState([]);
   const [input, setInput] = useState('');
   const [cmdHistory, setCmdHistory] = useState([]);
@@ -452,9 +427,9 @@ export default function TerminalMode({ onSwitchToClassic }) {
 
   const outputRef = useRef(null);
   const inputRef = useRef(null);
-  const theme = THEMES[currentTheme];
+  const theme = THEME;
 
-  // Pre-fetch albums on mount so they're ready when the user asks
+  
   useEffect(() => {
     setAlbumsCache(c => ({ ...c, status: 'loading' }));
     fetch('https://sammathews.co.uk/api/albums')
@@ -464,7 +439,7 @@ export default function TerminalMode({ onSwitchToClassic }) {
   }, []);
 
   useEffect(() => {
-    setHistory([{ type: 'output', lines: buildWelcome(currentTheme) }]);
+    setHistory([{ type: 'output', lines: buildWelcome() }]);
   }, []);
 
   useEffect(() => {
@@ -511,7 +486,7 @@ export default function TerminalMode({ onSwitchToClassic }) {
       return ALBUMS_LOADING;
     };
 
-    // Navigation only via cd — direct section names are not commands
+    
     const navMap = {
       home:     () => { setCwd('~');           return HOME_OUTPUT;     },
       skills:   () => { setCwd('~/skills');    return SKILLS_OUTPUT;   },
@@ -528,7 +503,7 @@ export default function TerminalMode({ onSwitchToClassic }) {
       case 'ls':      return LS_OUTPUT;
       case 'whoami':  return WHOAMI_OUTPUT;
       case 'contact': return CONTACT_OUTPUT;
-      case 'neofetch': return buildNeofetchOutput(currentTheme);
+      case 'neofetch': return buildNeofetchOutput();
 
       case 'albums': return albumsOutput();
 
@@ -573,7 +548,7 @@ export default function TerminalMode({ onSwitchToClassic }) {
         ];
       }
     }
-  }, [currentTheme, onSwitchToClassic, albumsCache]);
+  }, [onSwitchToClassic, albumsCache]);
 
   const processCommand = useCallback((cmd) => {
     const trimmed = cmd.trim();
@@ -668,12 +643,6 @@ export default function TerminalMode({ onSwitchToClassic }) {
     ['contact',        'Contact details'],
   ];
 
-  const sidebarShortcuts = [
-    ['↑ / ↓', 'Command history'],
-    ['Tab',   'Auto-complete'],
-    ['Ctrl+L','Clear screen'],
-  ];
-
   return (
     <div
       className="terminal-mode"
@@ -693,7 +662,7 @@ export default function TerminalMode({ onSwitchToClassic }) {
       }}
       onClick={handleTerminalClick}
     >
-      {/* ── Terminal window ── */}
+      
       <div className="tm-window">
         <div className="tm-chrome">
           <div className="tm-wm-btns">
@@ -758,35 +727,9 @@ export default function TerminalMode({ onSwitchToClassic }) {
         />
       </div>
 
-      {/* ── Sidebar ── */}
+      
       <div className="tm-sidebar" onClick={e => e.stopPropagation()}>
 
-        {/* Theme section */}
-        <div className="tm-sidebar-section">
-          <div className="tm-sidebar-header">THEME</div>
-          <div className="tm-theme-buttons">
-            {Object.entries(THEMES).map(([key, t]) => (
-              <button
-                key={key}
-                className={`tm-theme-btn ${currentTheme === key ? 'active' : ''}`}
-                onClick={() => setCurrentTheme(key)}
-                style={{
-                  background: currentTheme === key ? theme.surface : 'transparent',
-                  color: currentTheme === key ? theme.yellow : theme.fgDim,
-                  borderColor: currentTheme === key ? theme.yellow : theme.border,
-                }}
-              >
-                <span className="tm-theme-swatch" style={{ background: t.green }}></span>
-                <span className="tm-theme-swatch" style={{ background: t.yellow }}></span>
-                <span className="tm-theme-swatch" style={{ background: t.blue }}></span>
-                <span className="tm-theme-swatch" style={{ background: t.purple }}></span>
-                {t.name}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Navigate — cd <section> or click */}
         <div className="tm-sidebar-section">
           <div className="tm-sidebar-header">NAVIGATE  <span style={{opacity:.45,fontWeight:400}}>cd or click</span></div>
           {sidebarNavCmds.map(([cmd, desc]) => (
@@ -801,7 +744,7 @@ export default function TerminalMode({ onSwitchToClassic }) {
           ))}
         </div>
 
-        {/* Albums */}
+        
         <div className="tm-sidebar-section">
           <div className="tm-sidebar-header">ALBUMS</div>
           {sidebarAlbumCmds.map(([cmd, desc]) => (
@@ -822,7 +765,7 @@ export default function TerminalMode({ onSwitchToClassic }) {
           ))}
         </div>
 
-        {/* Commands */}
+        
         <div className="tm-sidebar-section">
           <div className="tm-sidebar-header">COMMANDS</div>
           {sidebarUtilCmds.map(([cmd, desc]) => (
@@ -833,23 +776,12 @@ export default function TerminalMode({ onSwitchToClassic }) {
           ))}
         </div>
 
-        {/* Content commands */}
+        
         <div className="tm-sidebar-section">
           <div className="tm-sidebar-header">CONTENT</div>
           {sidebarContentCmds.map(([cmd, desc]) => (
             <div key={cmd} className="tm-cmd-row">
               <span className="tm-cmd-name" style={{ color: theme.purple }}>{cmd}</span>
-              <span className="tm-cmd-desc" style={{ color: theme.fgDim }}>— {desc}</span>
-            </div>
-          ))}
-        </div>
-
-        {/* Shortcuts */}
-        <div className="tm-sidebar-section">
-          <div className="tm-sidebar-header">SHORTCUTS</div>
-          {sidebarShortcuts.map(([key, desc]) => (
-            <div key={key} className="tm-cmd-row">
-              <span className="tm-cmd-name" style={{ color: theme.blue }}>{key}</span>
               <span className="tm-cmd-desc" style={{ color: theme.fgDim }}>— {desc}</span>
             </div>
           ))}

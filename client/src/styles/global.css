@@ -206,3 +206,9 @@ a:hover {
 .mode-toggle:hover .toggle-option.active {
     color: #fabd2f;
 }
+
+@media (max-width: 768px) {
+    .mode-toggle {
+        display: none;
+    }
+}
