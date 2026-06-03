@@ -7,12 +7,14 @@ import Projects from './pages/Projects/Projects';
 import Timeline from './pages/Timeline/Timeline';
 import AlbumGrid from "./pages/AlbumRanking/AlbumGrid.jsx";
 import Trivia from "./pages/Trivia/Trivia.jsx";
+import TerminalMode from './components/TerminalMode/TerminalMode.jsx';
 import './styles/global.css';
 
 export default function App() {
     const [isNavOpen, setIsNavOpen] = useState(window.innerWidth > 992);
     const [activeSection, setActiveSection] = useState('home');
     const [showScrollHint, setShowScrollHint] = useState(true);
+    const [isTerminalMode, setIsTerminalMode] = useState(false);
 
     useEffect(() => {
         const handleResize = () => {
@@ -159,7 +161,21 @@ export default function App() {
     return (
         <div className="app-container">
 
+            {/* Mode toggle — always visible, top-right */}
+            <button
+                className={`mode-toggle-btn ${isTerminalMode ? 'mode-toggle-classic' : 'mode-toggle-terminal'}`}
+                onClick={() => setIsTerminalMode(v => !v)}
+                title={isTerminalMode ? 'Switch to classic view' : 'Switch to terminal mode'}
+            >
+                {isTerminalMode ? '⊞ Classic' : '>_ Terminal'}
+            </button>
 
+            {/* Terminal mode overlay */}
+            {isTerminalMode && (
+                <TerminalMode onSwitchToClassic={() => setIsTerminalMode(false)} />
+            )}
+
+            {/* Classic view */}
             <div className={`side-navbar-container ${isNavOpen ? 'open' : ''}`}>
                 <SideNavbar
                     activeSection={activeSection}
@@ -182,7 +198,6 @@ export default function App() {
                         ↕️ Scroll to navigate
                     </div>
                 )}
-
 
                 <SideDots
                     activeSection={activeSection}
