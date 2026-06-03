@@ -162,13 +162,15 @@ export default function App() {
         <div className="app-container">
 
             {/* Mode toggle — always visible, top-right */}
-            <button
-                className={`mode-toggle-btn ${isTerminalMode ? 'mode-toggle-classic' : 'mode-toggle-terminal'}`}
+            <div
+                className="mode-toggle"
                 onClick={() => setIsTerminalMode(v => !v)}
+                role="button"
                 title={isTerminalMode ? 'Switch to classic view' : 'Switch to terminal mode'}
             >
-                {isTerminalMode ? '⊞ Classic' : '>_ Terminal'}
-            </button>
+                <span className={`toggle-option${!isTerminalMode ? ' active' : ''}`}>classic</span>
+                <span className={`toggle-option${isTerminalMode ? ' active' : ''}`}>&gt;_ terminal</span>
+            </div>
 
             {/* Terminal mode overlay */}
             {isTerminalMode && (

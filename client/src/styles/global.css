@@ -163,46 +163,45 @@ a:hover {
     opacity: 0.9;
 }
 
-/* ── Mode toggle button ─────────────────────────────────────────────────── */
+/* ── Mode toggle (segmented pill) ──────────────────────────────────────── */
 
-.mode-toggle-btn {
+.mode-toggle {
     position: fixed;
-    top: 16px;
-    right: 16px;
+    top: 18px;
+    right: 18px;
     z-index: 2000;
-    padding: 7px 14px;
-    font-family: 'Fira Mono', monospace;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    background: rgba(12, 12, 12, 0.90);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 100px;
+    padding: 3px;
     cursor: pointer;
-    border-radius: 5px;
-    border: 1px solid;
-    transition: all 0.18s ease;
-    backdrop-filter: blur(6px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
     user-select: none;
+    gap: 0;
 }
 
-.mode-toggle-terminal {
-    background: rgba(10, 10, 10, 0.85);
-    color: #b8bb26;
-    border-color: #504945;
+.mode-toggle:hover {
+    border-color: rgba(255, 255, 255, 0.18);
 }
 
-.mode-toggle-terminal:hover {
-    border-color: #b8bb26;
-    box-shadow: 0 0 10px rgba(184, 187, 38, 0.25);
-    color: #fabd2f;
+.toggle-option {
+    padding: 5px 15px;
+    border-radius: 100px;
+    font-family: 'Fira Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    color: rgba(255, 255, 255, 0.28);
+    white-space: nowrap;
 }
 
-.mode-toggle-classic {
-    background: rgba(40, 40, 40, 0.92);
-    color: #83a598;
-    border-color: #504945;
-}
-
-.mode-toggle-classic:hover {
-    border-color: #83a598;
-    box-shadow: 0 0 10px rgba(131, 165, 152, 0.25);
-    color: #8ec07c;
+.toggle-option.active {
+    background: linear-gradient(135deg, #b8bb26 0%, #98971a 100%);
+    color: #1d2021;
+    box-shadow: 0 1px 8px rgba(184, 187, 38, 0.40);
 }

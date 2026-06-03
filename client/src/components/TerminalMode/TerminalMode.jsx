@@ -154,12 +154,95 @@ const TRIVIA_OUTPUT = [
   L(S('  Europe  ', 'green'), S('Tallinn • Stockholm • Berlin • Amsterdam • Rome • Copenhagen • Nuremberg', 'fg')),
 ];
 
-const ALBUMS_OUTPUT = [
-  L(S('Album rankings are loaded from the live API.', 'fg')),
-  L(S('Switch to classic mode to browse the full interactive ranked list.', 'fgDim')),
-  BLANK,
-  L(S('Type ', 'fgDim'), S('classic', 'green'), S(' to switch to the visual mode.', 'fgDim')),
+const ALBUMS_LOADING = [
+  L(S('Fetching album data from API...', 'fgDim')),
+  L(S('Try again in a moment or type ', 'fgDim'), S('classic', 'green'), S(' for the full view.', 'fgDim')),
 ];
+
+const ALBUMS_ERROR = [
+  L(S('Failed to load albums from API.', 'red')),
+  L(S('Type ', 'fgDim'), S('classic', 'green'), S(' to browse the ranked list visually.', 'fgDim')),
+];
+
+const ratingBar = (rating) => {
+  const n = Math.max(0, Math.min(10, Math.round(rating)));
+  return '█'.repeat(n) + '░'.repeat(10 - n);
+};
+
+const ratingColor = (r) => r >= 9 ? 'green' : r >= 7 ? 'yellow' : r >= 5 ? 'orange' : 'red';
+
+const truncate = (str, len) => {
+  if (!str) return '';
+  return str.length > len ? str.slice(0, len - 1) + '…' : str;
+};
+
+const buildAlbumsOutput = (albums, filter = '') => {
+  const needle = filter.toLowerCase().trim();
+  const filtered = needle
+    ? albums.filter(a =>
+        (a.artist || '').toLowerCase().includes(needle) ||
+        (a.album || '').toLowerCase().includes(needle))
+    : albums;
+
+  const sorted = [...filtered].sort((a, b) => {
+    const diff = (b.ranking || 0) - (a.ranking || 0);
+    if (diff !== 0) return diff;
+    return (a.artist || '').localeCompare(b.artist || '');
+  });
+
+  const header = needle
+    ? `${sorted.length} result${sorted.length !== 1 ? 's' : ''} for "${filter}"`
+    : `${sorted.length} albums ranked`;
+
+  const lines = [
+    L(S('╔═══════════════════════════════════════════════════════════╗', 'blue')),
+    L(S('║', 'blue'), S('  ♪  ALBUM RANKINGS                                      ', 'yellow', true), S('║', 'blue')),
+    L(S('╚═══════════════════════════════════════════════════════════╝', 'blue')),
+    BLANK,
+    L(S(`  ${header}`, 'fgDim')),
+    BLANK,
+  ];
+
+  if (sorted.length === 0) {
+    lines.push(L(S('  No albums match that query.', 'red')));
+    lines.push(BLANK);
+    lines.push(L(S('  albums <query>', 'yellow'), S(' to search   ', 'fgDim'), S('albums', 'yellow'), S(' to list all', 'fgDim')));
+    return lines;
+  }
+
+  sorted.forEach((album, idx) => {
+    const rank = String(idx + 1).padStart(2, '0');
+    const rating = album.ranking || 0;
+    const bar = ratingBar(rating);
+    const col = ratingColor(rating);
+    const rStr = `${rating}/10`;
+    const artist = truncate(album.artist, 22);
+    const title = truncate(album.album, 28);
+    const best = truncate(album.best_song, 26);
+    const worst = truncate(album.worst_song, 26);
+
+    lines.push(L(
+      S(`  #${rank}  `, 'fgDim'),
+      S(bar, col),
+      S(`  ${rStr.padEnd(6)}`, 'fg', true),
+      S(artist, 'fgDim'),
+      S(' — ', 'fgDim'),
+      S(title, 'fg', true),
+    ));
+
+    if (best || worst) {
+      lines.push(L(
+        S('         ', 'fg'),
+        best  ? S(`★ ${best}`, 'green') : S('', 'fg'),
+        worst ? S(`   ✗ ${worst}`, 'fgDim') : S('', 'fg'),
+      ));
+    }
+    lines.push(BLANK);
+  });
+
+  lines.push(L(S('  albums <query>', 'yellow'), S(' to filter  ·  ', 'fgDim'), S('classic', 'green'), S(' for the full interactive view', 'fgDim')));
+  return lines;
+};
 
 const CONTACT_OUTPUT = [
   L(S('Contact Information', 'yellow', true)),
@@ -197,7 +280,7 @@ const HELP_OUTPUT = [
   L(S('  projects  ', 'yellow'), S('List all projects', 'fg')),
   L(S('  timeline  ', 'yellow'), S('Career & education history', 'fg')),
   L(S('  trivia    ', 'yellow'), S('Fun facts & hobbies', 'fg')),
-  L(S('  albums    ', 'yellow'), S('Album rankings info', 'fg')),
+  L(S('  albums    ', 'yellow'), S('Album rankings (live from API)', 'fg')),
   BLANK,
   L(S('Commands', 'green', true)),
   L(S('  help           ', 'yellow'), S('Show this menu', 'fg')),
@@ -359,10 +442,20 @@ export default function TerminalMode({ onSwitchToClassic }) {
   const [cmdHistory, setCmdHistory] = useState([]);
   const [histIdx, setHistIdx] = useState(-1);
   const [cwd, setCwd] = useState('~');
+  const [albumsCache, setAlbumsCache] = useState({ status: 'idle', data: [] });
 
   const outputRef = useRef(null);
   const inputRef = useRef(null);
   const theme = THEMES[currentTheme];
+
+  // Pre-fetch albums on mount so they're ready when the user asks
+  useEffect(() => {
+    setAlbumsCache(c => ({ ...c, status: 'loading' }));
+    fetch('https://sammathews.co.uk/api/albums')
+      .then(r => r.json())
+      .then(data => setAlbumsCache({ status: 'loaded', data: Array.isArray(data) ? data : [] }))
+      .catch(() => setAlbumsCache({ status: 'error', data: [] }));
+  }, []);
 
   useEffect(() => {
     setHistory([{ type: 'output', lines: buildWelcome(currentTheme) }]);
@@ -403,6 +496,14 @@ export default function TerminalMode({ onSwitchToClassic }) {
     const parts = cmd.trim().split(/\s+/);
     const command = parts[0].toLowerCase();
     const arg = parts.slice(1).join('-').toLowerCase();
+    const argRaw = parts.slice(1).join(' ');
+
+    const albumsOutput = () => {
+      setCwd('~/albums');
+      if (albumsCache.status === 'loaded') return buildAlbumsOutput(albumsCache.data, argRaw);
+      if (albumsCache.status === 'error') return ALBUMS_ERROR;
+      return ALBUMS_LOADING;
+    };
 
     const sectionMap = {
       home: () => { setCwd('~'); return HOME_OUTPUT; },
@@ -410,7 +511,7 @@ export default function TerminalMode({ onSwitchToClassic }) {
       projects: () => { setCwd('~/projects'); return PROJECTS_OUTPUT; },
       timeline: () => { setCwd('~/timeline'); return TIMELINE_OUTPUT; },
       trivia: () => { setCwd('~/trivia'); return TRIVIA_OUTPUT; },
-      albums: () => { setCwd('~/albums'); return ALBUMS_OUTPUT; },
+      albums: albumsOutput,
     };
 
     if (sectionMap[command]) return sectionMap[command]();
@@ -456,7 +557,7 @@ export default function TerminalMode({ onSwitchToClassic }) {
           L(S('Type ', 'fgDim'), S('help', 'yellow'), S(' for available commands.', 'fgDim')),
         ];
     }
-  }, [currentTheme, onSwitchToClassic]);
+  }, [currentTheme, onSwitchToClassic, albumsCache]);
 
   const processCommand = useCallback((cmd) => {
     const trimmed = cmd.trim();
