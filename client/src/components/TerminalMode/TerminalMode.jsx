@@ -274,28 +274,34 @@ const LS_OUTPUT = [
 const HELP_OUTPUT = [
   L(S('Available Commands', 'yellow', true)),
   BLANK,
-  L(S('Navigation', 'green', true)),
-  L(S('  home      ', 'yellow'), S('Show about me & contact info', 'fg')),
-  L(S('  skills    ', 'yellow'), S('Show technical skills', 'fg')),
-  L(S('  projects  ', 'yellow'), S('List all projects', 'fg')),
-  L(S('  timeline  ', 'yellow'), S('Career & education history', 'fg')),
-  L(S('  trivia    ', 'yellow'), S('Fun facts & hobbies', 'fg')),
-  L(S('  albums    ', 'yellow'), S('Album rankings (live from API)', 'fg')),
+  L(S('Navigation  (cd or sidebar only)', 'green', true)),
+  L(S('  cd home      ', 'yellow'), S('About me & contact', 'fg')),
+  L(S('  cd skills    ', 'yellow'), S('Technical skills', 'fg')),
+  L(S('  cd projects  ', 'yellow'), S('Project list', 'fg')),
+  L(S('  cd timeline  ', 'yellow'), S('Career & education', 'fg')),
+  L(S('  cd trivia    ', 'yellow'), S('Fun facts & hobbies', 'fg')),
+  L(S('  cd albums    ', 'yellow'), S('Go to album rankings', 'fg')),
+  L(S('  cd ..        ', 'yellow'), S('Go up a directory', 'fg')),
+  BLANK,
+  L(S('Albums', 'green', true)),
+  L(S('  albums              ', 'yellow'), S('Show all ranked albums', 'fg')),
+  L(S('  albums <query>      ', 'yellow'), S('Filter by artist or album name', 'fg')),
+  L(S('  albums beatles      ', 'yellow'), S('e.g. filter for The Beatles', 'fgDim')),
+  L(S('  albums blur         ', 'yellow'), S('e.g. filter for Blur', 'fgDim')),
   BLANK,
   L(S('Commands', 'green', true)),
   L(S('  help           ', 'yellow'), S('Show this menu', 'fg')),
   L(S('  ls             ', 'yellow'), S('List all sections', 'fg')),
   L(S('  clear          ', 'yellow'), S('Clear terminal', 'fg')),
-  L(S('  whoami         ', 'yellow'), S('Who am I?', 'fg')),
-  L(S('  neofetch       ', 'yellow'), S('System info + ASCII art', 'fg')),
+  L(S('  whoami         ', 'yellow'), S('System info', 'fg')),
+  L(S('  neofetch       ', 'yellow'), S('ASCII art + system info', 'fg')),
   L(S('  contact        ', 'yellow'), S('Contact details', 'fg')),
-  L(S('  project <name> ', 'yellow'), S('Project details (e.g. project pqseal)', 'fg')),
-  L(S('  cd <section>   ', 'yellow'), S('Navigate to a section', 'fg')),
-  L(S('  classic        ', 'yellow'), S('Switch to classic view mode', 'fg')),
+  L(S('  project <name> ', 'yellow'), S('Project details', 'fg')),
+  L(S('  classic        ', 'yellow'), S('Switch to classic view', 'fg')),
   BLANK,
   L(S('Shortcuts', 'green', true)),
-  L(S('  ↑ / ↓     ', 'blue'), S('Navigate command history', 'fg')),
-  L(S('  Tab        ', 'blue'), S('Auto-complete commands', 'fg')),
+  L(S('  ↑ / ↓     ', 'blue'), S('Command history', 'fg')),
+  L(S('  Tab        ', 'blue'), S('Auto-complete', 'fg')),
   L(S('  Ctrl+L     ', 'blue'), S('Clear screen', 'fg')),
 ];
 
@@ -429,8 +435,8 @@ const buildWelcome = (themeName) => [
 // ── COMPLETIONS ───────────────────────────────────────────────────────────────
 
 const COMPLETIONS = [
-  'home', 'skills', 'projects', 'timeline', 'trivia', 'albums',
-  'help', 'ls', 'clear', 'whoami', 'neofetch', 'contact', 'project', 'cd', 'classic',
+  'cd', 'albums', 'project', 'help', 'ls', 'clear',
+  'whoami', 'neofetch', 'contact', 'classic',
 ];
 
 // ── COMPONENT ────────────────────────────────────────────────────────────────
@@ -505,36 +511,39 @@ export default function TerminalMode({ onSwitchToClassic }) {
       return ALBUMS_LOADING;
     };
 
-    const sectionMap = {
-      home: () => { setCwd('~'); return HOME_OUTPUT; },
-      skills: () => { setCwd('~/skills'); return SKILLS_OUTPUT; },
-      projects: () => { setCwd('~/projects'); return PROJECTS_OUTPUT; },
-      timeline: () => { setCwd('~/timeline'); return TIMELINE_OUTPUT; },
-      trivia: () => { setCwd('~/trivia'); return TRIVIA_OUTPUT; },
-      albums: albumsOutput,
+    // Navigation only via cd — direct section names are not commands
+    const navMap = {
+      home:     () => { setCwd('~');           return HOME_OUTPUT;     },
+      skills:   () => { setCwd('~/skills');    return SKILLS_OUTPUT;   },
+      projects: () => { setCwd('~/projects');  return PROJECTS_OUTPUT; },
+      timeline: () => { setCwd('~/timeline');  return TIMELINE_OUTPUT; },
+      trivia:   () => { setCwd('~/trivia');    return TRIVIA_OUTPUT;   },
+      albums:   albumsOutput,
     };
 
-    if (sectionMap[command]) return sectionMap[command]();
+    const NAV_SECTIONS = Object.keys(navMap);
 
     switch (command) {
-      case 'help': return HELP_OUTPUT;
-      case 'ls': return LS_OUTPUT;
-      case 'whoami': return WHOAMI_OUTPUT;
+      case 'help':    return HELP_OUTPUT;
+      case 'ls':      return LS_OUTPUT;
+      case 'whoami':  return WHOAMI_OUTPUT;
       case 'contact': return CONTACT_OUTPUT;
       case 'neofetch': return buildNeofetchOutput(currentTheme);
 
+      case 'albums': return albumsOutput();
+
       case 'cd': {
-        if (!arg || arg === '~') { setCwd('~'); return []; }
-        if (arg === '..') { setCwd('~'); return []; }
-        const sec = arg.replace('~/', '');
-        if (sectionMap[sec]) return sectionMap[sec]();
-        return [L(S(`cd: ${parts.slice(1).join(' ')}: No such directory`, 'red'))];
+        const target = parts.slice(1).join(' ').replace(/^~\//, '').toLowerCase().trim();
+        if (!target || target === '~') { setCwd('~'); return []; }
+        if (target === '..') { setCwd('~'); return []; }
+        if (navMap[target]) return navMap[target]();
+        return [L(S(`cd: ${target}: No such directory`, 'red'))];
       }
 
       case 'project': {
         if (!arg) return [
-          L(S('Usage: project <name>', 'fgDim')),
-          L(S('e.g.   project pqseal', 'fgDim')),
+          L(S('Usage: ', 'fgDim'), S('project <name>', 'yellow')),
+          L(S('e.g.   ', 'fgDim'), S('project pqseal', 'yellow')),
         ];
         const key = parts.slice(1).join('-').toLowerCase();
         return PROJECT_DETAILS[key] || [
@@ -551,11 +560,18 @@ export default function TerminalMode({ onSwitchToClassic }) {
 
       case '': return null;
 
-      default:
+      default: {
+        if (NAV_SECTIONS.includes(command)) {
+          return [
+            L(S(`bash: ${command}: command not found`, 'red')),
+            L(S('Navigate with: ', 'fgDim'), S(`cd ${command}`, 'yellow'), S(' — or click a section in the sidebar.', 'fgDim')),
+          ];
+        }
         return [
           L(S(`bash: ${command}: command not found`, 'red')),
           L(S('Type ', 'fgDim'), S('help', 'yellow'), S(' for available commands.', 'fgDim')),
         ];
+      }
     }
   }, [currentTheme, onSwitchToClassic, albumsCache]);
 
@@ -620,28 +636,42 @@ export default function TerminalMode({ onSwitchToClassic }) {
   const handleTerminalClick = () => inputRef.current?.focus();
 
   const sidebarNavCmds = [
-    ['home', 'About me'],
-    ['skills', 'Technical skills'],
+    ['home',     'About me'],
+    ['skills',   'Technical skills'],
     ['projects', 'Projects list'],
     ['timeline', 'Career history'],
-    ['trivia', 'Fun facts'],
-    ['albums', 'Album rankings'],
+    ['trivia',   'Fun facts'],
+    ['albums',   'Album rankings'],
+  ];
+
+  const sidebarAlbumCmds = [
+    ['albums',           'All ranked albums'],
+    ['albums <query>',   'Filter albums'],
+    ['albums beatles',   '↳ e.g. The Beatles'],
+    ['albums blur',      '↳ e.g. Blur'],
+    ['albums led zep',   '↳ e.g. Led Zeppelin'],
   ];
 
   const sidebarUtilCmds = [
-    ['help', 'Show all commands'],
-    ['ls', 'List sections'],
-    ['clear', 'Clear terminal'],
-    ['whoami', 'System info'],
-    ['neofetch', 'ASCII art info'],
-    ['contact', 'Contact details'],
+    ['cd <section>',   'Navigate to section'],
+    ['cd ..',          'Go up a directory'],
+    ['ls',             'List sections'],
+    ['help',           'Show all commands'],
+    ['clear',          'Clear terminal'],
+    ['classic',        'Switch to classic view'],
+  ];
+
+  const sidebarContentCmds = [
     ['project <name>', 'Project details'],
+    ['whoami',         'System info'],
+    ['neofetch',       'ASCII sysinfo'],
+    ['contact',        'Contact details'],
   ];
 
   const sidebarShortcuts = [
     ['↑ / ↓', 'Command history'],
-    ['Tab', 'Auto-complete'],
-    ['Ctrl+L', 'Clear screen'],
+    ['Tab',   'Auto-complete'],
+    ['Ctrl+L','Clear screen'],
   ];
 
   return (
@@ -666,12 +696,18 @@ export default function TerminalMode({ onSwitchToClassic }) {
       {/* ── Terminal window ── */}
       <div className="tm-window">
         <div className="tm-chrome">
-          <div className="tm-dots">
-            <span className="tm-dot tm-dot-red"></span>
-            <span className="tm-dot tm-dot-yellow"></span>
-            <span className="tm-dot tm-dot-green"></span>
+          <div className="tm-wm-btns">
+            <span className="tm-wm-btn">×</span>
+            <span className="tm-wm-btn">−</span>
+            <span className="tm-wm-btn">□</span>
           </div>
-          <div className="tm-title">sam@portfolio — {cwd}</div>
+          <div className="tm-title">
+            <span style={{ color: theme.green }}>sam</span>
+            <span style={{ color: theme.fgDim }}>@</span>
+            <span style={{ color: theme.blue }}>portfolio</span>
+            <span style={{ color: theme.fgDim }}>:</span>
+            <span style={{ color: theme.yellow }}>{cwd}</span>
+          </div>
           <div className="tm-chrome-spacer"></div>
         </div>
 
@@ -750,22 +786,43 @@ export default function TerminalMode({ onSwitchToClassic }) {
           </div>
         </div>
 
-        {/* Navigate section */}
+        {/* Navigate — cd <section> or click */}
         <div className="tm-sidebar-section">
-          <div className="tm-sidebar-header">NAVIGATE</div>
+          <div className="tm-sidebar-header">NAVIGATE  <span style={{opacity:.45,fontWeight:400}}>cd or click</span></div>
           {sidebarNavCmds.map(([cmd, desc]) => (
             <div
               key={cmd}
               className="tm-cmd-row tm-cmd-clickable"
-              onClick={() => { processCommand(cmd); inputRef.current?.focus(); }}
+              onClick={() => { processCommand('cd ' + cmd); inputRef.current?.focus(); }}
             >
-              <span className="tm-cmd-name" style={{ color: theme.green }}>{cmd}</span>
+              <span className="tm-cmd-name" style={{ color: theme.green }}>cd {cmd}</span>
               <span className="tm-cmd-desc" style={{ color: theme.fgDim }}>— {desc}</span>
             </div>
           ))}
         </div>
 
-        {/* Commands section */}
+        {/* Albums */}
+        <div className="tm-sidebar-section">
+          <div className="tm-sidebar-header">ALBUMS</div>
+          {sidebarAlbumCmds.map(([cmd, desc]) => (
+            <div
+              key={cmd}
+              className={`tm-cmd-row${!cmd.startsWith('albums ↳') && !cmd.startsWith('albums ←') ? ' tm-cmd-clickable' : ''}`}
+              style={{ opacity: cmd.startsWith('↳') || desc.startsWith('↳') ? 0.65 : 1 }}
+              onClick={() => {
+                if (!cmd.startsWith('albums ↳') && !cmd.startsWith('albums ←')) {
+                  processCommand(cmd.replace('<query>', ''));
+                  inputRef.current?.focus();
+                }
+              }}
+            >
+              <span className="tm-cmd-name" style={{ color: theme.yellow }}>{cmd}</span>
+              <span className="tm-cmd-desc" style={{ color: theme.fgDim }}>— {desc}</span>
+            </div>
+          ))}
+        </div>
+
+        {/* Commands */}
         <div className="tm-sidebar-section">
           <div className="tm-sidebar-header">COMMANDS</div>
           {sidebarUtilCmds.map(([cmd, desc]) => (
@@ -776,7 +833,18 @@ export default function TerminalMode({ onSwitchToClassic }) {
           ))}
         </div>
 
-        {/* Shortcuts section */}
+        {/* Content commands */}
+        <div className="tm-sidebar-section">
+          <div className="tm-sidebar-header">CONTENT</div>
+          {sidebarContentCmds.map(([cmd, desc]) => (
+            <div key={cmd} className="tm-cmd-row">
+              <span className="tm-cmd-name" style={{ color: theme.purple }}>{cmd}</span>
+              <span className="tm-cmd-desc" style={{ color: theme.fgDim }}>— {desc}</span>
+            </div>
+          ))}
+        </div>
+
+        {/* Shortcuts */}
         <div className="tm-sidebar-section">
           <div className="tm-sidebar-header">SHORTCUTS</div>
           {sidebarShortcuts.map(([key, desc]) => (

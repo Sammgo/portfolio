@@ -163,7 +163,7 @@ a:hover {
     opacity: 0.9;
 }
 
-/* ── Mode toggle (segmented pill) ──────────────────────────────────────── */
+/* ── Mode toggle (flat segmented control) ───────────────────────────────── */
 
 .mode-toggle {
     position: fixed;
@@ -172,36 +172,37 @@ a:hover {
     z-index: 2000;
     display: flex;
     align-items: center;
-    background: rgba(12, 12, 12, 0.90);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 100px;
-    padding: 3px;
+    background: #0d0d0d;
+    border: 1px solid #2a2a2a;
+    border-radius: 3px;
+    padding: 2px;
     cursor: pointer;
-    backdrop-filter: blur(12px);
-    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
     user-select: none;
     gap: 0;
 }
 
 .mode-toggle:hover {
-    border-color: rgba(255, 255, 255, 0.18);
+    border-color: #3a3a3a;
 }
 
 .toggle-option {
-    padding: 5px 15px;
-    border-radius: 100px;
+    padding: 5px 13px;
+    border-radius: 2px;
     font-family: 'Fira Mono', monospace;
     font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.9px;
-    text-transform: uppercase;
-    transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
-    color: rgba(255, 255, 255, 0.28);
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    transition: all 0.14s ease;
+    color: #3a3a3a;
     white-space: nowrap;
 }
 
 .toggle-option.active {
-    background: linear-gradient(135deg, #b8bb26 0%, #98971a 100%);
-    color: #1d2021;
-    box-shadow: 0 1px 8px rgba(184, 187, 38, 0.40);
+    background: #1c1c1c;
+    color: #b8bb26;
+    border: 1px solid #2e2e2e;
+}
+
+.mode-toggle:hover .toggle-option.active {
+    color: #fabd2f;
 }
