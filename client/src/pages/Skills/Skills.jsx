@@ -1,6 +1,11 @@
 import './Skills.css';
 
 const skills = [
+
+    {
+        category: 'Cryptography & PQC',
+        items: ['Lattice-Based Cryptography', 'ML-KEM / Kyber', 'LWE & Module-LWE', 'Fujisaki-Okamoto Transform', 'Zero-Knowledge Proofs', 'Cryptographic Implementations', 'Post-Quantum Protocols']
+    },
     {
         category: 'Programming',
         items: ['Python', 'Java', 'C/C++', 'Golang', 'JavaScript', 'TypeScript', 'Assembly']

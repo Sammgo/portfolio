@@ -25,6 +25,10 @@ export default function Home() {
                     </p>
 
                     <p className="description">
+                        My final year project focused on implementing lattice-based cryptography in Go, covering LWE-based public key encryption, a Fujisaki-Okamoto transformation layer, and a full KEM implementation using Lattigo v5. This began my deep interest in post-quantum cryptography, particularly the mathematical foundations of lattice problems and their role in building quantum-resistant systems.
+                    </p>
+
+                    <p className="description">
                         I hope you enjoy touring my portfolio, I have tried to incorporate interesting CSS styles on each page. Thank you for reading.
                     </p>
 
