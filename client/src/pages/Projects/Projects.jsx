@@ -13,7 +13,7 @@ export default function Projects() {
             subtitle: "Post-quantum file encryption tool built on ML-KEM/Kyber, Built upon from my Final-year Project.",
             tech: ["Go", "Kyber", "ML-KEM", "Post-Quantum Cryptography"],
             image: '/images/pqseal.png',
-            details: "A post-quantum secure file encryption CLI tool. Built from knowledege and code extended from my Final-year project. Built on ML-KEM (Kyber) using Lattigo v5, implementing a full KEM-based encryption pipeline with a Fujisaki-Okamoto transformation layer. Designed as a drop-in modern replacement for classical asymmetric encryption tools."
+            details: "A post-quantum secure file encryption CLI tool. Built from knowledege and code extended from my Final-year project. Built on ML-KEM (Kyber) using Lattigo v5, implementing a full KEM-based encryption pipeline with a Fujisaki-Okamoto transformation layer. Designed as a replacement for classical asymmetric encryption tools."
         },
         {
             id: 'Huawei-Audio-Manager',

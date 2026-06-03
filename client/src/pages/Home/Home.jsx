@@ -29,7 +29,7 @@ export default function Home() {
                     </p>
 
                     <p className="description">
-                        I hope you enjoy touring my portfolio, I have tried to incorporate interesting CSS styles on each page. Thank you for reading.
+                        I hope you enjoy touring my portfolio, thank you for reading
                     </p>
 
                     <div className="button-group">
