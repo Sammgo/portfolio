@@ -58,7 +58,7 @@ export default function Home() {
                         </a>
                         <a
                             href="/SamuelMathews-CV.pdf"
-                            download="SamuelMathews-CV.pdf"
+                            download="phd_cv.pdf"
                             className="contact-button cv-button"
                         >
                             Download CV                        </a>
