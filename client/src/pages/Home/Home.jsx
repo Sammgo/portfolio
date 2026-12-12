@@ -57,8 +57,8 @@ export default function Home() {
                             LinkedIn
                         </a>
                         <a
-                            href="/SamuelMathews-CV.pdf"
-                            download="phd_cv.pdf"
+                            href="/samMathewsCV.pdf"
+                            download="samMathewsCV.pdf"
                             className="contact-button cv-button"
                         >
                             Download CV                        </a>
