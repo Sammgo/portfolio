@@ -20,7 +20,7 @@ export default function Home() {
                         Cybersecurity Specialist & Information Security student
                     </h2>
                     <p className="description">
-                        Computer Science student at Royal Holloway specialising in Information Security.
+                        Computer Science graduate at Royal Holloway specialising in Information Security.
                         Interest rests in Cryptographic implementations and  secure system architecture.
                     </p>
 
