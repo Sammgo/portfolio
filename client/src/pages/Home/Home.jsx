@@ -17,7 +17,7 @@ export default function Home() {
 
 
                     <h2 className="sub-heading">
-                        Cybersecurity Specialist & Information Security student
+                        Cybersecurity Specialist & Information Security graduate 
                     </h2>
                     <p className="description">
                         Computer Science graduate at Royal Holloway specialising in Information Security.
