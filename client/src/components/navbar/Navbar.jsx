@@ -98,7 +98,7 @@ export default function SideNavbar({ activeSection, onSectionChange }) {
                     >
                         Sam Mathews
                     </div>
-                    <div className="subtitle">Information Security Student</div>
+                    <div className="subtitle">Information Security graduate</div>
                 </div>
 
                 <div className="nav-links">
