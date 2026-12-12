@@ -1,26 +1,25 @@
-stages:
-  - build
-
-build-backend:
-  image: golang:1.21-alpine
-  stage: build
-  script:
-    - cd server
-    - go mod download
-    - go build -o main .
-  artifacts:
-    paths:
-      - server/main
-    expire_in: 1 hour
-
-build-frontend:
-  image: node:18-alpine
-  stage: build
-  script:
-    - cd client
-    - npm install
-    - npm run build
-  artifacts:
-    paths:
-      - client/dist/
-    expire_in: 1 hour
+name: portfolio
+region: lon
+services:
+  - name: server
+    github:
+      repo: Sammgo/portfolio
+      branch: main
+      deploy_on_push: true
+    source_dir: server
+    build_command: go build -o main .
+    run_command: ./main
+    http_port: 8080
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    routes:
+      - path: /api
+static_sites:
+  - name: client
+    github:
+      repo: YOUR_GITHUB_USER/YOUR_REPO
+      branch: main
+    source_dir: client
+    build_command: npm ci && npm run build
+    output_dir: dist
+    routes:
+      - path: /
